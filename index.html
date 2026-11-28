@@ -19616,7 +19616,7 @@ criarClassificador({pre:'pa', cenarios:PA_CENARIOS, opcoes:['Parassimpático','S
   function ver(){
     const q = TD[atual], txt = $('tdResp').value.trim();
     const an = txt ? window.AVA.analisar(txt, q.k, q.a + ' ' + q.p) : null;
-    $('tdModelo').innerHTML = (an ? window.AVA.html(an, {exemplo: /exempl/i.test(q.p), texto: txt}) : '') + `<h4>Resposta-modelo</h4><p style="margin:0 0 12px;">${escHTML(q.m)}</p><h4>Pontos que não podem faltar</h4>${q.k.map((k,j)=>`<label class="td-check"><input type="checkbox" data-td-k="${j}"><span>${escHTML(k)}${an && !an.curta ? window.AVA.chip(an.itens[j].st) : ''}</span></label>`).join('')}<div class="td-placar" id="tdPlacar">Marque os pontos que a sua resposta incluiu.</div>`;
+    $('tdModelo').innerHTML = (an ? window.AVA.html(an, {exemplo: /exempl/i.test(q.p), texto: txt, modelo: q.m}) : '') + `<h4>Resposta-modelo</h4><p style="margin:0 0 12px;">${escHTML(q.m)}</p><h4>Pontos que não podem faltar</h4>${q.k.map((k,j)=>`<label class="td-check"><input type="checkbox" data-td-k="${j}"><span>${escHTML(k)}${an && !an.curta ? window.AVA.chip(an.itens[j].st) : ''}</span></label>`).join('')}<div class="td-placar" id="tdPlacar">Marque os pontos que a sua resposta incluiu.</div>`;
     $('tdModelo').hidden = false;
   }
   $('tdFiltros').addEventListener('click', e=>{ const b = e.target.closest('[data-td-f]'); if(!b) return; filtro = b.dataset.tdF; filtros(); mostra(lista()[0]); });
@@ -21411,7 +21411,7 @@ function roteiroHTML(r){
           <p class="rt-aviso" hidden>Escreva pelo menos uma frase antes de conferir, ou use "Ver a resposta sem escrever".</p>
         </div>
         <div class="rt-revela" data-rt-revela="${i}"${v.v ? '' : ' hidden'}>
-          ${v.t ? `<h4 class="rt-h">Você escreveu</h4><div class="rt-sua"><p>${escHTML(v.t)}</p></div>${window.AVA ? window.AVA.html(window.AVA.analisar(v.t, q.confira, [q.tema, q.caso].concat(q.pede || []).join(' ')), {caso: !!q.caso, exemplo: (q.pede || []).some(x => /exempl/i.test(x)), texto: v.t}) : ''}` : ''}
+          ${v.t ? `<h4 class="rt-h">Você escreveu</h4><div class="rt-sua"><p>${escHTML(v.t)}</p></div>${window.AVA ? window.AVA.html(window.AVA.analisar(v.t, q.confira, [q.tema, q.caso].concat(q.pede || []).join(' ')), {caso: !!q.caso, exemplo: (q.pede || []).some(x => /exempl/i.test(x)), texto: v.t, modelo: (q.resposta || []).join(' ')}) : ''}` : ''}
           <h4 class="rt-h">Resposta</h4><div class="rt-resp">${q.resposta.map(p=>`<p>${escHTML(p)}</p>`).join('')}</div>
           <button class="link-btn" data-rt-refazer="${i}">Tentar de novo</button>
         </div>`; })()}` : `<h4 class="rt-h">Perguntas norteadoras</h4>
@@ -26480,7 +26480,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     ds.pulou = pulou;
     const an = pulou ? null : window.AVA.analisar(txt, q.crit, [q.tema, q.q, q.caso].join(' '));
     abrirDs(cabeca(q) + (pulou ? '' : `<div class="ds-sua"><span>Sua resposta</span><p>${escHTML(txt)}</p></div>`) +
-      (an ? window.AVA.html(an, {caso: q.tipo === 'caso', exemplo: /exempl/i.test(q.q), texto: txt}) : '') +
+      (an ? window.AVA.html(an, {caso: q.tipo === 'caso', exemplo: /exempl/i.test(q.q), texto: txt, modelo: q.modelo}) : '') +
       (pulou ? `<p class="ds-rot">O que a resposta precisa ter</p><ol class="ds-crit-lista">${q.crit.map(c => `<li>${escHTML(c)}</li>`).join('')}</ol>`
         : `<p class="ds-rot">Corrija como um professor: marque o que a sua resposta contém</p><div class="ds-crit">${q.crit.map((c, j) => `<label><input type="checkbox" data-ds-c="${j}"><span>${escHTML(c)}${an && !an.curta ? window.AVA.chip(an.itens[j].st) : ''}</span></label>`).join('')}</div>`) +
       `<details class="ds-modelo"${pulou ? ' open' : ''}><summary>Resposta modelo</summary><p>${escHTML(q.modelo)}</p></details>
