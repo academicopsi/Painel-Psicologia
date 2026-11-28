@@ -330,11 +330,29 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     .tb-folha{display:block; position:fixed; inset:0; z-index:245;}
     .tb-folha[hidden]{display:none;}
     .tb-fundo{position:absolute; inset:0; background:rgba(10,20,18,.45); opacity:0; transition:opacity .2s ease;}
-    .tb-caixa{position:absolute; left:0; right:0; bottom:0; max-height:78dvh; overflow-y:auto; background:var(--paper); border-radius:18px 18px 0 0; padding:8px 12px calc(var(--tab-h) + 12px + env(safe-area-inset-bottom)); transform:translateY(100%); transition:transform .25s ease-out; box-shadow:0 -12px 32px rgba(0,0,0,.22);}
+    .tb-caixa{position:absolute; left:0; right:0; bottom:0; max-height:78dvh; overflow-y:auto; background:var(--paper); border-radius:18px 18px 0 0; padding:8px 12px calc(var(--tab-h) + 24px + env(safe-area-inset-bottom)); transform:translateY(100%); transition:transform .25s ease-out; box-shadow:0 -12px 32px rgba(0,0,0,.22);}
     .tb-folha.in .tb-fundo{opacity:1;} .tb-folha.in .tb-caixa{transform:none;}
     .tb-alca{width:40px; height:4px; border-radius:2px; background:var(--rule); margin:4px auto 10px;}
     .tb-caixa h3{font-family:var(--serif); font-size:20px; margin:0 12px 8px;}
     body.tb-aberta .bot-fab{display:none;}
+  }
+  /* barra de baixo flutuante, em pílula (no estilo das barras do iOS) */
+  @media (max-width:880px){
+    :root{--tab-h:66px;}
+    .tabbar{left:max(14px, env(safe-area-inset-left)); right:max(14px, env(safe-area-inset-right)); bottom:calc(8px + env(safe-area-inset-bottom)); height:var(--tab-h); padding:5px; border-radius:999px;
+      background:color-mix(in srgb, var(--paper) 88%, transparent); -webkit-backdrop-filter:saturate(1.8) blur(22px); backdrop-filter:saturate(1.8) blur(22px);
+      border:1px solid color-mix(in srgb, var(--rule) 80%, transparent); border-top-color:color-mix(in srgb, #fff 70%, var(--rule));
+      box-shadow:0 10px 30px rgba(15,42,39,.16), 0 2px 6px rgba(15,42,39,.08), inset 0 1px 0 rgba(255,255,255,.55);}
+    .tabbar :is(button,a){justify-content:center; padding-top:0; border-radius:999px; gap:1px; transition:background .2s ease;}
+    .tabbar .on{background:color-mix(in srgb, var(--petrol) 13%, transparent);}
+    .tabbar .on .tb-ic{background:none;}
+    .tb-ic{height:28px;}
+    .tb-dot{top:2px;}
+    body{padding-bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom));}
+    .bot-fab{bottom:calc(var(--tab-h) + 20px + env(safe-area-inset-bottom)) !important;}
+    .off-aviso{bottom:calc(var(--tab-h) + 20px + env(safe-area-inset-bottom));}
+    .ps-toast, .p1-carregando{bottom:calc(var(--tab-h) + 22px + env(safe-area-inset-bottom));}
+    body.dark .tabbar{background:color-mix(in srgb, #16201F 88%, transparent); border-color:rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);}
   }
   @media print{ .tabbar, .tb-folha{display:none !important;} }
 
