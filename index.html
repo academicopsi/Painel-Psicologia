@@ -4068,6 +4068,8 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .p1-carregando.erro{background:#A32D2D;}
   .p1-bolinha{width:10px; height:10px; border-radius:50%; background:#F4B9C1; animation:p1pulso .9s ease-in-out infinite alternate;}
   @keyframes p1pulso{from{transform:scale(.6); opacity:.5} to{transform:scale(1.15); opacity:1}}
+.rg-calc-wrap{display:flex;justify-content:center;}
+#feed .entry2 p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 </style>
 </head>
 <body>
@@ -4480,7 +4482,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     <section class="rg-card"><h2>Como a nota é formada</h2>
       <div class="rg-notas"><div><b>N1</b><span>50 pontos</span><small>20 de atividades + 30 de prova</small></div><div><b>N2</b><span>50 pontos</span><small>20 de atividades + 30 de prova</small></div></div>
       <ul class="rg-faixas"><li class="ok"><b>70 ou mais</b><span>Aprovado direto.</span></li><li class="at"><b>De 40 a 69</b><span>Prova final de 100 pontos, com todo o conteúdo do semestre (no regulamento, ela se chama exame especial). A nota final vira a média entre a prova final e a nota do semestre, e precisa chegar a 60. Na prática: você precisa tirar <strong>120 menos a sua nota</strong> na prova final.</span></li><li class="ru"><b>Abaixo de 40</b><span>Reprovado, sem direito a prova final.</span></li></ul>
-      <button class="rg-calc" data-rg-calc>Calcular quanto eu preciso tirar</button>
+      <div class="rg-calc-wrap"><button class="rg-calc" data-rg-calc>Calcular quanto eu preciso tirar</button></div>
       <p class="rg-obs">Projetos integradores, práticas, estágios e trabalho final são de nota única: aprovação com 60, sem prova final.</p></section>
     <section class="rg-card"><h2>Frequência</h2><p>Para ser aprovado é preciso ter <strong>pelo menos 75% de presença</strong> em cada disciplina, além da nota. O professor registra a presença no sistema em até 24 horas depois da aula.</p></section>
     <section class="rg-card"><h2>Segunda chamada</h2><p>Quem perder a N1 ou a N2 por motivo justificado pode pedir segunda chamada de uma das provas.</p>
@@ -5664,16 +5666,16 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
-  {date: '2026-11-27', disc: 'Geral', desc: 'Simulados no estilo da prova: agora são 40 questões objetivas por disciplina (eram 28). Entraram 60 questões novas, a partir dos resumos e das aulas de Bases, Neuro, Experimental, Adulto e Idoso e Aprendizagem.'},
+  {date: '2026-11-27', disc: 'Geral', desc: 'Simulados no estilo da prova agora têm 40 questões por disciplina.', link: {url:'#modo-prova'}},
   // só conteúdo e ferramentas, em uma ou duas linhas; ajustes de visual e correções ficam de fora
-  {date: '2026-11-26', disc: 'Geral', desc: 'Datas da segunda chamada (30/11 a 02/12) e da prova final (07 a 09/12) nos prazos. O lembrete de segunda chamada já diz a data.', link: {url:'#prazos'}},
-  {date: '2026-11-26', disc: 'Geral', desc: 'Calculadora “Quanto preciso tirar?” na Minha área (só você vê as suas notas), página Regras das provas com o regulamento da Unigranrio e lembrete de segunda chamada nas 48 horas depois de cada prova.'},
-  {date: '2026-11-25', disc: 'Geral', desc: 'Domínio por tema nos simulados: cada tema mostra se você está praticando, bom ou dominado, e os temas fracos ganham um treino próprio e entram primeiro no plano de estudos.'},
-  {date: '2026-11-24', disc: 'Geral', desc: 'Três cursos novos em Cursos extras: violência de gênero e feminicídio, jogos de aposta na RAPS (Fiocruz) e metodologia da pesquisa científica (Fiocruz).'},
-  {date: '2026-11-23', disc: 'Geral', desc: '15 conquistas novas para vestir o Psiu: estude, faça exercícios, refaça os erros e mantenha a constância para liberar boina, fone, gorro, chapéus e mais. Quem completar todas ganha o fundo Consultório do Psiu.', link: {url:'#minha-area'}},
-  {date: '2026-11-22', disc: 'Área do apoiador', desc: 'Plano de estudos novo: já vem pronto a partir das suas próximas provas, mostra a semana e quanto falta para cada prova, e se ajusta às disciplinas e ao tempo que você tem.', link: {url:'#minha-area'}},
-  {date: '2026-11-21', disc: 'Geral', desc: 'Corredor da turma: tópicos por categoria, respostas, reações, marcação de colegas com @ e melhor resposta. Quem ativar as notificações fica sabendo no celular quando responderem.', link: {url:'#mural'}},
-  {date: '2026-11-21', disc: '1º semestre', desc: 'Conteúdo do 1º semestre: 16 resumos com Teste-se, 249 questões de simulado, 35 discursivas, 2 estudos dirigidos, glossário com 208 termos e exercícios interativos.', link: {url:'#disc-11'}},
+  {date: '2026-11-26', disc: 'Geral', desc: 'Datas da segunda chamada e da prova final já estão nos prazos.', link: {url:'#prazos'}},
+  {date: '2026-11-26', disc: 'Geral', desc: 'Calculadora “Quanto preciso tirar?” e a página Regras das provas.', link: {fn:'avAbrirNotas'}},
+  {date: '2026-11-25', disc: 'Geral', desc: 'Os simulados agora mostram seu domínio por tema e treinam os fracos.', link: {url:'#modo-prova'}},
+  {date: '2026-11-24', disc: 'Geral', desc: 'Três cursos novos em Cursos extras.', link: {url:'#cursos'}},
+  {date: '2026-11-23', disc: 'Geral', desc: '15 conquistas novas para vestir o Psiu.', link: {url:'#minha-area'}},
+  {date: '2026-11-22', disc: 'Área do apoiador', desc: 'Plano de estudos novo, montado a partir das suas próximas provas.', link: {url:'#minha-area'}},
+  {date: '2026-11-21', disc: 'Geral', desc: 'Corredor da turma: tópicos, respostas, @ para marcar colegas e notificações.', link: {url:'#mural'}},
+  {date: '2026-11-21', disc: '1º semestre', desc: 'Todo o 1º semestre: resumos, simulados, discursivas, glossário e exercícios.', link: {url:'#disc-11'}},
   {date: '2026-11-20', disc: 'Desenvolvimento Adulto e Idoso', desc: 'Estudo dirigido da N2 respondido, conteúdo dos slides no resumo e 20 questões novas no simulado.', link: {url:'#disc-05'}},
   {date: '2026-11-20', disc: 'Neuroanatomia Humana', desc: 'Casos clínicos comentados no simulado e a aba Do sintoma à estrutura no resumo.', link: {url:'#simulado-neuro-n2'}},
   {date: '2026-11-19', disc: 'Psicologia Experimental', desc: 'Guia do Trabalho N2: passo a passo do experimento, slides prontos, folha de registro e o tutorial da planilha e do gráfico.', link: {url:'#disc-04'}},
@@ -22412,6 +22414,9 @@ function irParaHash(h){
   const mt = id.match(/^roteiro-([\w-]+)$/);
   if(mt){ abrirRoteiro(mt[1], {push:true}); return; }
   if(ALL_PAGES.includes(id)){ switchPage(id); return; }
+  const pg = Object.keys(PAGE_SLUG).find(k => PAGE_SLUG[k] === id);
+  if(pg){ switchPage(pg); return; }
+  if(id === 'minha-area' || id === 'hoje'){ switchPage('viewHoje'); return; }
 }
 
 // V3 · "Voltar" da disciplina leva para a tela de onde a pessoa veio (Resumos, Modo prova, Exercícios…), não sempre ao início
@@ -24260,7 +24265,7 @@ async function lerTudo(){
       const visto = em && (a.conf >= em || (v && typeof v === 'object' && (v.recusado === em || (v.removido || 0) > em)));
       return { uid, email: d.email || '', nome: d.nome || '', em: d.em || 0, ok: sim(ac[uid]), apoia: a.apoia, ate: a.ate, aviso: em && !visto ? d.apoio : null }; })
     .concat(Object.keys(ac).filter(uid => !pe[uid]).map(uid => { const a = info(uid); return { uid, email: '', nome: '(sem cadastro de pedido)', em: 0, ok: sim(ac[uid]), apoia: a.apoia, ate: a.ate }; }))
-    .sort((a, b) => b.em - a.em);
+    .sort((a, b) => (a.nome || a.email).trim().localeCompare((b.nome || b.email).trim(), 'pt-BR', {sensitivity:'base'}) || a.email.localeCompare(b.email));
 }
 async function contarPendentes(){
   try{ const t = await lerTudo(); const n = t.filter(x => !x.ok || x.aviso).length; dot.hidden = !n; dot.textContent = n ? String(n) : ''; dot.classList.toggle('conta-num', n > 0); }catch(e){}
@@ -24536,20 +24541,25 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   }
   // o administrador consulta o histórico: de uma pessoa ou de todo mundo (mais recentes primeiro)
   const lista = (uid, v) => Object.entries(v || {}).map(([k, o]) => ({uid, n: (o && o.n) || '', ini: (o && +o.ini) || +k, fim: (o && +o.fim) || (o && +o.ini) || +k}));
-  window.avAcessosDe = async uid => lista(uid, await get(ref(db, 'acessos/' + uid)).then(x => x.val()).catch(() => null)).sort((a, b) => b.ini - a.ini);
+  window.avAcessosDe = async uid => { const [v] = await Promise.all([get(ref(db, 'acessos/' + uid)).then(x => x.val()).catch(() => null), lerOn()]); return marcarUlt(lista(uid, v).sort((a, b) => b.ini - a.ini)); };
   // textos do histórico de acessos (usados no painel)
   const hh = ts => new Date(ts).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
   const diaTxt = ts => { const d = new Date(ts), h = new Date(); h.setHours(0, 0, 0, 0); const o = new Date(d); o.setHours(0, 0, 0, 0); const n = Math.round((h - o) / 864e5);
     return n === 0 ? 'Hoje' : n === 1 ? 'Ontem' : d.toLocaleDateString('pt-BR', {weekday:'short', day:'2-digit', month:'2-digit'}).replace('.', ''); };
   const dur = (a, b) => { const m = Math.max(1, Math.round((b - a) / 60000)); return m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0'); };
-  const aindaOn = x => Date.now() - x.fim < 3 * 60000;
+  // "ainda no site" só quando é a visita mais recente da pessoa e ela aparece no On-line agora
+  let onAgora = new Set();
+  const lerOn = async () => { const v = await get(ref(db, 'online')).then(x => x.val()).catch(() => null), lim = Date.now() - 3 * PASSO;
+    onAgora = new Set(Object.entries(v || {}).filter(([, o]) => o && +o.em >= lim).map(([u]) => u)); };
+  const marcarUlt = l => { const vistos = new Set(); l.forEach(x => { x.ult = !vistos.has(x.uid); vistos.add(x.uid); }); return l; };
+  const aindaOn = x => x.ult && onAgora.has(x.uid) && Date.now() - x.fim < 3 * PASSO;
   window.avAcessoLinha = (x, comNome) => `<li><span class="ac-txt">${comNome ? `<b>${escHTML(x.n || 'Sem nome')}</b> ` : ''}entrou às ${hh(x.ini)}${aindaOn(x) ? ' <span class="ac-on">· ainda no site</span>' : ` · saiu às ${hh(x.fim)}`}</span><small>${dur(x.ini, x.fim)}</small></li>`;
   window.avAcessosPorDia = (l, comNome) => { const g = []; l.forEach(x => { const d = diaTxt(x.ini); if(!g.length || g[g.length - 1][0] !== d) g.push([d, []]); g[g.length - 1][1].push(x); });
     return g.map(([d, xs]) => `<div class="ac-dia"><div class="ac-dia-t">${d}</div><ul class="ac-lista">${xs.map(x => window.avAcessoLinha(x, comNome)).join('')}</ul></div>`).join(''); };
   window.avAcessosResumo = l => { const lim = Date.now() - 30 * 864e5, rec = l.filter(x => x.ini >= lim), dias = new Set(rec.map(x => new Date(x.ini).toDateString())).size;
     if(!l.length) return 'Nenhum acesso registrado ainda.';
     const u = l[0]; return `Esteve no site em <b>${dias} ${dias === 1 ? 'dia' : 'dias'}</b> dos últimos 30 · ${rec.length} ${rec.length === 1 ? 'visita' : 'visitas'} · último acesso ${diaTxt(u.ini).toLowerCase()} às ${hh(u.fim)}`; };
-  window.avAcessosTodos = async () => { const v = await get(ref(db, 'acessos')).then(x => x.val()).catch(() => null); return Object.entries(v || {}).flatMap(([uid, o]) => lista(uid, o)).sort((a, b) => b.ini - a.ini); };
+  window.avAcessosTodos = async () => { const [v] = await Promise.all([get(ref(db, 'acessos')).then(x => x.val()).catch(() => null), lerOn()]); return marcarUlt(Object.entries(v || {}).flatMap(([uid, o]) => lista(uid, o)).sort((a, b) => b.ini - a.ini)); };
   function ligar(){ clearInterval(timer); timer = null; if(document.visibilityState === 'visible'){ marcar(); timer = setInterval(marcar, PASSO); } }
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') ligar(); else { clearInterval(timer); timer = null; sair(); } });
   window.addEventListener('pagehide', sair);
