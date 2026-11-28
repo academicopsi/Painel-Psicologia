@@ -4203,7 +4203,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   <section class="hero">
     <div class="hero-text">
       <h1>Todo o material da turma, <span class="hl">em um só lugar.</span></h1>
-      <p class="lead"><span class="so-desk">Slides e livros das aulas, prazos, resumos, exercícios, vídeos e cursos complementares.</span><span class="so-mob">Aulas, prazos, resumos e exercícios de cada disciplina.</span></p>
+      <p class="lead"><span class="so-desk">Slides e livros das aulas, prazos, resumos, exercícios, simulados, vídeos e cursos complementares.</span><span class="so-mob">Aulas, prazos, resumos, exercícios e simulados de cada disciplina.</span></p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1k7q1HG7-IuRG-rFXfoKoUe8qW39Oj5Og?hl=pt-br" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-8l-2-3H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1Z"/></svg> Abrir o Drive das disciplinas</a>
         <button class="btn btn-accent" data-page="viewPrazos" data-target="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg> Calendário de prazos</button>
@@ -4371,14 +4371,14 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   <header>
     <div class="eyebrow">Sobre</div>
     <div class="pg-tit"><span class="pg-tit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><h1>Sobre o site</h1></div>
-    <p>Site independente, mantido por um aluno, com o material das aulas de Psicologia e ferramentas de estudo.</p>
+    <p>Plataforma independente de apoio ao estudo de Psicologia, criada e mantida por um aluno.</p>
   </header>
 
   <div class="sobre-autor">
     <h4 style="font-family:var(--serif) !important; font-size:20px !important; font-weight:600; margin:0 0 10px;">Quem faz o Arquivo Vivo</h4>
-    <p>O Arquivo Vivo foi criado e é mantido por mim, Thiago Monteiro, aluno de Psicologia da turma 2030.2. Comecei organizando o Drive da turma e, com o tempo, o projeto virou este site.</p>
+    <p>O Arquivo Vivo foi criado e é mantido por mim, Thiago Monteiro, aluno de Psicologia da turma 2030.2. Comecei organizando o Drive da turma e, com o tempo, o projeto virou uma plataforma de estudos: além do material das aulas, tem resumos, exercícios, simulados, treino de discursivas, plano de estudos e um espaço para a turma tirar dúvidas junto.</p>
     <p>Os resumos, os exercícios e as ferramentas interativas são produzidos por mim a partir das aulas e dos slides dos professores. É um trabalho voluntário, feito junto com a faculdade e minhas outras responsabilidades, então as atualizações acontecem quando dá, não num cronograma fixo.</p>
-    <p>Erros, sugestões e conteúdos faltando podem ser avisados diretamente a mim.</p>
+    <p>Erros, sugestões e conteúdos faltando podem ser avisados diretamente a mim ou no Corredor da turma, na categoria Elogios e críticas. Muita coisa que está aqui nasceu desses avisos.</p>
     <p>O site é aberto e mantido de forma voluntária. Quem quiser pode <button class="link-btn sobre-apoio" data-apoio>apoiar o Arquivo Vivo com um Pix</button> de valor livre.</p>
     <p class="sobre-assinatura">— Thiago Monteiro</p>
   </div>
@@ -4386,11 +4386,15 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   <h4 class="sobre-h">O que tem aqui</h4>
   <div class="sobre-mapa">
     <button class="sobre-item" data-scroll="disciplinas"><strong>Drive</strong><span>O material oficial das aulas: livros, slides e conteúdos de cada disciplina.</span></button>
-    <button class="sobre-item" data-open-disc="01"><strong>Página da disciplina</strong><span>Drive, prazos, resumos, exercícios, vídeos e glossário de cada disciplina.</span></button>
+    <button class="sobre-item" data-open-disc="01"><strong>Página da disciplina</strong><span>Drive, prazos, resumos, exercícios, simulados, discursivas, vídeos e glossário de cada disciplina.</span></button>
     <button class="sobre-item" data-page="viewEstudar"><strong>Resumos</strong><span>Conteúdo dividido em partes, com Teste-se e quiz. Também em PDF.</span></button>
     <button class="sobre-item" data-page="viewFerramentas"><strong>Exercícios</strong><span>Quizzes e atividades interativas, separados por disciplina.</span></button>
     <button class="sobre-item" data-page="viewPrazos"><strong>Prazos e tarefas</strong><span>Provas e entregas com contagem regressiva, calendário e agenda do celular.</span></button>
     <button class="sobre-item" data-page="viewApoio"><strong>Glossário e guias</strong><span>Termos com exemplos, comparações e normas ABNT.</span></button>
+    <button class="sobre-item" data-page="viewSimulados"><strong>Simulados</strong><span>Questões por tema e no estilo da prova, com domínio por tema e revisão dos erros.</span></button>
+    <button class="sobre-item" data-ds-escolher><strong>Treino de discursiva</strong><span>Perguntas e casos no formato da prova, com orientação do que melhorar.</span></button>
+    <button class="sobre-item" data-page="viewHoje"><strong>Minha área</strong><span>Plano do dia, progresso, notas e anotações, salvos na sua conta.</span></button>
+    <button class="sobre-item" data-page="viewMural"><strong>Corredor da turma</strong><span>Dúvidas e materiais com a turma, organizados por tópico.</span></button>
   </div>
 
   <h4 class="sobre-h">Como o Drive é organizado</h4>
@@ -4431,7 +4435,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   <header>
     <div class="eyebrow">Sobre</div>
     <div class="pg-tit"><span class="pg-tit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><h1>Instale o app</h1></div>
-    <p>O Arquivo Vivo pode ser instalado no celular e aberto como aplicativo, com ícone na tela inicial e sem a barra do navegador.</p>
+    <p>O Arquivo Vivo pode ser instalado no celular e aberto como aplicativo, com ícone na tela inicial e sem a barra do navegador. Instalado, ele também recebe os avisos da turma e as respostas do Corredor como notificação. No iPhone, as notificações só funcionam com o app instalado.</p>
   </header>
 
   <div class="install-tabs">
@@ -22083,7 +22087,7 @@ function simRender(){
           <button class="sim-sec" data-sim-denovo>Jogar de novo</button>
           <button class="sim-sec" data-sim-compartilhar>Compartilhar resultado</button>
         </div>
-        ${e.pct >= 70 && !(window.avApoiador || localStorage.getItem('av-apoiador-cache')) ? '<button class="sim-apoio" data-apoio>O site te ajudou a mandar bem? Que tal pagar um café para o Psiu e ajudar a manter tudo no ar →</button>' : ''}
+        ${e.pct >= 70 && !(window.avApoiador || localStorage.getItem('av-apoiador-cache')) ? '<button class="sim-apoio" data-apoio>O site te ajudou a mandar bem? Ajude a manter o Arquivo Vivo no ar com um apoio no valor que quiser →</button>' : ''}
         <div class="sim-cartao" hidden></div>
         <div class="sim-rev" hidden>${e.resp.map((x, n)=>{ const q = e.sim.questoes[x.i]; return `
           <div class="sim-rev-i ${x.certo ? 'ok' : 'no'}">
@@ -23248,7 +23252,7 @@ document.addEventListener('click', e=>{
     if(calmo.matches || document.body.classList.contains('bot-aberto')) return;
     const r = REACOES[nome]; if(!r) return;
     desenhar(nome);
-    if(comFala && r.falas) falar(nome === 'cafe' && !(window.avApoiador || localStorage.getItem('av-apoiador-cache')) && Math.random() < .4 ? 'Esse café sai do apoio da turma. Ajuda?' : nome === 'cafe' && new Date().getDay() === 1 ? 'Segunda-feira… cadê o café?' : um(r.falas), nome);
+    if(comFala && r.falas) falar(nome === 'cafe' && new Date().getDay() === 1 ? 'Segunda-feira… cadê o café?' : um(r.falas), nome);
     setTimeout(() => { if(reacaoAtual === nome) desenhar(poseBase()); }, DURACAO);
   }
   // datas especiais (Carnaval e Páscoa mudam de dia todo ano, então são calculados)
@@ -24913,8 +24917,8 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     <p class="conta-sub">O Arquivo Vivo é feito por um colega, sem anúncios e sem patrocínio. Manter tudo funcionando custa tempo e ferramentas. O site continua livre: quem quiser pode apoiar com um Pix de valor livre. Cada Pix libera os extras de apoiador por 30 dias, sem assinatura nem cobrança automática.</p>
     <div id="apMeta" hidden></div>
     <div class="ap-comp">
-      <div class="gratis"><b>Grátis para todos</b><ul><li>Resumos com Teste-se</li><li>Exercícios interativos</li><li>Simulados com correção</li><li>Glossário e comparações</li><li>Psiu, o colega virtual</li><li>Notificações de prova</li><li>Drive, prazos e calendário</li><li>Resumão em PDF básico</li></ul></div>
-      <div class="apoiador"><b>★ Apoiador</b><ul><li>Plano de estudos do dia e da semana</li><li>Seu desempenho por tema</li><li>Seu semestre em números</li><li>Marca-texto e notas nos resumos</li><li>Resumão em PDF completo</li><li>Simulado em PDF com questões no estilo da prova</li><li>Acessórios especiais do Psiu</li></ul><small>Cada Pix libera tudo por 30 dias.</small></div>
+      <div class="gratis"><b>Grátis para todos</b><ul><li>Resumos com Teste-se</li><li>Exercícios interativos</li><li>Simulados por tema e revisão dos erros</li><li>Treino de discursiva</li><li>Corredor da turma</li><li>Psiu, o colega virtual</li><li>Avisos da turma no celular</li><li>Drive, prazos e calendário</li><li>Calculadora de notas</li><li>Resumão em PDF básico</li></ul></div>
+      <div class="apoiador"><b>★ Apoiador</b><ul><li>Questões no estilo da prova nos simulados</li><li>Plano de estudos do dia e da semana</li><li>Seu desempenho por tema</li><li>Seu semestre em números</li><li>Marca-texto e notas nos resumos</li><li>Resumão em PDF completo</li><li>Simulado em PDF com questões no estilo da prova</li><li>Acessórios especiais do Psiu</li></ul><small>Cada Pix libera tudo por 30 dias.</small></div>
     </div>
     <div class="ap-valores" role="tablist" aria-label="Valor do apoio"><button type="button" data-v="10">R$ 10</button><button type="button" data-v="15">R$ 15</button><button type="button" data-v="20">R$ 20</button><button type="button" data-v="25">R$ 25</button><button type="button" data-v="50">R$ 50</button><button type="button" data-v="None">Livre</button></div>
     <div class="ap-qr" id="apQr"></div>
@@ -27288,9 +27292,9 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
       <p class="cv-apelo">Agora ele conta com você.</p>
       <p class="cv-txt">Se o site fez diferença no seu semestre, ajuda a mantê-lo vivo no próximo? <b>Qualquer valor conta.</b></p>
       <div class="cv-prox">
-        <p>No próximo semestre ele vira uma plataforma de estudos</p>
+        <p>O que já está no site para você</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda de estudos <em>★</em></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plano de estudos <em>★</em></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>Revisão dos seus erros</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Domínio por tema <em>★</em></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"/></svg>Tudo salvo na conta</li>
