@@ -887,6 +887,20 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   }
   body.dark .correct-btn{color:#0F1615;}
   .correct-btn:hover{background:var(--petrol-dark);}
+  /* análise de respostas abertas (AVA) */
+  .ava{margin:14px 0; padding:14px 16px; border:1px solid var(--rule); border-radius:12px; background:var(--paper); font-size:14.5px; line-height:1.55;}
+  .ava-cab{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:8px;}
+  .ava-cab span{font-size:12px; color:var(--ink-faint);}
+  .ava-p h5, .pfeedback .ava-p h5{margin:10px 0 4px; font-size:13px; font-weight:700; color:var(--petrol); letter-spacing:.01em;}
+  .ava-p ul{margin:0; padding-left:18px;} .ava-p li{margin:2px 0;} .ava-p p{margin:0;}
+  .ava-p small{display:block; color:var(--ink-soft); font-size:12.5px;}
+  .ava-alerta{margin:6px 0 4px; padding:10px 12px; border-radius:10px; background:rgba(181,67,46,.08); border-left:3px solid var(--danger);}
+  .ava-alerta ul{margin:4px 0 0; padding-left:18px;} .ava-alerta li span{display:block; color:var(--ink-soft); font-size:13.5px;}
+  .ava-inc{margin:6px 0; padding:10px 12px; border-radius:10px; background:var(--ochre-soft);}
+  .ava-nota{margin:10px 0 0; font-size:12.5px; color:var(--ink-faint);}
+  .ava-chip{display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; font-style:normal; font-size:11.5px; font-weight:600; white-space:nowrap; vertical-align:1px;}
+  .ava-ok{background:var(--petrol-soft); color:var(--petrol);} .ava-parcial, .ava-verificar{background:var(--ochre-soft); color:#8A5A12;}
+  .ava-falta{background:rgba(181,67,46,.1); color:#A3412C;} .ava-manual{background:rgba(0,0,0,.06); color:var(--ink-soft);}
   .pfeedback{margin-top:18px; padding:16px 18px; border-radius:var(--radius-sm); font-size:14.5px; line-height:1.6; display:none;}
   .pfeedback.show{display:block;}
   .pfeedback.good{background:var(--petrol-soft); border-left:3px solid var(--petrol); color:var(--ink);}
@@ -5684,6 +5698,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
+  {date: '2026-11-28', disc: 'Geral', desc: 'Discursivas e linguagem científica ganharam correção por conceitos, com dicas do que melhorar.', link: {url:'#exercicios'}},
   {date: '2026-11-27', disc: 'Geral', desc: 'Simulados no estilo da prova agora têm 40 questões por disciplina.', link: {url:'#modo-prova'}},
   // só conteúdo e ferramentas, em uma ou duas linhas; ajustes de visual e correções ficam de fora
   {date: '2026-11-26', disc: 'Geral', desc: 'Datas da segunda chamada e da prova final já estão nos prazos.', link: {url:'#prazos'}},
@@ -17094,7 +17109,7 @@ function renderFeed(items){
   }).join('');
 }
 
-const P1_VERSAO = '12';
+const P1_VERSAO = '13';
 function DISC_TODAS(){ return DISC[2].concat(DISC[1]); }
 // semestre do aluno (escolhido na Minha área): as listas do site mostram só as disciplinas dele
 function avSemestre(){ try{ return localStorage.getItem('av-semestre') === '1' ? '1' : '2'; }catch(e){ return '2'; } }
@@ -17528,11 +17543,228 @@ renderVideos();
 
 
 
+// ===== Avaliação de respostas abertas por conceitos (AVA) =====
+// Procura os conceitos de cada critério no texto do aluno, aceitando sinônimos e variações da palavra.
+// Não dá nota: mostra indícios, aponta possíveis erros conceituais e deixa a decisão final para a comparação com a resposta modelo.
+window.AVA = (function(){
+  const N = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const NEG = new Set(['nao', 'nunca', 'nem', 'sem', 'jamais', 'tampouco', 'ausencia', 'falta', 'incapaz', 'incapacidade', 'dificuldade']);
+  // siglas e números que o aluno pode escrever por extenso
+  const EXTENSO = {vi:/variave(l|is) independente/, vd:/variave(l|is) dependente/, snc:/sistema nervoso central/, snp:/sistema nervoso periferico/, sna:/(sistema nervoso )?autonomo/, zdp:/zona de desenvolvimento (proximal|imediat)/, tea:/autis|espectro autista/, tdah:/deficit de atencao/, om:/operac\w* (motivador|estabelecedor|abolidor)/, sd:/(estimulo )?discriminativo/, ppa:/(preparacao|programa)[^.]{0,20}aposentadoria/, gds:/escala de depressao geriatrica/, hcg:/gonadotrofina/, fiv:/in vitro/, rnam:/rna mensageiro/, rnat:/rna transportador/, '50%':/metade|cinquenta por cento/, '25%':/um quarto|vinte e cinco por cento/};
+  const STOP = new Set(('a o e as os um uma uns umas de do da dos das no na nos nas em ao aos com sem por para pra pelo pela pelos pelas que qual quais quem onde quando como mais menos muito muita muitos muitas pouco pouca '
+    + 'se ja nao sim ou nem mas porem pois porque entao assim tambem ainda apenas so mesmo mesma cada outro outra outros outras todo toda todos todas tudo isso esse essa esses essas este esta estes estas aquele aquela '
+    + 'seu sua seus suas dele dela deles delas lhe ele ela eles elas eu voce nos meu minha ser sao foi foram era eram esta estao estar tem ter tinha ha havia pode podem poderia deve devem fica ficam faz fazem fez '
+    + 'seja sejam vez vezes forma modo parte tipo tipos caso casos ponto pontos aspecto aspectos ideia processo processos coisa coisas algo alguem algum alguma alguns algumas sobre entre ate apos antes depois durante desde '
+    + 'contra conforme segundo cerca quanto quanta tanto tanta tal tais qualquer quaisquer dois duas tres primeiro primeira segundo segunda geral exemplo exemplos possivel '
+    + 'identificou explicou descreveu mencionou relacionou citou indicou definiu diferenciou argumentou apresentou lembrou afirmou mostrou classificou formulou concluiu comparou analisou destacou apontou '
+    + 'considerou reconheceu propos sugeriu usou deu aplicou tratou interpretou calculou justificou listou criticou deixou claro claramente respondeu escreveu '
+    + 'usei deixei respondi escrevi citei expliquei defini diferenciei relacionei mencionei apresentei identifiquei apliquei descrevi comparei conclui propus mostrei lembrei indiquei classifiquei identifica relaciona explica define cita aplica descreve diferencia compara apresenta justifica escolheu interpretou ligacao ambos enfase enfases presentes levando correto corretos corretamente calculou conteudo slide texto sei consigo falei destaquei abordei trouxe entendi entendo diferenciar descrever apontar explicar citar mencionar definir identificar relacionar comparar dar reconhecer reconheco diferenca diferencas consegue sabe').split(/\s+/));
+  // grupos de equivalência (prefixos sem acento): basta um deles aparecer
+  const SIN = [
+    ['aument', 'elev', 'cresc', 'maior', 'acelera', 'intensific', 'subi', 'sobe', 'amplia'],
+    ['diminu', 'reduz', 'menor', 'queda', 'baix', 'desaceler', 'decresc'],
+    ['frequenc', 'batiment', 'ritmo'], ['dilat', 'midria', 'alarg', 'expand'], ['contrai', 'contrac', 'miose', 'constri', 'estreit'],
+    ['crianc', 'infant', 'menin', 'aluno', 'educand', 'estudant'], ['professor', 'educador', 'docent'],
+    ['esquema', 'estrutura'], ['incorpor', 'integr', 'absorv', 'encaix', 'assimil'],
+    ['modific', 'alter', 'mud', 'reorganiz', 'reformul', 'reestrutur', 'transform', 'ajust', 'adapt'],
+    ['conflit', 'desequilib', 'contradic', 'perturb'], ['equilib', 'estabil'],
+    ['simpatic', 'luta', 'fuga', 'adrenerg'], ['parassimpatic', 'repouso', 'colinerg'],
+    ['adrenalin', 'epinefrin'], ['suprarren', 'adrenal'], ['noradrenalin', 'norepinefrin'],
+    ['memori', 'lembr', 'record', 'evoc'], ['aprendiz', 'aprend'], ['comport', 'conduta'],
+    ['social', 'interpessoal', 'interpsic', 'coletiv', 'interac'], ['individu', 'intrapessoal', 'intrapsic', 'interno', 'interna', 'internaliz'],
+    ['mediac', 'mediad', 'mediador'], ['ajuda', 'apoio', 'auxil', 'colabor', 'parceiro', 'orientac', 'capaz'],
+    ['sozinh', 'independ', 'autonom'], ['opress', 'domin'], ['dialog', 'conversa', 'troca', 'escuta'],
+    ['critic', 'reflex', 'question', 'problematiz', 'conscientiz'], ['passiv', 'recept', 'obedi', 'submiss', 'adapt'],
+    ['deposit', 'transmit', 'transfer', 'repass', 'ditad', 'ditar'], ['memoriz', 'decor', 'repeti', 'repetir'],
+    ['neurobiolog', 'biolog', 'neurolog', 'cerebr', 'cerebral', 'neural'], ['genetic', 'heredit', 'herdad', 'heranc'],
+    ['leitura', 'ler', 'leitor', 'decodific'], ['dificuldad', 'prejuiz', 'deficit', 'limitac', 'compromet'],
+    ['diagnost', 'avaliac'], ['fertiliz', 'fecund'], ['implant', 'nidac'], ['utero', 'uterin', 'endometri'],
+    ['velh', 'idos', 'envelhec', 'senesc'], ['morte', 'morrer', 'finitud', 'morrend'], ['luto', 'perda', 'enlut'],
+    ['depress', 'tristez', 'desanim'], ['ansied', 'ansios', 'preocupac'],
+    ['motor', 'motric', 'moviment', 'muscul'], ['sensitiv', 'sensorial', 'sensibil', 'sensac', 'aferent'], ['eferent', 'motor'],
+    ['hipotes', 'suposic', 'previs', 'conjectur'], ['observ', 'registr', 'verific', 'constat'],
+    ['causa', 'causal', 'provoc', 'determin'], ['correla', 'associ', 'relac'], ['amostra', 'particip', 'sujeit', 'voluntari'],
+    ['generaliz', 'extrapol'], ['manipul', 'independ'], ['medid', 'mensur', 'medir', 'dependent'],
+    ['refor', 'fortalec'], ['puni', 'castig'], ['retir', 'remov', 'elimin'], ['acresc', 'adicion', 'introduz', 'oferec'],
+    ['aversiv', 'desagrad', 'incomod'], ['agradav', 'prazer', 'apetitiv'], ['evit', 'esquiv', 'previn'],
+    ['exempl', 'como quando', 'imagine', 'suponha'], ['psicolog', 'terapeut', 'profissional'],
+    ['famil', 'parent', 'pais', 'filhos'], ['trabalh', 'emprego', 'profiss', 'ocupac'], ['identidad', 'papel social'],
+    ['vinculo', 'relacion', 'amizad', 'convivi'], ['renda', 'dinheiro', 'financ', 'salari'],
+    ['fala', 'linguag', 'verbal', 'palavra'], ['signo', 'simbol', 'instrument'],
+    ['nucleotid', 'bases nitrogen'], ['ponte', 'ligac'], ['hidrogen'], ['codon', 'trinca'], ['parada', 'termin', 'stop'], ['constru', 'cria', 'gera', 'elabor', 'form'], ['falh', 'insuficien', 'fracass']
+  ];
+  const SUF = ['amentos', 'imentos', 'amento', 'imento', 'mente', 'acoes', 'icoes', 'acao', 'icao', 'coes', 'cao', 'izacao', 'idades', 'idade', 'ivos', 'ivas', 'ivo', 'iva',
+    'ismo', 'istas', 'ista', 'ancia', 'encia', 'antes', 'ante', 'entes', 'ente', 'adores', 'ador', 'adora', 'ados', 'adas', 'ado', 'ada', 'idos', 'idas', 'ido', 'ida',
+    'ando', 'endo', 'indo', 'aram', 'eram', 'iram', 'avam', 'ava', 'ar', 'er', 'ir', 'ou', 'eu', 'iu', 'am', 'em', 'es', 'os', 'as', 's', 'a', 'o', 'e'];
+  function raiz(w){
+    if(w.length <= 4) return w;
+    for(const s of SUF){ if(w.endsWith(s) && w.length - s.length >= 4) return w.slice(0, -s.length); }
+    return w;
+  }
+  function palavras(txt){
+    return N(txt).replace(/[′']/g, '').replace(/[^a-z0-9%\s-]/g, ' ').replace(/-/g, ' ').split(/\s+/).filter(Boolean);
+  }
+  const ROMANO = /^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)$/;
+  // termos-chave de um critério: palavras de conteúdo, siglas, numerais romanos e números
+  function chaves(crit){
+    const orig = String(crit || '').replace(/\([^)]*\)/g, m => ' ' + m.slice(1, -1) + ' ');
+    const brutas = orig.split(/[\s,;:.!?/()"“”]+/).filter(Boolean);
+    const out = [], visto = new Set();
+    const ps = palavras(orig);
+    ps.forEach((w, i) => {
+      const bruta = brutas.find(b => N(b).replace(/[^a-z0-9%]/g, '') === w) || w;
+      const sigla = /^[A-ZÁÉÍÓÚ]{2,5}$/.test(bruta.replace(/[^A-Za-zÁÉÍÓÚ]/g, '')) && bruta.length <= 6;
+      const num = /^\d+%?$/.test(w) && (w.length >= 2 || /%/.test(w));
+      const rom = ROMANO.test(w) && /^[IVX]+$/.test(bruta);
+      if(!sigla && !num && !rom && (w.length < 4 || STOP.has(w))) return;
+      const r = sigla || num || rom ? w : raiz(w);
+      if(visto.has(r)) return; visto.add(r);
+      const neg = ps.slice(Math.max(0, i - 2), i).some(x => NEG.has(x));
+      out.push({r, w: bruta, peso: (sigla || num || rom || w.length >= 9) ? 2 : 1, exato: sigla || num || rom, neg});
+    });
+    return out;
+  }
+  function grupos(r){ return SIN.filter(g => g.some(p => r.startsWith(p) || (p.startsWith(r) && r.length >= 4))); }
+  function bate(tok, k){
+    if(k.exato) return tok === k.r;
+    if(tok.startsWith(k.r) || (k.r.startsWith(tok) && tok.length >= 5)) return true;
+    return grupos(k.r).some(g => g.some(p => tok.startsWith(p)));
+  }
+  function achar(ps, k, tn){
+    if(k.exato && EXTENSO[k.r] && EXTENSO[k.r].test(tn || ps.join(' '))) return 'sim';
+    let mesmo = false, oposto = false;
+    ps.forEach((t, i) => {
+      if(!bate(t, k)) return;
+      const neg = ps.slice(Math.max(0, i - 2), i).some(x => NEG.has(x));
+      // negação no critério tem muitas formas de dizer ("sem", "não há", "dificuldade de"): aí qualquer menção vale
+      if(k.neg || !neg) mesmo = true; else oposto = true;
+    });
+    return mesmo ? 'sim' : oposto ? 'oposto' : 'nao';
+  }
+  // erros conceituais frequentes: só aparecem quando o tema da pergunta tem a ver
+  const NEGJ = /\b(nao|nem|sem|nunca|errad|equivoc|erron\w*|mito|antig\w*|superad\w*|incorret\w*|confund\w*|acreditava|achava|ja se|deixou de|ao contrario|era vist\w*|eram vist\w*|era considerad\w*|considerava|antigamente|nos anos 19\d0|historicamente|visao)\b/;
+  const ERROS = [
+    {tema:/reforc|puni|esquiva|fuga|conting/, re:/reforc\w* negativ\w*[^.;]{0,60}\b(diminu|reduz|enfraquec|suprim|extingu)\w*/, msg:'Pelo texto, o reforço negativo aparece diminuindo o comportamento.', conceito:'Reforço negativo aumenta a frequência da resposta, porque ela retira ou evita um estímulo aversivo. Quem diminui a frequência é a punição.'},
+    {tema:/reforc|puni|esquiva|fuga|conting/, re:/reforc\w* negativ\w* (e|seria|significa|consiste em|equivale a) (uma |a )?puni/, msg:'O texto trata reforço negativo como punição.', conceito:'Reforço negativo e punição são opostos no efeito: o reforço negativo aumenta a resposta; a punição diminui.'},
+    {tema:/reforc|puni|conting/, re:/\bpuni\w*[^.;]{0,50}\baument\w*[^.;]{0,30}(frequenc|probabil|comport|respost)/, msg:'O texto diz que a punição aumenta o comportamento.', conceito:'Por definição, punição é a consequência que diminui a probabilidade de a resposta voltar a ocorrer.'},
+    {tema:/assimil|piaget|esquema/, re:/assimila\w*[^.;]{0,60}\b(modific|alter|transform|reestrutur|reorganiz|cria|constro)\w*[^.;]{0,25}esquema/, msg:'O texto diz que a assimilação modifica ou cria esquemas.', conceito:'Na assimilação, a realidade é incorporada aos esquemas que já existem, sem modificá-los. Modificar ou criar esquemas é acomodação.'},
+    {tema:/acomod|piaget|esquema/, re:/acomoda\w*[^.;]{0,50}\bsem (modific|alter|mud|reestrutur)/, semNeg:true, msg:'O texto diz que a acomodação acontece sem mudar os esquemas.', conceito:'Na acomodação, os esquemas são modificados ou novos esquemas são criados, porque a assimilação não deu conta da realidade.'},
+    {tema:/simpatic|autonom|sna|luta|fuga/, re:/(?<!paras)simpatic\w*[^.;]{0,60}\b(diminu|reduz|desaceler|baix)\w*[^.;]{0,25}(frequencia|batiment|ritmo|pressao)/, msg:'O texto associa o simpático à queda da frequência cardíaca ou da pressão.', conceito:'O simpático prepara para luta ou fuga: aumenta a frequência cardíaca e a pressão. Quem reduz é o parassimpático.'},
+    {tema:/simpatic|autonom|sna/, re:/parassimpatic\w*[^.;]{0,60}(luta ou fuga|\baument\w*[^.;]{0,20}(frequencia cardiaca|batiment|pressao)|dilat\w*[^.;]{0,15}pupil)/, msg:'O texto atribui ao parassimpático uma resposta de luta ou fuga.', conceito:'O parassimpático predomina no repouso e na digestão: reduz a frequência cardíaca e contrai a pupila (miose).'},
+    {tema:/mitose|meiose|gamet/, re:/mitose[^.;]{0,60}(gamet|quatro celulas|4 celulas|haploid)/, msg:'O texto liga a mitose à formação de gametas ou de células haploides.', conceito:'A mitose forma duas células geneticamente idênticas (2n). Gametas haploides vêm da meiose.'},
+    {tema:/mitose|meiose|gamet/, re:/meiose[^.;]{0,60}(geneticamente identic|celulas identic|copias identic)/, msg:'O texto diz que a meiose gera células idênticas.', conceito:'A meiose gera quatro células haploides geneticamente diferentes, por causa do crossing-over e da segregação independente.'},
+    {tema:/bases|dna|pareamento|chargaff|nucleotid/, re:/adenina\s+(pareia|se liga|liga se|se emparelha|e complementar|emparelha)\w*\s+(com|a)\s+(a\s+)?(citosina|guanina)/, msg:'O texto pareia a adenina com citosina ou guanina.', conceito:'No DNA, a adenina pareia com a timina (2 pontes de hidrogênio) e a citosina com a guanina (3 pontes).'},
+    {tema:/bases|dna|pareamento|chargaff|nucleotid/, re:/(citosina|guanina)\s+(pareia|se liga|liga se|se emparelha|e complementar|emparelha)\w*\s+(com|a)\s+(a\s+)?(adenina|timina)/, msg:'O texto pareia citosina ou guanina com adenina ou timina.', conceito:'No DNA, a citosina pareia com a guanina (3 pontes de hidrogênio) e a adenina com a timina (2 pontes).'},
+    {tema:/ponte|hidrogen|dna|calor|desnatur/, re:/(\ba ?t\b|adenina[^.;]{0,15}timina)[^.;]{0,30}\b(3|tres) pontes/, msg:'O texto atribui 3 pontes de hidrogênio ao par A–T.', conceito:'A–T tem 2 pontes de hidrogênio; C–G tem 3. Por isso o DNA rico em C–G precisa de mais calor para se separar.'},
+    {tema:/ponte|hidrogen|dna|calor|desnatur/, re:/(\bc ?g\b|\bg ?c\b|citosina[^.;]{0,15}guanina|guanina[^.;]{0,15}citosina)[^.;]{0,30}\b(2|duas) pontes/, msg:'O texto atribui 2 pontes de hidrogênio ao par C–G.', conceito:'C–G tem 3 pontes de hidrogênio; A–T tem 2.'},
+    {tema:/nervo|cranian|espinh/, re:/(31|trinta e um)[^.;]{0,20}(pares )?(de )?nervos? cranian/, msg:'O texto fala em 31 pares de nervos cranianos.', conceito:'São 12 pares de nervos cranianos e 31 pares de nervos espinhais.'},
+    {tema:/nervo|cranian|espinh/, re:/(12|doze)[^.;]{0,15}(pares )?(de )?nervos? (espinha|raquidian)/, msg:'O texto fala em 12 pares de nervos espinhais.', conceito:'São 31 pares de nervos espinhais e 12 pares de nervos cranianos.'},
+    {tema:/raiz|medula|espinh/, re:/raiz (dorsal|posterior)[^.;]{0,30}\b(e|eh|seria|tem funcao) (motora|eferente)/, msg:'O texto descreve a raiz dorsal como motora.', conceito:'A raiz dorsal (posterior) é sensitiva e tem o gânglio sensitivo; a ventral (anterior) é motora.'},
+    {tema:/raiz|medula|espinh/, re:/raiz (ventral|anterior)[^.;]{0,30}\b(e|eh|seria|tem funcao) (sensitiva|aferente)/, msg:'O texto descreve a raiz ventral como sensitiva.', conceito:'A raiz ventral (anterior) é motora; a dorsal (posterior) é sensitiva.'},
+    {tema:/menin|dura|aracn|pia/, re:/pia ?mater[^.;]{0,25}(mais externa|e a externa)/, msg:'O texto coloca a pia-máter como a meninge mais externa.', conceito:'De fora para dentro: dura-máter, aracnoide e pia-máter, que fica aderida à medula.'},
+    {tema:/menin|dura|aracn|pia/, re:/dura ?mater[^.;]{0,25}(mais interna|e a interna)/, msg:'O texto coloca a dura-máter como a meninge mais interna.', conceito:'A dura-máter é a mais externa e resistente; a pia-máter é a mais interna.'},
+    {tema:/ciencia|pesquis|variav|hipotes|experiment|intuic|causa/, re:/correla\w*[^.;]{0,40}\b(implica|prova|comprova|demonstra|garante|confirma)\w*[^.;]{0,25}causa/, msg:'O texto diz que correlação prova causalidade.', conceito:'Correlação mostra que duas variáveis variam juntas; para afirmar causa é preciso controle experimental (manipular a VI e controlar as outras variáveis).'},
+    {tema:/variav|experiment|hipotes|pesquis/, re:/(variavel independente|\bvi\b)[^.;]{0,30}\b(e|eh|seria|corresponde a)\b[^.;]{0,20}(o que e medido|aquilo que e medido|medida|o resultado)/, msg:'O texto define a VI como o que é medido.', conceito:'A variável independente é a que o pesquisador manipula; a dependente é a que ele mede.'},
+    {tema:/variav|experiment|hipotes|pesquis/, re:/(variavel dependente|\bvd\b)[^.;]{0,30}\b(e|eh|seria|corresponde a)\b[^.;]{0,20}(manipulad|o que o pesquisador (muda|altera|manipula))/, msg:'O texto define a VD como o que é manipulado.', conceito:'A variável dependente é a medida do efeito; quem é manipulada é a independente.'},
+    {tema:/autis|tea\b|espectro/, re:/(autismo|\btea\b)[^.;]{0,60}(causad|provocad|culpa)\w*[^.;]{0,30}(mae|maes|pais|vacin)/, msg:'O texto atribui o autismo aos pais ou a vacinas.', conceito:'A ideia de pais pouco responsivos é uma teoria antiga, já superada, e vacinas não causam autismo. Hoje se entende uma base biológica multifatorial: genes e fatores ambientais, sobretudo da gestação.'},
+    {tema:/dislex/, re:/dislexi\w*[^.;]{0,60}(preguic|falta de inteligencia|baixa inteligencia|deficiencia intelectual|falta de esforco)/, msg:'O texto liga a dislexia a preguiça ou a pouca inteligência.', conceito:'Na dislexia, a inteligência está na média ou acima; é um transtorno específico, de origem neurobiológica.'},
+    {tema:/diagnost|tdah|tea|autis|dislex|discalc/, re:/diagnostic\w*[^.;]{0,60}(exame de sangue|marcador biologic|teste do remedio|pelo remedio)/, msg:'O texto sugere diagnóstico por exame biológico ou pelo "teste" do remédio.', conceito:'O diagnóstico é clínico e comportamental: não há marcador biológico, e a resposta ao remédio não serve para diagnosticar.'},
+    {tema:/depress|idos|envelhec|velhic/, re:/depress\w*[^.;]{0,40}\b(e|eh|seria)\b[^.;]{0,10}(normal|natural|esperad)[^.;]{0,30}(envelhec|velhice|idade|idoso)/, msg:'O texto trata a depressão como parte normal do envelhecimento.', conceito:'A depressão é frequente na velhice, mas não faz parte do envelhecimento normal; tratá-la como "coisa da idade" atrasa o cuidado.'},
+    {tema:/kubler|luto|morte|estagio/, re:/(estagios|fases)[^.;]{0,60}(sempre|obrigatoriamente|necessariamente)[^.;]{0,30}(ordem|sequencia|todos passam)/, msg:'O texto diz que os estágios do luto seguem sempre a mesma ordem.', conceito:'Os estágios de Kübler-Ross não têm ordem fixa: as reações vão e voltam, e nem todos passam por todas.'},
+    {tema:/fertiliz|fecund|zigoto|implant/, re:/(fertiliza|fecunda)\w*[^.;]{0,40}(ocorre|acontece|se da)[^.;]{0,15}(no|dentro do) utero/, msg:'O texto diz que a fertilização ocorre no útero.', conceito:'A fertilização acontece habitualmente na ampola da tuba uterina; no útero ocorre a implantação.'}
+  ];
+  const ZDP_SOZINHO = {tema:/zdp|proximal|vygotsk/, fn: frases => frases.some(f => /(zdp|zona de desenvolvimento proximal)/.test(f) && /sozinh/.test(f) && !/(ajuda|auxil|apoio|media|colabor|mais capaz|outr|parceir|adulto|colega|distancia|entre)/.test(f)),
+    msg:'O texto parece definir a ZDP como o que a criança faz sozinha.', conceito:'O que a criança faz sozinha é o nível real. A ZDP é a distância entre o nível real e o potencial, aquilo que ela consegue com a ajuda de alguém mais capaz.'};
+  function erros(txt, tema){
+    const t = N(txt).replace(/[–—-]/g, ' '), out = [], frases = t.split(/[.;!?\n]+/);
+    ERROS.forEach(e => {
+      if(e.tema && !e.tema.test(tema)) return;
+      const re = new RegExp(e.re.source, 'g'); let m;
+      while((m = re.exec(t))){
+        const antes = t.slice(Math.max(0, m.index - 30), m.index);
+        const dentro = e.semNeg ? m[0].replace(/\bsem\b/, '') : m[0];
+        if(NEGJ.test(antes) || NEGJ.test(dentro)) continue;
+        out.push(e); break;
+      }
+    });
+    if(ZDP_SOZINHO.tema.test(tema) && ZDP_SOZINHO.fn(frases)) out.push(ZDP_SOZINHO);
+    return out;
+  }
+  const semVerbo = c => { const s = String(c).replace(/^\s*(Identificou|Explicou|Descreveu|Mencionou|Relacionou|Citou|Indicou|Definiu|Diferenciou|Argumentou|Apresentou|Lembrou|Afirmou|Mostrou|Classificou|Formulou|Concluiu|Comparou|Analisou|Destacou|Apontou|Considerou|Reconheceu|Propôs|Sugeriu|Aplicou|Tratou|Interpretou|Calculou|Justificou|Listou|Criticou|Deixou claro que|Deixou claro|Usei|Deixei claro|Deixei|Respondi|Escrevi|Citei|Expliquei|Defini|Diferenciei|Relacionei|Mencionei|Apresentei|Identifiquei|Apliquei|Descrevi|Comparei|Concluí|Propus|Mostrei|Indiquei|Classifiquei|Sei|Consigo|Falei|Destaquei|Abordei|Trouxe|Entendi)\b:?\s*/i, ''); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const NAO_AVALIAVEL = /(minhas palavras|minha palavra|fonte|bibliograf|abnt|referenc|com as minhas|escrevi com|organizei|letra legivel|do slide|do texto|corretamente o conteudo|conteudo de cada|exemplos? corretos?|exemplo concreto|pelas caracter)/i;
+  // analisa o texto diante dos critérios; tema = enunciado + critérios, para ligar só os alertas do assunto
+  function analisar(txt, crits, tema){
+    const ps = palavras(txt), n = ps.length;
+    const temaN = N(tema || '') + ' ' + N((crits || []).join(' '));
+    const itens = (crits || []).map(c => {
+      if(NAO_AVALIAVEL.test(c)) return {c, st:'manual', achou:[], faltou:[]};
+      // resultados numéricos ("T = 30%"): o número precisa estar junto da grandeza certa
+      const pares = [...String(c).matchAll(/\b([A-Za-z])\s*=\s*([\d,]+%?)/g)];
+      if(pares.length){
+        const BASE = {a:'adenina', t:'timina', c:'citosina', g:'guanina', u:'uracila'}, tn = N(txt);
+        const achou = [], faltou = [];
+        pares.forEach(([, l, v]) => { const L = l.toLowerCase(), num = v.replace('%', '').replace(',', '[,.]');
+          const nome = '(\\b' + L + '\\b' + (BASE[L] ? '|' + BASE[L] : '') + ')';
+          const re = new RegExp(nome + '[^0-9.;]{0,25}\\b' + num + '\\s*%?|\\b' + num + '\\s*%?\\s*(de\\s+)?' + nome);
+          (re.test(tn) ? achou : faltou).push(l + ' = ' + v); });
+        return {c, st: !faltou.length ? 'ok' : achou.length ? 'parcial' : 'falta', cob: achou.length / pares.length, achou, faltou};
+      }
+      const ks = chaves(c); let tot = 0, ok = 0, oposto = false; const achou = [], faltou = [];
+      const tn = N(txt); ks.forEach(k => { tot += k.peso; const r = achar(ps, k, tn); if(r === 'sim'){ ok += k.peso; achou.push(k.w); } else { faltou.push(k.w); if(r === 'oposto') oposto = true; } });
+      const cob = tot ? ok / tot : 0;
+      let st = !tot ? 'manual' : cob >= .6 ? 'ok' : cob >= .3 ? 'parcial' : 'falta';
+      if(oposto && st !== 'falta') st = 'verificar';
+      return {c, st, cob, achou, faltou, oposto};
+    });
+    const al = n ? erros(txt, temaN) : [];
+    const aval = itens.filter(i => i.st !== 'manual');
+    const curta = n < 12;
+    const nada = aval.length && aval.every(i => i.st === 'falta');
+    // com erro conceitual no texto, nenhum ponto pode ser dado como presente sem conferência
+    if(al.length) itens.forEach(i => { if(i.st === 'ok') i.st = 'verificar'; });
+    return {n, curta, itens, alertas:al, inconclusivo: curta || (nada && n >= 40)};
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+  const ROT = {ok:'parece presente', parcial:'parcial', falta:'não encontrei', verificar:'confira', manual:'confira você'};
+  const chip = st => `<em class="ava-chip ava-${st}">${ROT[st]}</em>`;
+  // feedback em 4 partes: acertou, faltou, conceito, como melhorar
+  function html(a, op){
+    op = op || {};
+    const ok = a.itens.filter(i => i.st === 'ok'), parc = a.itens.filter(i => i.st === 'parcial' || i.st === 'verificar'), falta = a.itens.filter(i => i.st === 'falta'), man = a.itens.filter(i => i.st === 'manual');
+    const li = (arr, f) => `<ul>${arr.map(f).join('')}</ul>`;
+    let h = `<div class="ava"><div class="ava-cab"><b>Análise da sua resposta</b><span>orientação, não nota</span></div>`;
+    if(a.curta){
+      h += `<p class="ava-inc"><b>Não dá para avaliar com segurança:</b> a resposta está curta demais para identificar os conceitos. Escreva de 5 a 10 linhas, como na prova, e compare com a resposta modelo.</p></div>`;
+      return h;
+    }
+    if(a.alertas.length) h += `<div class="ava-alerta"><b>Atenção: possível erro conceitual</b>${li(a.alertas, e => `<li>${esc(e.msg)} <span>${esc(e.conceito)}</span></li>`)}</div>`;
+    if(a.inconclusivo) h += `<p class="ava-inc"><b>Não consegui identificar com segurança os conceitos esperados.</b> Talvez você tenha usado outras palavras. Compare sua resposta com a resposta modelo, ponto por ponto, e marque o que ela realmente contém.</p>`;
+    h += `<div class="ava-p"><h5>1. O que você acertou</h5>${ok.length ? li(ok, i => `<li>${esc(semVerbo(i.c))}</li>`) : '<p>Ainda não encontrei nenhum ponto completo. Veja abaixo o que falta.</p>'}</div>`;
+    h += `<div class="ava-p"><h5>2. O que faltou</h5>${parc.length || falta.length ? li(parc.concat(falta), i => `<li>${esc(semVerbo(i.c))}${i.st === 'verificar' ? (a.alertas.length ? ' <small>Os termos aparecem, mas há um possível erro conceitual na resposta. Confira.</small>' : ' <small>Os termos aparecem, mas com sentido negado. Confira se era isso mesmo.</small>') : i.st === 'parcial' && i.faltou.length ? ` <small>Faltou: ${esc(i.faltou.slice(0, 5).join(', '))}.</small>` : ''}</li>`) : '<p>Nada importante parece faltar.</p>'}</div>`;
+    const frasesModelo = String(op.modelo || '').split(/(?<=[.!?])\s+/).filter(f => f.length > 20);
+    const doModelo = i => { if(!frasesModelo.length) return semVerbo(i.c); const ks = chaves(i.c); let m = null, best = 0; frasesModelo.forEach(f => { const pf = palavras(f); const sc = ks.reduce((t, k) => t + (achar(pf, k) === 'nao' ? 0 : k.peso), 0); if(sc > best){ best = sc; m = f; } }); return m || semVerbo(i.c); };
+    const conceitos = [...new Set(a.alertas.map(e => e.conceito).concat(falta.concat(parc).slice(0, 2).map(doModelo)))];
+    h += `<div class="ava-p"><h5>3. O conceito a compreender</h5>${conceitos.length ? li(conceitos, c => `<li>${esc(c)}</li>`) : '<p>Os conceitos centrais aparecem. Confira na resposta modelo se a relação entre eles está correta.</p>'}</div>`;
+    const dicas = [];
+    if(a.alertas.length) dicas.push('Corrija primeiro o erro conceitual apontado: uma palavra certa usada com o sentido errado não conta na prova.');
+    if(falta.length) dicas.push(`Inclua ${falta.length === 1 ? 'o ponto que faltou' : 'os ' + falta.length + ' pontos que faltaram'}, explicando cada um com suas palavras.`);
+    if(parc.length) dicas.push('Complete os pontos parciais: diga o conceito e explique o que ele significa, sem só citar o nome.');
+    if(op.caso) dicas.push('Ligue cada dado do caso ao conceito que o explica ("o fato X mostra Y, porque…").');
+    if(op.exemplo && !/\b(exemplo|como quando|imagine|suponha|ex\.?)\b/.test(N(op.texto || ''))) dicas.push('Dê um exemplo concreto para mostrar que entendeu.');
+    if(!dicas.length) dicas.push('Releia a resposta modelo e veja se a sua explica as relações entre os conceitos, e não só os cita.');
+    h += `<div class="ava-p"><h5>4. Como melhorar</h5>${li(dicas, d => `<li>${esc(d)}</li>`)}</div>`;
+    if(man.length) h += `<p class="ava-nota">${man.length === 1 ? 'Um ponto' : man.length + ' pontos'} da lista dependem de você conferir (como fontes e forma de escrever).</p>`;
+    h += `<p class="ava-nota">A análise procura os conceitos e seus sinônimos no texto. Ela não confirma se o raciocínio está certo: compare com a resposta modelo e marque o que a sua resposta realmente contém.</p></div>`;
+    return h;
+  }
+  return {analisar, html, chip, N, palavras};
+})();
+
 // --- Ferramenta: Conversor para Linguagem Científica ---
 const FRASES = [
   {frase:"Depois que a gente juntou todos os números, deu pra ver que a média das notas subiu bastante do primeiro pro segundo semestre.", esperadas:["a média apresentou aumento","observou-se aumento","os dados indicam"], evitar:["a gente","deu pra ver"], sugestao:"A análise dos dados indicou um aumento na média das notas entre o primeiro e o segundo semestre."},
   {frase:"Olhando pro gráfico que a gente montou, dá pra perceber que a maioria das respostas ficou concentrada bem no meio da escala.", esperadas:["observa-se concentração","majoritariamente concentradas","os dados evidenciam"], evitar:["dá pra perceber","a gente montou"], sugestao:"A representação gráfica evidencia que a maioria das respostas concentrou-se na região intermediária da escala."},
-  {frase:"Quando a gente colocou os bichos numa gaiola diferente, eles ficaram andando de um lado pro outro sem parar durante quase todo o teste.", esperadas:["observou-se comportamento de deambulação","os sujeitos apresentaram"], evitar:["os bichos","a gente colocou"], sugestao:"Observou-se que os sujeitos apresentaram comportamento de deambulação constante ao longo de quase toda a sessão experimental."},
+  {frase:"Quando a gente colocou os bichos numa gaiola diferente, eles ficaram andando de um lado pro outro sem parar durante quase todo o teste.", esperadas:["observou-se comportamento de deambulação","os sujeitos apresentaram"], evitar:["os bichos","a gente colocou"], sugestao:"Após a transferência para uma gaiola diferente, observou-se que os sujeitos apresentaram deambulação constante ao longo de quase toda a sessão experimental."},
   {frase:"Só porque duas coisas acontecem quase ao mesmo tempo não quer dizer necessariamente que uma delas seja a causa direta da outra, sabe.", esperadas:["correlação não implica causalidade","não necessariamente indica relação causal"], evitar:["não quer dizer","sabe"], sugestao:"A ocorrência simultânea de dois eventos não implica necessariamente uma relação de causalidade entre eles."},
   {frase:"A gente reparou que os animais que tomaram o remédio comeram bem menos do que os outros durante todo o período em que o teste rolou.", esperadas:["observou-se redução na ingestão","os sujeitos experimentais apresentaram"], evitar:["a gente reparou","rolou"], sugestao:"Observou-se redução na ingestão alimentar dos sujeitos submetidos ao fármaco em comparação ao grupo controle."},
   {frase:"O número de gente que melhorou foi bem maior no grupo que fez terapia do que no grupo que não fez nada.", esperadas:["a proporção de participantes","foi maior"], evitar:["número de gente","não fez nada"], sugestao:"A proporção de participantes que apresentou melhora foi maior no grupo submetido à terapia em comparação ao grupo controle."},
@@ -17551,7 +17783,7 @@ const FRASES = [
   {frase:"Só porque o número de casos aumentou junto com o preço do combustível não quer dizer que um causou o outro diretamente.", esperadas:["coincidência temporal não implica causalidade","não permite inferir uma relação causal"], evitar:["não quer dizer"], sugestao:"A associação temporal entre as duas variáveis não permite inferir uma relação causal entre elas."},
   {frase:"A gente percebeu que os participantes que estavam mais estressados demoravam bem mais tempo pra responder as perguntas do questionário que a gente aplicou.", esperadas:["observou-se maior tempo de resposta","associação entre estresse e latência"], evitar:["a gente percebeu","a gente aplicou"], sugestao:"Observou-se associação entre níveis mais elevados de estresse e maior tempo de resposta ao instrumento aplicado."},
   {frase:"Quando a gente olhou pra média geral, dava pra ver que esse ano os alunos foram bem melhor do que no ano passado.", esperadas:["a média geral indicou aumento","desempenho superior em relação ao período anterior"], evitar:["dava pra ver","a gente olhou"], sugestao:"A análise da média geral indicou desempenho superior dos alunos no período atual em relação ao ano anterior."},
-  {frase:"Uns bichos ficaram andando de um lado pro outro da gaiola o tempo todo, outros ficaram paradinhos durante quase todo o experimento.", esperadas:["observou-se variabilidade comportamental","padrões distintos de atividade"], evitar:["uns bichos","paradinhos"], sugestao:"Observou-se variabilidade comportamental entre os sujeitos, com padrões distintos de atividade ao longo do experimento."},
+  {frase:"Uns bichos ficaram andando de um lado pro outro da gaiola o tempo todo, outros ficaram paradinhos durante quase todo o experimento.", esperadas:["observou-se variabilidade comportamental","padrões distintos de atividade"], evitar:["uns bichos","paradinhos"], sugestao:"Observou-se variabilidade comportamental entre os sujeitos: alguns apresentaram locomoção constante, enquanto outros permaneceram praticamente imóveis durante o experimento."},
   {frase:"Só porque a amostra era pequena não quer dizer que os resultados não sirvam pra nada, mas precisa ter cuidado na hora de generalizar.", esperadas:["amostra reduzida não invalida os achados","cautela quanto à generalização"], evitar:["não quer dizer","não sirvam pra nada"], sugestao:"A amostra reduzida não invalida os achados, mas recomenda-se cautela quanto à generalização dos resultados."},
   {frase:"A gente separou os participantes em dois grupos só no olho mesmo, sem sortear ninguém direito antes de começar o experimento.", esperadas:["a alocação não foi aleatorizada","pode comprometer a validade interna"], evitar:["a gente separou","só no olho"], sugestao:"A alocação dos participantes não foi aleatorizada, e a ausência de randomização pode comprometer a validade interna do estudo."},
   {frase:"Reparei que quase todo mundo que dormiu pouco errou mais questões na prova do que quem tinha dormido bem na noite anterior.", esperadas:["observou-se associação entre privação de sono e desempenho","dados sugerem correlação"], evitar:["reparei que","quase todo mundo"], sugestao:"Os dados sugerem correlação entre privação de sono e maior número de erros na avaliação realizada."},
@@ -17577,8 +17809,96 @@ function sortear(){
 document.getElementById('shuffleBtn').addEventListener('click', sortear);
 sortear();
 
+// Núcleo de informação de cada frase (mesma ordem de FRASES): o que a versão científica precisa manter.
+// Cada item: [o que é, expressão com sinônimos]. "op" = o sentido contrário (inverteria o resultado). "causal" = a frase nega causa.
+const AUM = '(aument|subi|elev|cresc|maior|superior|melhor|acresc|ganho|incremento|ascens)', DIM = '(reduz|reduc|diminu|menor|menos|inferior|queda|decresc|declin|baixa)';
+const NAO_CAUSA = '((nao|nem)\\b[^.;]{0,40}(implica|indica|significa|permite|garante|comprova|prova|demonstra|autoriza|possibilita|e possivel|basta|suficien|necessariamente|evidencia)[^.;]{0,40}(caus|efeito|eficac|efetiv|atribu)|insuficien[^.;]{0,30}(caus|eficac|infer)|nao caus|sem (relacao|nexo) caus|impossivel (afirmar|atribuir|inferir|concluir))';
+const CONV_NUCLEO = [
+  {g:[['a média', 'medi'], ['o aumento', AUM], ['a comparação entre os semestres', '(semestr|periodo)']], op:DIM},
+  {g:[['a maioria das respostas', '(maioria|maior parte|predomin|majorit|grande parte)'], ['a concentração', '(concentr|agrup|acumul|aglomer|distribu)'], ['a região do meio da escala', '(intermedi|centr|meio|mediana|medio|moderad)']]},
+  {g:[['os sujeitos (animais)', '(animai|sujeit|rato|roedor|especime|cobai)'], ['o ambiente novo', '(gaiola|caixa|ambiente|aparato|condic|contexto)'], ['a locomoção constante', '(deambul|locomo|desloc|andar|andav|moviment|explor|atividade motora)']]},
+  {g:[['a ocorrência simultânea', '(simultan|mesmo tempo|concomit|coocorr|correla|associ|conjunt|temporal)'], ['que isso não basta para afirmar causa', NAO_CAUSA]], causal:true},
+  {g:[['o fármaco', '(farmac|medicament|droga|substanc|remedio|tratad|administr|composto)'], ['a ingestão alimentar', '(ingest|consum|aliment|comida|comer|comeram)'], ['a redução', DIM], ['a comparação com os outros sujeitos', '(compar|control|demais|outros|restante|nao (trat|receb)|grupo)']], op:AUM},
+  {g:[['a melhora', '(melhor|remiss|progress|benefic)'], ['que foi maior (proporção)', '(maior|superior|mais elevad|proporc|percent|taxa)'], ['o grupo com terapia', '(terapi|interven|tratament|psicoterap)'], ['o grupo de comparação', '(control|sem (terapia|interven|tratament)|nao (receb|submet|fez)|compar|outro grupo)']]},
+  {g:[['o sono', '(sono|dorm)'], ['o estresse', '(estress)'], ['a relação inversa', '(negativ|invers|quanto mais[^.;]{0,40}menos|quanto menos[^.;]{0,40}mais)'], ['que não implica causa', '(caus|necessariamente|por si so|isoladamente|unico fator|exclusiv)']], causal:true},
+  {g:[['o registro da frequência', '(registr|contab|contag|frequenc|numero de (vezes|ocorrenc)|quantific|ocorrenc|mensur)'], ['o comportamento de levantar', '(levant|cadeira|assento|sair do lugar)'], ['a comparação entre os grupos', '(grupo|compar)']]},
+  {g:[['a amostra pequena', '(amostr|participant|sujeit|\\bn\\b)[^.;]{0,30}(pequen|reduz|restrit|limitad|baix|insuficien)|(pequen|reduz|restrit|limitad|baix|insuficien)[^.;]{0,20}(amostr|numero de particip|participant)'], ['o limite à confiança', '(limit|comprom|restring|reduz|cautel|fragil|baixa|afet|prejudic)[^.;]{0,50}(confiab|generaliz|valid|precis|robust|inferenc|conclus|poder)|(confiab|generaliz|valid)[^.;]{0,30}(limit|comprom|reduz|restrit|baixa)']]},
+  {g:[['a variabilidade', '(variab|dispers|heterog|vari)'], ['entre os participantes', '(particip|individu|sujeit|pessoa|respondent|interindividu)'], ['a ausência de padrão', '(sem (um )?padr|ausencia de (um )?padr|nao [^.;]{0,25}padr|inconsist|irregular|nao (foi|e) possivel identificar)']]},
+  {g:[['o estímulo sonoro', '(estimul[^.;]{0,15}(sonor|auditiv|acustic)|\\bsom\\b|sonor|palm|ruido|audit)'], ['a resposta de orientação', '(orient|cabeca|rotac|direcion|respost)'], ['a rapidez', '(imediat|rapid|latenc|curto|logo|instant|prontamente|em seguida|breve)']]},
+  {g:[['a maioria dos participantes', '(maioria|maior parte|predomin|majorit)'], ['a ansiedade', '(ansied|ansios)'], ['manhã em relação à noite', '(matutin|manha)[^.;]{0,80}(notur|noite)|(notur|noite)[^.;]{0,80}(matutin|manha)']]},
+  {g:[['a melhora de alguns pacientes', '(melhor|progress|remiss)'], ['que isso não permite concluir eficácia', '((nao|nem)\\b[^.;]{0,40}(permit|possibilit|autoriz|suficien|possivel|garante|comprova|basta|implica|indica)[^.;]{0,40}(efica|efetiv|eficien|caus|atribu|conclu|infer)|insuficien|impossivel (afirmar|atribuir|inferir|concluir))']], causal:true},
+  {g:[['o registro do tempo', '(tempo|durac|latenc|registr|mensur|cronometr)'], ['a tarefa', '(tarefa|quebra|resoluc|problema|execuc|desafio)'], ['a comparação entre os grupos', '(compar|grupo)']]},
+  {g:[['a associação', '(associ|correla|relac|tendenc)'], ['a idade', '(idade|velh|etari|envelhec|mais velho)'], ['o desempenho (erros)', '(erro|desempenh|acert|precis|rendiment)'], ['a cautela sobre a causa', '(caus|coincid|acaso|cautel|necessariamente|aparente|casual|outros fatores)']], causal:true},
+  {g:[['a diferença de desempenho', '(diferen|superior|melhor|desempenh|discrep)'], ['entre os grupos', '(grupo)']]},
+  {g:[['a observação ou registro', '(observ|registr|frequenc|verific|anot|contab)'], ['o brincar sozinho', '(individual|sozinh|isolad|solitar)'], ['o brincar em grupo', '(grupo|coletiv|interac|pares|social|conjunt)']]},
+  {g:[['a divisão igual', '(metade|50|cinquenta|equilibr|igualment|dividid|simetr|homogen|equitativ)'], ['respostas afirmativas e negativas', '(afirmativ|positiv|favorav|concord)[^.;]{0,60}(negativ|desfavorav|discord)|(negativ|desfavorav|discord)[^.;]{0,60}(afirmativ|positiv|favorav|concord)|\\bsim\\b[^.;]{0,40}\\bnao\\b']]},
+  {g:[['a associação temporal', '(simultan|concomit|associ|correla|coocorr|paralel|conjunt|temporal|aument)'], ['que isso não prova causa', NAO_CAUSA]], causal:true},
+  {g:[['o estresse', '(estress)'], ['o maior tempo de resposta', '(tempo[^.;]{0,25}(respost|reac|resolu)|latenc|demor|lentid|lent)'], ['a relação entre os dois', '(associ|relac|correl|maior|elev|apresent|quanto mais)']]},
+  {g:[['a média geral', '(medi)'], ['o desempenho superior', '(superior|melhor|aument|elev|maior)'], ['a comparação com o ano anterior', '(anterior|passad|ano)']], op:'(inferior|pior|diminu|reduz|queda)'},
+  {g:[['a variabilidade entre os sujeitos', '(variab|diferen|distint|heterog|varia)'], ['alta atividade em uns', '(ativ|locomo|moviment|deambul|desloc|explor)'], ['baixa atividade em outros', '(imobil|imov|inativ|parad|reduz|baix|repouso|pouca|estatic|menor)']]},
+  {g:[['a amostra pequena', '(amostr|participant)[^.;]{0,30}(pequen|reduz|restrit|limitad)|(pequen|reduz|restrit|limitad)[^.;]{0,20}(amostr|participant)'], ['que isso não invalida os achados', '((nao|nem)\\b[^.;]{0,20}(invalid|anul|descart|desqualific|torna[^.;]{0,10}(inutil|irrelevan))|mantem[^.;]{0,20}(valor|relevan|utilidade)|ainda (assim|sao|possuem)|relevan|contribu)'], ['a cautela na generalização', '(cautel|cuidad|prudenc|limit|restri|ressalva)[^.;]{0,50}generaliz|generaliz[^.;]{0,50}(limit|restrit|cautel|cuidad)']]},
+  {g:[['a alocação nos grupos', '(aloc|distribu|divid|separ|design|atribu|composic)'], ['que não foi aleatória', '((nao|sem)\\b[^.;]{0,25}(aleator|randomiz|sorte|casualiz)|ausencia de (aleator|randomiz|sorteio)|arbitr|criterio subjetiv|conveniencia|intencional)']]},
+  {g:[['o sono reduzido', '(sono|dorm|privac|insonia)'], ['os erros na prova', '(erro|desempenh|acert|rendiment)'], ['a associação', '(associ|correl|relac|tendenc|quanto menos|maior numero|mais erros)']]},
+  {g:[['o gráfico', '(grafic|representac|figura)'], ['o humor', '(humor|afet|estado emocional|emoc)'], ['a variação ao longo da semana', '(variac|flutuac|mudanc|oscil|evoluc|alterac)[^.;]{0,60}(semana|dias|tempo|period)|(semana|dias|period)[^.;]{0,40}(variac|flutuac|mudanc|oscil)']]},
+  {g:[['a alta variabilidade', '(variab|dispers|desvio|heterog)'], ['entre os participantes', '(particip|individu|sujeit|pessoa|respondent|respost|interindividu)']]},
+  {g:[['a mudança do sono como outra explicação', '(confus|confund|interveni|estranh|alternativ|concomit|simultan|outra variavel|terceira variavel)'], ['que isso impede isolar o efeito do remédio', '((nao|nem)\\b[^.;]{0,30}(isol|atribu|determin|afirmar|conclu|identific|possivel|permit|separ|distingu)|impossib|impede|inviabil|dificult|compromet)']], causal:true},
+  {g:[['o valor atípico', '(atipic|outlier|discrepan|extrem|aberrante|discrep|fora do padrao)'], ['a influência na média', '(influenc|elev|distorc|envies|afet|alter|inflacion|compromet)[^.;]{0,40}medi|medi[^.;]{0,40}(influenc|elev|distorc|afet|alter|inflacion)']]},
+  {g:[['o registro dos sorrisos', '(frequenc|registr|contag|contab|numero de|quantific)[^.;]{0,40}sorri|sorri[^.;]{0,40}(frequenc|registr|contag|contab)'], ['o uso como medida do conforto', '(indicador|medida|operacion|parametro|estimar|avaliar|mensur|aferir|proxy)']]}
+];
+// marcas do texto informal; primeira pessoa é só um ajuste de estilo
+const CONV_INFORMAL = [/\ba gente\b/, /\bpra\b|\bpro\b|\bpros\b/, /\b(da|deu|dava|deu pra) pra\b|\bda pra\b|\bdeu pra\b|\bdava pra\b/, /\b(ta|tava|tavam)\b/, /\bsabe\b[,.!?]?\s*$/, /\btipo assim\b/, /\b(bicho|bichos|paradinh\w*|rolou|no olho|fora da curva|de verdade|bem dividido|quase todo mundo|ficou de olho)\b/, /\bbem (mais|menos|maior|menor|grande|pequen\w*|claro|definid\w*|melhor|fora)\b/, /\b(reparei|reparamos|reparou|percebi|percebemos|vi que|vimos que|olhando)\b/];
+const CONV_1P = /\b(eu|nos|nosso|nossa|nossos|nossas|observamos|verificamos|percebemos|notamos|fizemos|contamos|separamos|concluimos)\b/;
+const CONV_CIENT = /\b(observ\w*|verific\w*|constat\w*|registr\w*|evidenci\w*|indic\w*|sugere\w*|sugerem|demonstr\w*|revel\w*|apresent\w*|dados|amostra|participantes|sujeitos|resultados?|analise|nota-se|nota se|identific\w*|aponta\w*|mostr\w*)\b/;
+function convAvaliar(txt, i){
+  const N = window.AVA.N, t = ' ' + N(txt).replace(/[–—-]/g, ' ') + ' ', nuc = CONV_NUCLEO[i] || {g:[]};
+  const pal = t.trim().split(/\s+/).length;
+  const tem = re => new RegExp(re).test(t);
+  const presentes = nuc.g.filter(g => tem(g[1])), ausentes = nuc.g.filter(g => !tem(g[1]));
+  const informais = CONV_INFORMAL.map(re => (t.match(re) || [])[0]).filter(Boolean).map(s => s.trim());
+  const primeira = CONV_1P.test(t), cientifico = CONV_CIENT.test(t);
+  const erros = [];
+  if(nuc.causal && /\b(caus\w*|provoc\w*|comprov\w*|prova que|determin\w*)\b/.test(t) && !/\b(nao|nem|sem|insuficien|impossivel|cautel|necessariamente|aparente|hipotes\w*)\b/.test(t))
+    erros.push({msg:'A sua versão afirma uma relação de causa que a frase original não permite.', conceito:'Quando dois fatos variam juntos, isso mostra associação, não causa. Para afirmar causa é preciso um desenho experimental que controle as outras explicações.'});
+  if(nuc.op && tem(nuc.op) && !tem(nuc.g.find(g => /aument|reduz|superior/.test(g[1]))?.[1] || '$^'))
+    erros.push({msg:'O sentido do resultado parece invertido em relação à frase original.', conceito:'A reescrita científica muda o registro da linguagem, mas precisa manter exatamente o que foi observado, inclusive a direção do efeito.'});
+  return {pal, presentes, ausentes, informais, primeira, cientifico, erros, total:nuc.g.length};
+}
+function convHTML(a){
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+  const li = arr => `<ul>${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const nucOk = a.presentes.length === a.total, nucParte = a.presentes.length >= Math.ceil(a.total / 2);
+  let classe, titulo;
+  if(a.pal < 6){ classe = 'partial'; titulo = 'Resposta curta demais para avaliar com segurança.'; }
+  else if(a.erros.length){ classe = 'bad'; titulo = 'A linguagem pode até estar formal, mas o conteúdo mudou.'; }
+  else if(!a.presentes.length){ classe = 'partial'; titulo = 'Não consegui confirmar se o conteúdo foi mantido.'; }
+  else if(nucOk && !a.informais.length){ classe = 'good'; titulo = 'Boa! Linguagem científica e conteúdo preservado.'; }
+  else { classe = 'partial'; titulo = 'Bom caminho, mas ainda dá para ajustar.'; }
+  const acertos = [], faltas = [], conceitos = [], dicas = [];
+  if(a.presentes.length) acertos.push('Manteve ' + a.presentes.map(g => g[0]).join(', ') + '.');
+  if(!a.informais.length && a.pal >= 6) acertos.push('Não usou expressões do dia a dia.');
+  if(a.cientifico) acertos.push('Usou vocabulário de relato científico.');
+  a.erros.forEach(e => { faltas.push(e.msg); conceitos.push(e.conceito); });
+  if(a.ausentes.length) faltas.push('Não encontrei ' + a.ausentes.map(g => g[0]).join(', ') + '.');
+  if(a.informais.length) faltas.push('Ainda há linguagem informal: "' + a.informais.map(esc).join('", "') + '".');
+  if(!a.cientifico && a.pal >= 6 && !nucOk) faltas.push('Faltam verbos de relato científico (observou-se, verificou-se, os dados indicam).');
+  if(a.ausentes.length) conceitos.push('Reescrever em linguagem científica não é trocar palavras: a versão precisa manter toda a informação da frase original, sem acrescentar nem tirar conclusões.');
+  if(a.informais.length || !a.cientifico) conceitos.push('O texto científico é impessoal e preciso: descreve o que foi observado e com quem, sem gírias, intensificadores vagos ("bem maior") ou opinião.');
+  if(a.primeira) dicas.push('Prefira a forma impessoal ("observou-se", "registrou-se") à primeira pessoa ("nós observamos").');
+  if(a.informais.length) dicas.push('Troque as expressões informais por termos técnicos: "a gente" por "os pesquisadores" ou voz passiva, "bem maior" por "maior" ou "superior".');
+  if(a.ausentes.length) dicas.push('Inclua ' + a.ausentes.map(g => g[0]).join(', ') + '.');
+  a.erros.forEach(() => dicas.push('Volte à frase original e confira se você não mudou o que ela afirma.'));
+  if(!dicas.length) dicas.push('Compare com a sugestão de resposta: há várias formas corretas, a sua não precisa ser igual.');
+  let h = `<strong>${titulo}</strong>`;
+  if(a.pal < 6){ h += '<p>Escreva a frase inteira em linguagem científica. Depois compare com a sugestão.</p>'; return {classe, h}; }
+  if(!a.presentes.length && !a.erros.length) h += '<p>Talvez você tenha usado outras palavras. Compare a sua versão com a sugestão de resposta e veja se manteve o que a frase original diz.</p>';
+  h += `<div class="ava-p"><h5>1. O que você acertou</h5>${acertos.length ? li(acertos.map(esc)) : '<p>Ainda nada confirmado.</p>'}</div>`;
+  h += `<div class="ava-p"><h5>2. O que faltou</h5>${faltas.length ? li(faltas.map(esc)) : '<p>Nada parece faltar.</p>'}</div>`;
+  h += `<div class="ava-p"><h5>3. O conceito a compreender</h5>${conceitos.length ? li(conceitos.map(esc)) : '<p>Linguagem científica: impessoal, precisa e fiel ao que foi observado.</p>'}</div>`;
+  h += `<div class="ava-p"><h5>4. Como melhorar</h5>${li(dicas.map(esc))}</div>`;
+  return {classe, h};
+}
 document.getElementById('corrigirBtn').addEventListener('click', ()=>{
-  const resposta = document.getElementById('respostaInput').value.trim().toLowerCase();
+  const resposta = document.getElementById('respostaInput').value.trim();
   const box = document.getElementById('feedbackBox');
   const revealBtn = document.getElementById('revealBtn');
   if(!resposta){
@@ -17586,25 +17906,9 @@ document.getElementById('corrigirBtn').addEventListener('click', ()=>{
     box.innerHTML = '<strong>Escreva sua versão antes de corrigir.</strong>';
     return;
   }
-  const acertos = atual.esperadas.filter(termo => resposta.includes(termo));
-  const informais = atual.evitar.filter(termo => resposta.includes(termo));
-  let html = '';
-  if(acertos.length > 0 && informais.length === 0){
-    box.className = 'pfeedback show good';
-    html = '<strong>Boa! Sua resposta usa linguagem científica adequada.</strong>';
-    html += `<p>Identificamos o uso de: "${acertos.join('", "')}".</p>`;
-  } else if(acertos.length > 0 && informais.length > 0){
-    box.className = 'pfeedback show partial';
-    html = '<strong>Quase lá: ainda tem expressão informal na resposta.</strong>';
-    html += `<p>Você usou corretamente: "${acertos.join('", "')}".</p>`;
-    html += `<p>Mas ainda apareceu linguagem informal: "${informais.join('", "')}", tente substituir por um termo mais impessoal/técnico.</p>`;
-  } else {
-    box.className = 'pfeedback show bad';
-    html = '<strong>Ainda não identifiquei linguagem científica na resposta.</strong>';
-    html += '<p>Pense em como reformular de forma impessoal (ex: usando "observa-se", "verificou-se", "sugere-se") e evite expressões do dia a dia.</p>';
-    if(informais.length > 0) html += `<p>Expressões informais encontradas: "${informais.join('", "')}".</p>`;
-  }
-  box.innerHTML = html;
+  const r = convHTML(convAvaliar(resposta, FRASES.indexOf(atual)));
+  box.className = 'pfeedback show ' + r.classe;
+  box.innerHTML = r.h;
   revealBtn.style.display = 'inline-block';
 });
 document.getElementById('revealBtn').addEventListener('click', ()=>{
@@ -17778,9 +18082,17 @@ document.getElementById('varCorrigirBtn').addEventListener('click', ()=>{
     box.innerHTML = `<strong>Acertou todos os ${total}!</strong> Você identificou corretamente cada elemento do desenho experimental.`;
   } else {
     box.className = 'pfeedback show partial';
-    box.innerHTML = `<strong>${acertos} de ${total} corretos.</strong><p>Revise: ${erros.join(', ')}.</p>`;
+    const certos = [...selects].filter(sel => sel.value === varAtual.campos[sel.dataset.campo]).map(sel => VAR_LABELS[sel.dataset.campo]);
+    const errados = [...selects].filter(sel => sel.value !== varAtual.campos[sel.dataset.campo]);
+    const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    box.innerHTML = `<strong>${acertos} de ${total} corretos.</strong>`
+      + `<div class="ava-p"><h5>1. O que você acertou</h5>${certos.length ? li(certos) : '<p>Nenhum campo ainda.</p>'}</div>`
+      + `<div class="ava-p"><h5>2. O que faltou</h5>${li(errados.map(sel => `<b>${VAR_LABELS[sel.dataset.campo]}:</b> você marcou "${escHTML(sel.value)}". O certo é "${escHTML(varAtual.campos[sel.dataset.campo])}".`))}</div>`
+      + `<div class="ava-p"><h5>3. O conceito a compreender</h5>${li([...new Set(errados.map(sel => VAR_DEF[sel.dataset.campo]))])}</div>`
+      + `<div class="ava-p"><h5>4. Como melhorar</h5>${li(['Comece pela VI: pergunte "o que o pesquisador muda de propósito?". Depois a VD: "o que ele mede para ver o efeito?".', 'O grupo experimental recebe a VI; o controle é a base de comparação. O que fica igual para todos é variável de controle.'])}</div>`;
   }
 });
+const VAR_DEF = {vi:'Variável independente: o que o pesquisador manipula (a possível causa).', vd:'Variável dependente: o que é medido para ver o efeito da VI.', grupoExp:'Grupo experimental: recebe a condição que está sendo testada.', grupoCtrl:'Grupo controle: não recebe a condição testada (ou recebe a condição padrão) e serve de comparação.', varControle:'Variável de controle: o que é mantido igual para todos, para que só a VI explique a diferença.', hipotese:'Hipótese: previsão testável de como a VI vai afetar a VD.'};
 
 // --- Ferramenta: Monte o Experimento (Psicologia Experimental) ---
 const MONTAR_CENARIOS = [
@@ -18049,7 +18361,7 @@ const RP_CENARIOS = [
   {situacao:"Um funcionário para de receber cobranças repetidas do chefe assim que entrega o relatório atrasado.", correta:'Reforço Negativo', explicacao:"Um estímulo desagradável (as cobranças) é removido depois do comportamento (entregar o relatório), aumentando a chance de esse comportamento se repetir: isso é reforço negativo, não punição."},
   {situacao:"Uma criança que bate no irmão perde o direito de assistir TV à noite.", correta:'Punição Negativa', explicacao:"Um estímulo agradável (assistir TV) é removido após o comportamento, e o comportamento tende a diminuir: isso é punição negativa (também chamada de custo de resposta)."},
   {situacao:"Um aluno que fala palavrão na sala recebe uma tarefa extra de redação como consequência.", correta:'Punição Positiva', explicacao:"Um estímulo desagradável (a tarefa extra) é adicionado após o comportamento, e o comportamento tende a diminuir: isso é punição positiva."},
-  {situacao:"Quando o cachorro puxa a guia, a coleira aperta; quando ele anda ao lado do dono, a coleira afrouxa. Com o tempo, ele passa a andar sem puxar.", correta:'Reforço Negativo', explicacao:"O comportamento de andar sem puxar é fortalecido pela retirada de um estímulo desagradável (a coleira apertando): reforço negativo."},
+  {situacao:"A coleira do cachorro está apertando. Assim que ele volta para o lado do dono, a coleira afrouxa. Com o tempo, ele passa a voltar para o lado do dono cada vez mais rápido.", correta:'Reforço Negativo', explicacao:"Voltar para o lado do dono retira um estímulo desagradável (a coleira apertando), e esse comportamento fica mais frequente: reforço negativo. (Se a pergunta fosse sobre puxar a guia e a coleira apertar, seria punição positiva do puxar.)"},
   {situacao:"Um adolescente ganha folga das tarefas domésticas por uma semana depois de tirar notas altas.", correta:'Reforço Negativo', explicacao:"Apesar de parecer uma recompensa, o que acontece aqui é a remoção de uma exigência aversiva (as tarefas domésticas) após o comportamento desejado (tirar notas altas): isso é reforço negativo, não positivo. Reforço positivo seria adicionar algo agradável (como um presente), não retirar uma obrigação."},
   {situacao:"Um motorista recebe multa por excesso de velocidade.", correta:'Punição Positiva', explicacao:"Um estímulo desagradável (a multa) é adicionado após o comportamento, e o comportamento tende a diminuir: punição positiva."},
   {situacao:"Uma criança guarda os brinquedos rapidamente para evitar ouvir a mãe repetindo o pedido várias vezes.", correta:'Reforço Negativo', explicacao:"O comportamento de guardar os brinquedos é reforçado pela remoção de um estímulo desagradável (os pedidos repetidos): reforço negativo."}
@@ -19298,8 +19610,9 @@ criarClassificador({pre:'pa', cenarios:PA_CENARIOS, opcoes:['Parassimpático','S
   }
   function proxima(){ const l = lista(); const k = l.indexOf(atual); mostra(l[(k+1) % l.length]); }
   function ver(){
-    const q = TD[atual];
-    $('tdModelo').innerHTML = `<h4>Resposta-modelo</h4><p style="margin:0 0 12px;">${escHTML(q.m)}</p><h4>Pontos que não podem faltar</h4>${q.k.map((k,j)=>`<label class="td-check"><input type="checkbox" data-td-k="${j}"><span>${escHTML(k)}</span></label>`).join('')}<div class="td-placar" id="tdPlacar">Marque os pontos que a sua resposta incluiu.</div>`;
+    const q = TD[atual], txt = $('tdResp').value.trim();
+    const an = txt ? window.AVA.analisar(txt, q.k, q.a + ' ' + q.p) : null;
+    $('tdModelo').innerHTML = (an ? window.AVA.html(an, {exemplo: /exempl/i.test(q.p), texto: txt}) : '') + `<h4>Resposta-modelo</h4><p style="margin:0 0 12px;">${escHTML(q.m)}</p><h4>Pontos que não podem faltar</h4>${q.k.map((k,j)=>`<label class="td-check"><input type="checkbox" data-td-k="${j}"><span>${escHTML(k)}${an && !an.curta ? window.AVA.chip(an.itens[j].st) : ''}</span></label>`).join('')}<div class="td-placar" id="tdPlacar">Marque os pontos que a sua resposta incluiu.</div>`;
     $('tdModelo').hidden = false;
   }
   $('tdFiltros').addEventListener('click', e=>{ const b = e.target.closest('[data-td-f]'); if(!b) return; filtro = b.dataset.tdF; filtros(); mostra(lista()[0]); });
@@ -21094,7 +21407,7 @@ function roteiroHTML(r){
           <p class="rt-aviso" hidden>Escreva pelo menos uma frase antes de conferir, ou use "Ver a resposta sem escrever".</p>
         </div>
         <div class="rt-revela" data-rt-revela="${i}"${v.v ? '' : ' hidden'}>
-          ${v.t ? `<h4 class="rt-h">Você escreveu</h4><div class="rt-sua"><p>${escHTML(v.t)}</p></div>` : ''}
+          ${v.t ? `<h4 class="rt-h">Você escreveu</h4><div class="rt-sua"><p>${escHTML(v.t)}</p></div>${window.AVA ? window.AVA.html(window.AVA.analisar(v.t, q.confira, [q.tema, q.caso].concat(q.pede || []).join(' ')), {caso: !!q.caso, exemplo: (q.pede || []).some(x => /exempl/i.test(x)), texto: v.t}) : ''}` : ''}
           <h4 class="rt-h">Resposta</h4><div class="rt-resp">${q.resposta.map(p=>`<p>${escHTML(p)}</p>`).join('')}</div>
           <button class="link-btn" data-rt-refazer="${i}">Tentar de novo</button>
         </div>`; })()}` : `<h4 class="rt-h">Perguntas norteadoras</h4>
@@ -26161,9 +26474,11 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     const q = ds.qs[ds.i]; const txt = pulou ? '' : document.getElementById('dsTxt').value.trim();
     if(!pulou && txt.length < 3){ document.getElementById('dsErro').hidden = false; return; }
     ds.pulou = pulou;
+    const an = pulou ? null : window.AVA.analisar(txt, q.crit, [q.tema, q.q, q.caso].join(' '));
     abrirDs(cabeca(q) + (pulou ? '' : `<div class="ds-sua"><span>Sua resposta</span><p>${escHTML(txt)}</p></div>`) +
+      (an ? window.AVA.html(an, {caso: q.tipo === 'caso', exemplo: /exempl/i.test(q.q), texto: txt}) : '') +
       (pulou ? `<p class="ds-rot">O que a resposta precisa ter</p><ol class="ds-crit-lista">${q.crit.map(c => `<li>${escHTML(c)}</li>`).join('')}</ol>`
-        : `<p class="ds-rot">Corrija como um professor: marque o que a sua resposta contém</p><div class="ds-crit">${q.crit.map((c, j) => `<label><input type="checkbox" data-ds-c="${j}"><span>${escHTML(c)}</span></label>`).join('')}</div>`) +
+        : `<p class="ds-rot">Corrija como um professor: marque o que a sua resposta contém</p><div class="ds-crit">${q.crit.map((c, j) => `<label><input type="checkbox" data-ds-c="${j}"><span>${escHTML(c)}${an && !an.curta ? window.AVA.chip(an.itens[j].st) : ''}</span></label>`).join('')}</div>`) +
       `<details class="ds-modelo"${pulou ? ' open' : ''}><summary>Resposta modelo</summary><p>${escHTML(q.modelo)}</p></details>
       <p class="conta-priv">Feita a partir dos resumos do site, que seguem o material de aula. Compare com o que o professor cobra.</p>
       <div class="ben-acoes"><button class="conta-btn" data-ds-prox>${ds.i === ds.qs.length - 1 ? 'Ver resultado' : 'Próxima pergunta'}</button></div>`);

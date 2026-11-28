@@ -427,7 +427,7 @@ maisFerramentas('13', [
       function intensidadeL(){ return l.serie === 'asc' ? l.i * 5 : 80 - l.i * 5; }
       function desenharL(){ var fim = l.asc != null && l.desc != null;
         det.querySelector('.pf-l').innerHTML = '<p class="pf-txt">Apresente sons cada vez ' + (l.serie === 'asc' ? '<b>mais fortes</b> (série crescente, a partir de 0)' : '<b>mais fracos</b> (série decrescente, a partir de 80)') + ' até a resposta do participante mudar.</p>'
-          + (fim ? '<p class="pf-txt">Série crescente: mudou em <b>' + l.asc + '</b>. Série decrescente: mudou em <b>' + l.desc + '</b>. Qual é o limiar absoluto (a média dos dois pontos de mudança)?</p><div class="lb-resp"><input type="number" class="pf-resp" placeholder="Limiar"></div>' : '<button class="shuffle-btn pf-som" style="margin-top:0">Tocar som de intensidade ' + intensidadeL() + '</button>')
+          + (fim ? '<p class="pf-txt">Série crescente: mudou em <b>' + l.asc + '</b>. Série decrescente: mudou em <b>' + l.desc + '</b>. Qual é o limiar absoluto (a média dos dois pontos de mudança)?</p><div class="lb-resp"><input type="text" inputmode="decimal" class="pf-resp" placeholder="Limiar"></div>' : '<button class="shuffle-btn pf-som" style="margin-top:0">Tocar som de intensidade ' + intensidadeL() + '</button>')
           + '<div class="pf-hist">' + l.reg.map(function(h){ return '<span>' + h + '</span>'; }).join('') + '</div>'; }
       det.addEventListener('click', function(e){
         var a = e.target.closest('[data-pf]'); if(a){ aba = a.dataset.pf; det.querySelectorAll('[data-pf]').forEach(function(b){ b.classList.toggle('on', b === a); }); det.querySelector('.pf-w').hidden = aba !== 'w'; det.querySelector('.pf-l').hidden = aba !== 'l'; fb.className = 'pfeedback'; return; }
@@ -442,7 +442,7 @@ maisFerramentas('13', [
         if(aba === 'w'){ var alvo = w.p + w.p / 40, ok = w.v === alvo;
           fbMostrar(fb, ok, (ok ? '<b>Certo!</b> ' : '<b>Ainda não.</b> ') + 'Com a razão de 1:40 de Weber, para ' + w.p + ' g a diferença apenas perceptível é ' + (w.p / 40) + ' g: o menor peso sentido como diferente é <b>' + alvo + ' g</b>.'); reg(ok); }
         else { if(l.asc == null || l.desc == null){ fbMostrar(fb, false, 'Termine as duas séries antes de corrigir.'); fb.classList.add('aviso'); return; }
-          var v = parseFloat((det.querySelector('.pf-resp') || {}).value), certo = (l.asc + l.desc) / 2, ok2 = Math.abs(v - certo) < 0.01;
+          var v = parseFloat(String((det.querySelector('.pf-resp') || {}).value || '').replace(',', '.').replace(/[^0-9.\-]/g, '')), certo = (l.asc + l.desc) / 2, ok2 = Math.abs(v - certo) < 0.01;
           fbMostrar(fb, ok2, (ok2 ? '<b>Certo!</b> ' : '<b>Confira:</b> ') + 'Limiar = (' + l.asc + ' + ' + l.desc + ') / 2 = <b>' + certo + '</b>. No método dos limites, usam-se séries crescentes e decrescentes e a média dos pontos em que a resposta muda.'); reg(ok2); }
       });
       det.querySelector('.shuffle-btn:not(.pf-perg):not(.pf-som)').addEventListener('click', function(){ fb.className = 'pfeedback'; if(aba === 'w') novoW(); else novoL(); });
