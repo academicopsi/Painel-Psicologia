@@ -17558,7 +17558,7 @@ window.AVA = (function(){
     + 'contra conforme segundo cerca quanto quanta tanto tanta tal tais qualquer quaisquer dois duas tres primeiro primeira segundo segunda geral exemplo exemplos possivel '
     + 'identificou explicou descreveu mencionou relacionou citou indicou definiu diferenciou argumentou apresentou lembrou afirmou mostrou classificou formulou concluiu comparou analisou destacou apontou '
     + 'considerou reconheceu propos sugeriu usou deu aplicou tratou interpretou calculou justificou listou criticou deixou claro claramente respondeu escreveu '
-    + 'usei deixei respondi escrevi citei expliquei defini diferenciei relacionei mencionei apresentei identifiquei apliquei descrevi comparei conclui propus mostrei lembrei indiquei classifiquei identifica relaciona explica define cita aplica descreve diferencia compara apresenta justifica escolheu interpretou ligacao ambos enfase enfases presentes levando correto corretos corretamente calculou conteudo slide texto sei consigo falei destaquei abordei trouxe entendi entendo diferenciar descrever apontar explicar citar mencionar definir identificar relacionar comparar dar reconhecer reconheco diferenca diferencas consegue sabe').split(/\s+/));
+    + 'usei deixei respondi escrevi citei expliquei defini diferenciei relacionei mencionei apresentei identifiquei apliquei descrevi comparei conclui propus mostrei lembrei indiquei classifiquei identifica relaciona explica define cita aplica descreve diferencia compara apresenta justifica escolheu interpretou ligacao ambos enfase enfases presentes levando correto corretos corretamente calculou importancia importante conteudo slide texto sei consigo falei destaquei abordei trouxe entendi entendo diferenciar descrever apontar explicar citar mencionar definir identificar relacionar comparar dar reconhecer reconheco diferenca diferencas consegue sabe').split(/\s+/));
   // grupos de equivalência (prefixos sem acento): basta um deles aparecer
   const SIN = [
     ['aument', 'elev', 'cresc', 'maior', 'acelera', 'intensific', 'subi', 'sobe', 'amplia'],
@@ -17591,7 +17591,7 @@ window.AVA = (function(){
     ['famil', 'parent', 'pais', 'filhos'], ['trabalh', 'emprego', 'profiss', 'ocupac'], ['identidad', 'papel social'],
     ['vinculo', 'relacion', 'amizad', 'convivi'], ['renda', 'dinheiro', 'financ', 'salari'],
     ['fala', 'linguag', 'verbal', 'palavra'], ['signo', 'simbol', 'instrument'],
-    ['nucleotid', 'bases nitrogen'], ['ponte', 'ligac'], ['hidrogen'], ['codon', 'trinca'], ['parada', 'termin', 'stop'], ['constru', 'cria', 'gera', 'elabor', 'form'], ['falh', 'insuficien', 'fracass']
+    ['nucleotid', 'bases nitrogen'], ['ponte', 'ligac'], ['hidrogen'], ['codon', 'trinca'], ['parada', 'termin', 'stop'], ['constru', 'cria', 'gera', 'elabor', 'form'], ['falh', 'insuficien', 'fracass'], ['singular', 'unic', 'particular', 'propri'], ['aprecia', 'experiment', 'frui', 'contempl']
   ];
   const SUF = ['amentos', 'imentos', 'amento', 'imento', 'mente', 'acoes', 'icoes', 'acao', 'icao', 'coes', 'cao', 'izacao', 'idades', 'idade', 'ivos', 'ivas', 'ivo', 'iva',
     'ismo', 'istas', 'ista', 'ancia', 'encia', 'antes', 'ante', 'entes', 'ente', 'adores', 'ador', 'adora', 'ados', 'adas', 'ado', 'ada', 'idos', 'idas', 'ido', 'ida',
@@ -17705,7 +17705,7 @@ window.AVA = (function(){
         const achou = [], faltou = [];
         pares.forEach(([, l, v]) => { const L = l.toLowerCase(), num = v.replace('%', '').replace(',', '[,.]');
           const nome = '(\\b' + L + '\\b' + (BASE[L] ? '|' + BASE[L] : '') + ')';
-          const re = new RegExp(nome + '[^0-9.;]{0,25}\\b' + num + '\\s*%?|\\b' + num + '\\s*%?\\s*(de\\s+)?' + nome);
+          const re = new RegExp(nome + '[^0-9.;]{0,25}(?:[0-9,.²^ ]+=\\s*)?\\b' + num + '\\s*%?|\\b' + num + '\\s*%?\\s*(de\\s+)?' + nome);
           (re.test(tn) ? achou : faltou).push(l + ' = ' + v); });
         return {c, st: !faltou.length ? 'ok' : achou.length ? 'parcial' : 'falta', cob: achou.length / pares.length, achou, faltou};
       }
