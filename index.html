@@ -20088,40 +20088,42 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
 }
 
 // --- Placar "Arquivo Vivo em números" ---
+// recalcula sozinho: conta os exercícios e as questões de todos os simulados (o 1º semestre entra quando o arquivo dele carrega)
 (function(){
-  const totalDisciplinas = DISC[1].length + DISC[2].length;
-  const totalFerramentas = document.querySelectorAll('#viewFerramentas .tool-card').length + STUDY.length;
-  const totalQuestoes = FRASES.length + VAR_CENARIOS.length + MONTAR_CENARIOS.length + RP_CENARIOS.length + PD_CENARIOS.length + PE_CENARIOS.length + TD_CENARIOS.length + NT_CENARIOS.length + SN_CENARIOS.length + MM_CENARIOS.length + GM_CARACTERISTICAS.length + LL_CENARIOS.length + FE_CENARIOS.length + BRAIN_REGIOES.length + FERT_FASES.length + ES_CENARIOS.length + BD_CENARIOS.length + VG_CENARIOS.length + CI_CENARIOS.length + DX_MARCOS.length + ME_CENARIOS.length + SA_CENARIOS.length + NC_CENARIOS.length + DT_CENARIOS.length + NM_CENARIOS.length + AC_CENARIOS.length;
-  const totalVideos = Object.values(VIDEOS).reduce((a,b)=> a+b.length, 0);
-  const totalSimulados = Object.values(SIMULADOS).reduce((a,b)=> a+b.length, 0);
-  const totalCursos = COURSES.length;
-
-  const lancamento = new Date('2026-08-19T00:00:00');
-  const hoje = new Date();
-  const diasNoAr = Math.max(0, Math.floor((hoje - lancamento) / 86400000));
-
-  // Estimativa: cada material de Resumos representa ~30 min de estudo.
-  const minutosEstimados = (totalQuestoes * 2.2) + (totalVideos * 11) + (STUDY.length * 30);
-  const horasEstimadas = (minutosEstimados / 60).toFixed(1);
-
-  document.getElementById('statDisciplinas').textContent = totalDisciplinas;
-  document.getElementById('statFerramentas').textContent = totalFerramentas;
-  document.getElementById('statQuestoes').textContent = totalQuestoes;
-  document.getElementById('statVideos').textContent = totalVideos;
-  document.getElementById('statSimulados').textContent = totalSimulados;
-  document.getElementById('statCursos').textContent = totalCursos;
-  document.getElementById('statDias').textContent = diasNoAr;
-  document.getElementById('statHoras').textContent = horasEstimadas + 'h';
+  const fmt = n => n.toLocaleString('pt-BR');
+  function placar(){
+    const totalDisciplinas = DISC[1].length + DISC[2].length;
+    const totalFerramentas = document.querySelectorAll('#viewFerramentas .tool-card').length + STUDY.length;
+    const exercicios = FRASES.length + VAR_CENARIOS.length + MONTAR_CENARIOS.length + RP_CENARIOS.length + PD_CENARIOS.length + PE_CENARIOS.length + TD_CENARIOS.length + NT_CENARIOS.length + SN_CENARIOS.length + MM_CENARIOS.length + GM_CARACTERISTICAS.length + LL_CENARIOS.length + FE_CENARIOS.length + BRAIN_REGIOES.length + FERT_FASES.length + ES_CENARIOS.length + BD_CENARIOS.length + VG_CENARIOS.length + CI_CENARIOS.length + DX_MARCOS.length + ME_CENARIOS.length + SA_CENARIOS.length + NC_CENARIOS.length + DT_CENARIOS.length + NM_CENARIOS.length + AC_CENARIOS.length;
+    const questoesSimulados = SIM_JOGO.reduce((a, x) => a + ((x.questoes || []).length), 0);
+    const totalQuestoes = exercicios + questoesSimulados;
+    const totalVideos = Object.values(VIDEOS).reduce((a,b)=> a+b.length, 0);
+    // Estimativa: ~2 min por questão, 11 min por vídeo e 30 min por resumo.
+    const horas = Math.round(((totalQuestoes * 2) + (totalVideos * 11) + (STUDY.length * 30)) / 60);
+    document.getElementById('statDisciplinas').textContent = totalDisciplinas;
+    document.getElementById('statFerramentas').textContent = totalFerramentas;
+    document.getElementById('statQuestoes').textContent = fmt(totalQuestoes);
+    document.getElementById('statVideos').textContent = totalVideos;
+    document.getElementById('statSimulados').textContent = SIM_JOGO.length;
+    document.getElementById('statCursos').textContent = COURSES.length;
+    document.getElementById('statDias').textContent = Math.max(0, Math.floor((new Date() - new Date('2026-08-19T00:00:00')) / 86400000));
+    document.getElementById('statHoras').textContent = fmt(horas) + ' h';
+  }
+  placar();
+  document.addEventListener('av-p1', placar);
+  // ao abrir o Sobre, garante que o 1º semestre também entra na conta
+  const sw = window.switchPage;
+  if(typeof sw === 'function') window.switchPage = switchPage = function(id, o){ sw(id, o); if(id === 'viewSobre'){ placar(); if(!window.avP1Pronto && typeof carregarP1 === 'function') carregarP1().catch(()=>{}); } };
 
   // Visualizações reais via GoatCounter (requer "Allow adding visitor counts" ativado no site do GoatCounter)
   fetch('https://thiagomonteiro.goatcounter.com/counter/TOTAL.json')
     .then(r => { if(!r.ok) throw new Error('not enabled'); return r.json(); })
-    .then(data => { document.getElementById('statViews').textContent = data.count; try{ localStorage.setItem('av-views', data.count); }catch(e){} })
+    .then(data => { data.count = (+String(data.count).replace(/\D/g, '') || 0).toLocaleString('pt-BR'); document.getElementById('statViews').textContent = data.count; try{ localStorage.setItem('av-views', data.count); }catch(e){} })
     .catch(()=> {
       // bloqueadores de rastreamento (comuns no iPhone) impedem a consulta: usa o último número visto neste aparelho ou esconde o card
       let ult = null; try{ ult = localStorage.getItem('av-views'); }catch(e){}
       const el = document.getElementById('statViews');
-      if(ult) el.textContent = ult; else el.closest('.stat-chip').style.display = 'none';
+      if(ult) el.textContent = (+String(ult).replace(/\D/g, '') || 0).toLocaleString('pt-BR'); else el.closest('.stat-chip').style.display = 'none';
     });
 })();
 
