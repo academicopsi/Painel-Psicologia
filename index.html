@@ -3229,10 +3229,19 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .ma-desemp .mde-fx b{display:block; font-family:var(--serif, Georgia, serif); font-size:20px; color:var(--ink);}
   .ma-desemp .mde-rev{border-left-color:#B5462F !important;} .ma-desemp .mde-bom{border-left-color:var(--ochre) !important;} .ma-desemp .mde-dom{border-left-color:#7FAF94 !important;}
   .ma-desemp .mde-foco{display:block; margin-top:10px; font-size:13px; color:var(--ink-soft);}
-  .ma-config .conta-tema{background:none; border:0; border-radius:0; margin:0; padding:12px 0; border-bottom:1px solid var(--rule);}
-  .ma-config .conta-tema > svg{width:34px; height:34px; padding:7px; border-radius:10px; background:var(--paper-alt);}
-  .ma-sync p{margin:0 0 12px; font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
-  .ma-sair{font:inherit; font-size:14px; font-weight:600; color:#B5462F; background:none; border:1px solid var(--rule); border-radius:10px; padding:9px 14px; cursor:pointer;}
+  /* modo escuro com o mesmo desenho das outras linhas da lista (ícone, texto e chave iguais às das notificações) */
+  .ma-config .conta-tema{gap:13px; background:none; border:0; border-radius:0; margin:0; padding:13px 16px;}
+  .ma-config .conta-tema:hover{background:var(--paper-alt);}
+  .ma-config .conta-tema + .ma-row{border-top:1px solid var(--rule);}
+  .ma-config .conta-tema > svg{flex:none; width:36px; height:36px; padding:9px; border-radius:10px; background:var(--petrol-soft); color:var(--petrol); box-sizing:border-box;}
+  .ma-config .conta-tema b{font-size:15px; font-weight:600;}
+  .ma-config .conta-tema small{font-size:13px; line-height:1.4;}
+  .ma-config .ct-sw{width:44px; height:26px;}
+  .ma-config .ct-sw::after{width:20px; height:20px;}
+  .ma-row-info{cursor:default;} .ma-row-info:hover{background:none;}
+  .ma-sair .ma-row-tx b{color:#B5462F;}
+  .ma-ic-sair{background:rgba(181,70,47,.12); color:#B5462F;}
+  body.dark .ma-sair .ma-row-tx b, body.dark .ma-ic-sair{color:#E58A72;}
   .ma-renovar{margin-left:auto; flex:none; font:inherit; font-size:13.5px; font-weight:700; color:var(--ink); background:#fff; border:0; border-radius:999px; padding:8px 14px; cursor:pointer;}
   @media (max-width:400px){ :is(#hojePage, #muralPage, #adminPage) .ma-abas button{font-size:clamp(12px, 3.45vw, 14px);} }
   .ma-grupo-t{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin:22px 4px 8px;}
@@ -26555,7 +26564,10 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         <div class="ma-grupo-t">Apoio</div><section class="hj-card ma-lista">
           ${maRow('data-ma-aba="ferramentas"', 'apoio', 'rosa', apoia ? '★ Apoiador' : 'Apoiar o Arquivo Vivo', apoia ? (window.avApoioAte ? 'Seus recursos valem até ' + new Date(window.avApoioAte).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) : 'Seus recursos de apoiador') : 'Contribuição voluntária, com extras')}
         </section>
-        <div class="ma-grupo-t">Sincronização</div><section class="hj-card ma-sync"><p>Seu progresso (simulados, erros para revisar, resumos e exercícios) fica salvo na sua conta: <b>${window.avSyncTexto ? window.avSyncTexto() : ''}</b>.</p><button class="ma-sair" data-ma-sair>Sair da conta</button></section>`;
+        <div class="ma-grupo-t">Sessão</div><section class="hj-card ma-lista ma-sync">
+          <div class="ma-row ma-row-info"><span class="ma-ic ma-ic-verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/><path d="m9 14.5 2 2 4-4"/></svg></span><span class="ma-row-tx"><b>Progresso salvo na conta</b><small>Simulados, erros, resumos e exercícios · ${window.avSyncTexto ? window.avSyncTexto() : ''}</small></span></div>
+          <button class="ma-row ma-sair" data-ma-sair><span class="ma-ic ma-ic-sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="ma-row-tx"><b>Sair da conta</b><small>Seu progresso continua salvo para a próxima vez</small></span></button>
+        </section>`;
     el.innerHTML = `
       <header class="hj-head"><div class="hj-topo"><div class="eyebrow">Minha área</div><button class="hj-inicio" data-page="top">Ir para o início →</button></div>
         <div class="ma-ola">${window.avPsiuMini ? `<span class="ma-psiu">${window.avPsiuMini()}</span>` : ''}<div><h1>${saud}${nome ? ', ' + escHTML(nome) : ''}</h1>${apoia ? '<span class="ma-selo">★ Apoiador</span>' : ''}</div></div>
