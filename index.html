@@ -5925,7 +5925,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
-  {date: '2026-11-29', disc: 'Bases Biológicas', desc: 'Embriologia dividida em dois resumos: 1ª semana e 2ª semana.', link: {url:'#resumo-embriologia'}},
+  {date: '2026-11-29', disc: 'Geral', desc: 'Resumos organizados por tema: cada card mostra o tema e, dentro dele, os resumos numerados.', link: {url:'#resumos'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Minha área reorganizada: Seu desempenho no Progresso e as configurações (modo escuro, Psiu, sair) direto na aba Conta.', link: {url:'#minha-area'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'O domínio por assunto agora junta temas com poucas questões e nomes diferentes do mesmo assunto, para classificar mais rápido.', link: {url:'#modo-prova'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Nova página Tem um feedback?: mande sugestões, erros e elogios, até de forma anônima.', link: {url:'#feedback'}},
@@ -6015,15 +6015,15 @@ const STUDY = [
   },
   {
     materia: 'Psicologia Experimental',
-    titulo: 'Seleção pelas consequências e análise do comportamento',
-    subtitulo: 'Aula 4 e análise do comportamento',
+    titulo: 'Análise do comportamento',
+    subtitulo: 'Aula 4 e análise do comportamento', nomes: ['Seleção pelas consequências', 'Contingência, reforçamento e operações motivadoras'],
     desc: 'Os três níveis de seleção de Skinner e análise do comportamento (contingência, reforçamento, reforçadores e operações motivadoras), com "Teste-se" e quiz no fim de cada parte.',
     link: '#resumo-experimental~2', caps: [2, 3], antes: '#resumo-experimental'
   },
   {
     materia: 'Neuroanatomia',
     titulo: 'Sistema nervoso e sinapses',
-    subtitulo: 'Revisão',
+    subtitulo: 'Revisão', nomes: ['Organização do sistema nervoso, neurônio e sinapses'],
     desc: 'Organização do sistema nervoso, neurônio e sinapses, com "Teste-se" e quiz.',
     link: '#resumo-medula-sna', caps: [0], antes: '#resumo-medula-sna'
   },
@@ -6037,7 +6037,7 @@ const STUDY = [
   {
     materia: 'Neuroanatomia',
     titulo: 'Nervos cranianos',
-    subtitulo: 'Os 12 pares',
+    subtitulo: 'Os 12 pares', nomes: ['Os 12 pares de nervos cranianos'],
     desc: 'Os 12 pares de nervos cranianos, com "Teste-se" e quiz.',
     link: '#resumo-medula-sna~3', caps: [3], antes: '#resumo-medula-sna'
   },
@@ -6050,38 +6050,24 @@ const STUDY = [
   },
   {
     materia: 'Psicologia da Aprendizagem',
-    titulo: 'Piaget: desenvolvimento cognitivo',
-    subtitulo: 'Aula 3',
-    desc: 'Os quatro períodos, assimilação, acomodação e equilibração, e as implicações para o ensino, com "Teste-se" e quiz.',
-    link: '#resumo-piaget'
+    titulo: 'Teorias da aprendizagem',
+    subtitulo: 'Aulas 3, 4 e 5',
+    desc: 'Piaget, Vygotsky e Paulo Freire, com "Teste-se" e quiz em cada parte.',
+    link: '#resumo-piaget', itens: [['piaget', 0], ['aprendizagem-4-6', 0], ['aprendizagem-4-6', 1]], nomes: ['Piaget: desenvolvimento cognitivo', 'Vygotsky: mediação e ZDP', 'Paulo Freire: educação bancária × dialógica']
   },
   {
     materia: 'Psicologia da Aprendizagem',
-    titulo: 'Vygotsky, Freire e dislexia',
-    subtitulo: 'Aulas 4, 5 e 6 num só resumo',
-    desc: 'Uma aba por aula: mediação e ZDP, educação bancária × dialógica e dislexia, com "Teste-se" e quiz no fim de cada aba.',
-    link: '#resumo-aprendizagem-4-6'
-  },
-  {
-    materia: 'Psicologia da Aprendizagem',
-    titulo: 'Discalculia, TDAH e autismo (TEA)',
-    subtitulo: 'Aulas 7, 8 e 9 num só resumo',
-    desc: 'Uma aba por aula: discalculia e o modelo do triplo código, TDAH (história, critérios e diagnóstico) e neurobiologia do autismo, com "Teste-se" e quiz.',
-    link: '#resumo-aprendizagem-7-9'
+    titulo: 'Transtornos do neurodesenvolvimento',
+    subtitulo: 'Aulas 6 a 9',
+    desc: 'Dislexia, discalculia, TDAH e autismo (TEA), com "Teste-se" e quiz em cada parte.',
+    link: '#resumo-aprendizagem-7-9', itens: [['aprendizagem-4-6', 2], ['aprendizagem-7-9', 0], ['aprendizagem-7-9', 1], ['aprendizagem-7-9', 2]], nomes: ['Dislexia', 'Discalculia', 'TDAH', 'Autismo (TEA)']
   },
   {
     materia: 'Bases Biológicas',
-    titulo: 'Embriologia: 1ª semana',
-    subtitulo: 'Da fertilização à implantação',
-    desc: 'Fertilização, clivagem, mórula, blastocisto e o início da implantação, com "Teste-se" e quiz.',
-    link: '#resumo-embriologia', caps: [0], antes: '#resumo-embriologia'
-  },
-  {
-    materia: 'Bases Biológicas',
-    titulo: 'Embriologia: 2ª semana',
-    subtitulo: 'O disco bilaminar e a clínica',
-    desc: 'Implantação completa e hCG, disco bilaminar, âmnio e saco vitelino, e a clínica (gravidez ectópica, FIV e DIU), com "Teste-se" e quiz.',
-    link: '#resumo-embriologia~1', caps: [1], antes: '#resumo-embriologia'
+    titulo: 'Embriologia',
+    subtitulo: 'Da fertilização à 2ª semana',
+    desc: 'A 1ª semana (da fertilização à implantação) e a 2ª semana (o disco bilaminar e a clínica), com "Teste-se" e quiz em cada parte.',
+    link: '#resumo-embriologia', caps: [0, 1], antes: '#resumo-embriologia', nomes: ['1ª semana: da fertilização à implantação', '2ª semana: o disco bilaminar e a clínica']
   },
   {
     materia: 'Bases Biológicas',
@@ -17400,7 +17386,7 @@ function renderFeed(items){
   }).join('');
 }
 
-const P1_VERSAO = '16';
+const P1_VERSAO = '17';
 function DISC_TODAS(){ return DISC[2].concat(DISC[1]); }
 // semestre do aluno (escolhido na Minha área): as listas do site mostram só as disciplinas dele
 function avSemestre(){ try{ return localStorage.getItem('av-semestre') === '1' ? '1' : '2'; }catch(e){ return '2'; } }
@@ -17591,10 +17577,19 @@ function renderStudy(){
       ${meus.filter(s => s.materia === materia).map(studyCardHTML).join('')}
     </section>`).join('');
 }
+// Padrão dos cards de resumo: o tema no título e cada resumo numa linha numerada (vale para todas as disciplinas)
+const limpaNome = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+function studyItens(s){
+  let base = [];
+  if(s.itens) base = s.itens.filter(([r, i]) => RESUMOS[r] && RESUMOS[r].caps[i]).map(([r, i]) => ({r, i}));
+  else { const rid = resumoId(s.link), cs = rid && RESUMOS[rid] ? RESUMOS[rid].caps : []; base = (s.caps || cs.map((_, i) => i)).filter(i => cs[i]).map(i => ({r:rid, i})); }
+  return base.map((x, n) => { const c = RESUMOS[x.r].caps[x.i];
+    let t = (s.nomes && s.nomes[n]) || String(c.aba || c.titulo || '').replace(/^(Aulas?|Textos?)\s[\d\s,ea]+\s*[·:]\s*/i, '').replace(/^Revisão\s*·\s*/i, '');
+    if(!(s.nomes && s.nomes[n]) && limpaNome(t) === limpaNome(s.titulo) && c.titulo) t = c.titulo;
+    return Object.assign(x, {t}); });
+}
 function studyCardHTML(s){
   const done = progStudyDone(s.link);
-  const rid = resumoId(s.link), todas = rid && RESUMOS[rid] ? RESUMOS[rid].caps : [];
-  const idx = (s.caps || todas.map((_, i) => i)).filter(i => todas[i]);
   if(s.externos) return `<div class="study-card${done ? ' done' : ''}">
     <div class="study-info">
       <div class="study-title">${s.titulo}</div>
@@ -17605,7 +17600,8 @@ function studyCardHTML(s){
       <button class="study-done" data-study-toggle="${s.link}" aria-pressed="${done}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
     </div>
   </div>`;
-  const temas = idx.length > 1 ? `<div class="study-temas">${idx.map(i => `<button class="study-tema" data-resumo-cap="${rid}|${i}">${todas[i].aba || todas[i].titulo}</button>`).join('')}</div>` : '';
+  const its = studyItens(s);
+  const temas = its.length ? `<div class="study-temas">${its.map(x => `<button class="study-tema" data-resumo-cap="${x.r}|${x.i}">${x.t}</button>`).join('')}</div>` : '';
   return `<div class="study-card${done ? ' done' : ''}">
     <div class="study-info">
       <div class="study-title">${s.titulo}</div>
@@ -21459,8 +21455,6 @@ function renderDiscPage(d){
   const secExh = temExh ? sec('dpExperimento', 'Trabalho N2', `entrega ${fmtDia(EXH.entrega)}`, exhHTML()) : '';
   const secGuia = temGuia ? sec('dpGuia', 'Relatório do projeto', '', montadorHTML() + exemplosHTML()) : '';
 
-  const dpIdx = r => { const id = resumoId(r.link), cs = id && RESUMOS[id] ? RESUMOS[id].caps : []; return (r.caps || cs.map((_, i) => i)).filter(i => cs[i]); };
-  const dpCaps = r => { const id = resumoId(r.link); return dpIdx(r).map(i => Object.assign({}, RESUMOS[id].caps[i], {_i:i})); };
   const secResumos = c.resumos.length ? sec('dpResumos', 'Resumos', `${resumosFeitos}/${c.resumos.length} estudados`,
     `<div class="dp-tiles">${c.resumos.map(r=>{ const done = progStudyDone(r.link); const interno = r.link.startsWith('#');
       if(r.externos) return `
@@ -21470,13 +21464,13 @@ function renderDiscPage(d){
         <button class="dp-check" data-study-toggle="${r.link}" aria-pressed="${done}" title="${done ? 'Desmarcar' : 'Marcar como estudado'}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
       </div>`;
       return `
-      <div class="dp-tile dp-resumo${done ? ' done' : ''}${dpCaps(r).length > 1 ? ' dp-resumo-largo' : ''}">
+      <div class="dp-tile dp-resumo${done ? ' done' : ''}${studyItens(r).length ? ' dp-resumo-largo' : ''}">
         <a class="dp-tile-link" href="${r.link}"${interno ? '' : ' target="_blank" rel="noopener"'}>
           <div class="dp-tile-title">${escHTML(r.titulo)}</div>
-          ${dpCaps(r).length > 1 ? '' : `<div class="dp-tile-sub">${escHTML(r.subtitulo || 'Material de estudo')}${interno ? '' : ' ↗'}</div>`}
+          ${studyItens(r).length ? '' : `<div class="dp-tile-sub">${escHTML(r.subtitulo || 'Material de estudo')}${interno ? '' : ' ↗'}</div>`}
           ${interno ? '' : '<div class="nota-fora">abre em outro site</div>'}
         </a>
-        ${dpCaps(r).length > 1 ? `<div class="study-temas dp-temas">${dpCaps(r).map((c, i) => `<button class="study-tema" data-resumo-cap="${resumoId(r.link)}|${c._i}">${escHTML(c.aba || c.titulo)}</button>`).join('')}</div>` : ''}
+        ${studyItens(r).length ? `<div class="study-temas dp-temas">${studyItens(r).map(x => `<button class="study-tema" data-resumo-cap="${x.r}|${x.i}">${escHTML(x.t)}</button>`).join('')}</div>` : ''}
         <button class="dp-check" data-study-toggle="${r.link}" aria-pressed="${done}" title="${done ? 'Desmarcar' : 'Marcar como estudado'}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
       </div>`; }).join('')}</div>`) : '';
 

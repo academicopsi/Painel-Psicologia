@@ -30,6 +30,11 @@ Erros (✗) precisam ser corrigidos. Avisos (!) pedem leitura humana.
 - Resposta cientificamente errada não vira certa por conter as palavras esperadas. Erros conceituais conhecidos ficam na lista `ERROS` do AVA. Ao criar conteúdo de um tema novo, inclua ali os erros típicos desse tema, com a explicação do conceito. Com um erro detectado, nenhum critério aparece como presente.
 - No Conversor de linguagem científica, cada frase nova precisa do seu núcleo em `CONV_NUCLEO` (mesma ordem de `FRASES`), e a sugestão precisa manter toda a informação da frase original.
 
+## Resumos (cards)
+- Cada card é um tema: o tema vai no título, e os resumos daquele tema aparecem dentro dele, um por linha numerada (01, 02…), como em "DNA e tradução". Vale para todas as disciplinas, inclusive cards com um resumo só.
+- Os resumos de um tema podem vir de arquivos diferentes (`itens: [[id, aba], …]`); os nomes das linhas podem ser ajustados com `nomes`.
+- Materiais em outros sites da mesma disciplina ficam num card só, um link por linha.
+
 ## Escrita
 - Conteúdo fiel ao material das aulas (resumos, slides, estudos dirigidos).
 - "para", nunca "pra". Poucos emojis.
