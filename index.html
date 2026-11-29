@@ -1452,6 +1452,13 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   /* exercícios: selo de acertos */
   .tool-tipo{display:inline-block; margin-left:8px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:2px 7px; border-radius:6px; vertical-align:1px; border:1px solid var(--rule); color:var(--ink-soft); background:var(--paper-alt);}
   .tool-tipo.interativo{color:var(--ochre); border-color:transparent; background:var(--ochre-soft);}
+  .tt-wrap{display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0;}
+  .tt-wrap .tool-tipo{margin-left:0; font-size:10.5px; padding:1px 6px;}
+  .ex-oculto{display:none !important;}
+  .ex-busca{display:block; margin:16px 0 4px;}
+  .ex-busca input{width:100%; font:inherit; font-size:15px; padding:11px 14px; border:1px solid var(--rule); border-radius:10px; background:var(--paper); color:var(--ink);}
+  .ex-busca-vazio{font-size:14px; color:var(--ink-soft); margin:8px 0 0;}
+  .ex-busca-vazio[hidden]{display:none;}
   .dp-tile .tool-tipo{margin:0 0 6px; align-self:flex-start;}
   .tool-prog{display:inline-block; margin-left:8px; font-size:12px; font-weight:700; color:var(--petrol); background:var(--petrol-soft); padding:2px 8px; border-radius:999px; vertical-align:1px;}
 
@@ -2267,6 +2274,13 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .course-selos{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
   .course-selos span{font-size:12px; font-weight:600; color:var(--petrol); background:var(--petrol-soft); border-radius:999px; padding:3px 9px;}
   .course-aviso{font-size:13px; color:var(--ink-faint); margin:14px 2px 0;}
+  .treino-ponte{font-size:13.5px; color:var(--ink-soft); margin:10px 0 0; line-height:1.5;}
+  .rs-pratica{margin:26px 0 8px; padding:16px; border:1px solid var(--rule); border-radius:10px; background:var(--paper);}
+  .rs-pratica-h{font-family:var(--mono, monospace); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ochre); margin-bottom:10px;}
+  .rs-pratica-b{display:flex; flex-direction:column; gap:2px; width:100%; text-align:left; font:inherit; background:var(--petrol-soft); border:1px solid transparent; border-radius:8px; padding:11px 14px; margin-top:8px; cursor:pointer; color:var(--ink);}
+  .rs-pratica-b b{font-size:15px;} .rs-pratica-b span{font-size:12.5px; color:var(--ink-soft);}
+  .rs-pratica-b.sec{background:var(--paper-alt);}
+  .rs-pratica-b:hover{border-color:var(--petrol);}
   /* Tem um feedback? */
   .fb-form{display:flex; flex-direction:column; gap:18px; max-width:640px;}
   .fb-form fieldset{border:0; padding:0; margin:0;}
@@ -4695,6 +4709,8 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     <div class="eyebrow">Estudo</div>
     <div class="pg-tit"><span class="pg-tit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h1>Exercícios</h1></div>
     <p>Quizzes e atividades interativas, organizados por disciplina.</p>
+    <label class="ex-busca"><input type="search" id="exBusca" aria-label="Buscar exercício" placeholder="Buscar exercício (ex.: reforço, nervo, Piaget)" autocomplete="off"></label>
+    <p class="ex-busca-vazio" id="exBuscaVazio" hidden>Nenhum exercício com esse nome. Tente outra palavra ou veja a lista completa apagando a busca.</p>
     <div class="notice">
       <strong>Uso didático.</strong> Os exercícios servem para praticar conceitos e não se aplicam a diagnóstico, avaliação clínica ou decisões sobre pessoas reais. As respostas seguem as associações mais citadas na literatura; em caso de dúvida, vale a orientação do professor.
     </div>
@@ -5308,6 +5324,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
       <summary>Treino de Discursivas: Piaget, Vygotsky e Freire</summary>
       <div class="tool-card" style="margin-top:12px;">
         <div class="sub">Na prova caem duas discursivas sobre os teóricos. Escreva a sua resposta, depois compare com a resposta-modelo e marque os pontos que você incluiu.</div>
+        <p class="treino-ponte">Quer treinar discursivas das outras disciplinas, com estudos de caso? Use o <button class="link-btn" type="button" data-ds-escolher>Treino de discursiva</button> da Minha área.</p>
         <div class="td-filtros" id="tdFiltros"></div>
         <div class="prompt-box">
           <div class="plabel" id="tdRotulo">Questão</div>
@@ -17318,7 +17335,7 @@ function renderFeed(items){
   }).join('');
 }
 
-const P1_VERSAO = '14';
+const P1_VERSAO = '15';
 function DISC_TODAS(){ return DISC[2].concat(DISC[1]); }
 // semestre do aluno (escolhido na Minha área): as listas do site mostram só as disciplinas dele
 function avSemestre(){ try{ return localStorage.getItem('av-semestre') === '1' ? '1' : '2'; }catch(e){ return '2'; } }
@@ -17486,9 +17503,15 @@ renderCourses(COURSES);
 // id do resumo num link "#resumo-id" ou "#resumo-id~capítulo"
 function resumoId(link){ const m = String(link || '').match(/^#resumo-([\w-]+?)(?:~\d+)?$/); return m ? m[1] : null; }
 // quem marcou o resumo inteiro como estudado antes da divisão por temas continua com todos os temas marcados
-(function(){ try{ if(localStorage.getItem('av-temas-mig')) return; const p = progLoad();
-  STUDY.forEach(x => { if(x.antes && p.study[x.antes] && !p.study[x.link]) p.study[x.link] = p.study[x.antes]; });
-  progSave(p); localStorage.setItem('av-temas-mig', '1'); }catch(e){} })();
+// cada tema é migrado uma vez só (o 1º semestre chega depois, quando o arquivo dele carrega)
+function migrarTemas(){ try{
+  const p = progLoad(); let feitos = []; try{ feitos = JSON.parse(localStorage.getItem('av-temas-mig2')) || []; }catch(_){}
+  if(localStorage.getItem('av-temas-mig')){ STUDY.forEach(x => { if(x.antes && !x.antes.includes('-p1-') && !feitos.includes(x.link)) feitos.push(x.link); }); localStorage.removeItem('av-temas-mig'); }
+  let mudou = false;
+  STUDY.forEach(x => { if(!x.antes || feitos.includes(x.link)) return; if(p.study[x.antes] && !p.study[x.link]){ p.study[x.link] = p.study[x.antes]; mudou = true; } feitos.push(x.link); });
+  if(mudou) progSave(p); localStorage.setItem('av-temas-mig2', JSON.stringify(feitos));
+}catch(e){} }
+migrarTemas(); document.addEventListener('av-p1', migrarTemas);
 function renderStudy(){
   const el = document.getElementById('studyList');
   const meus = STUDY.filter(s => { const d = discOf(s.materia); return !d || discDoMeuSem(d.n); });
@@ -21048,7 +21071,8 @@ document.querySelectorAll('#viewFerramentas .tool-group').forEach(g=>{
     const titulo = sum.textContent.trim();
     det.id = 'tool-' + slugify(titulo);
     const tipo = det.dataset.tipo || (det.querySelector('[id$="SituacaoTexto"]') && !det.querySelector('.viz-svg') ? 'quiz' : 'interativo');
-    sum.insertAdjacentHTML('beforeend', `<span class="tool-tipo ${tipo}">${tipo === 'quiz' ? 'Quiz' : 'Interativo'}</span>`);
+    // nome em cima, etiqueta embaixo: títulos longos não quebram a etiqueta no meio
+    sum.innerHTML = `<span class="tt-wrap"><span class="tt-nome">${escHTML(titulo)}</span><span class="tool-tipo ${tipo}">${tipo === 'quiz' ? 'Quiz' : 'Interativo'}</span></span>`;
     const visivel = det.style.display !== 'none';
     if(visivel) TOOL_LIST.push({id: det.id, titulo, tipo, disc: d ? d.n : null, discNome: nome});
   });
@@ -21059,6 +21083,26 @@ function toolBadge(id){
   const p = progTool(id);
   return p.t ? `<span class="tool-prog" title="Acertos / tentativas">✓ ${p.a}/${p.t}</span>` : '';
 }
+// ----- busca na página de Exercícios: pelo nome, pela descrição e pela disciplina -----
+(function(){
+  const inp = document.getElementById('exBusca'); if(!inp) return;
+  const vazio = document.getElementById('exBuscaVazio');
+  inp.addEventListener('input', () => {
+    const q = normTxt(inp.value.trim()); let algum = false;
+    document.querySelectorAll('#viewFerramentas .tool-group').forEach(g => {
+      const disc = normTxt(g.querySelector('.tool-group-title')?.textContent || ''); let n = 0;
+      g.querySelectorAll(':scope > details').forEach(det => {
+        if(det.style.display === 'none') return;
+        const txt = normTxt((det.querySelector('summary')?.textContent || '') + ' ' + (det.querySelector('.sub')?.textContent || ''));
+        const ok = !q || q.split(/\s+/).every(w => txt.includes(w) || disc.includes(w));
+        det.classList.toggle('ex-oculto', !ok); if(ok) n++;
+      });
+      g.classList.toggle('ex-oculto', !n);
+      if(n && getComputedStyle(g).display !== 'none') algum = true;
+    });
+    vazio.hidden = !q || algum;
+  });
+})();
 function paintToolBadges(){
   TOOL_LIST.forEach(t=>{
     const sum = document.querySelector(`#${t.id} > summary`);
@@ -23142,6 +23186,24 @@ document.getElementById('backFromResumo').addEventListener('click', ()=>{
   if(r && r.disc) openDisc(r.disc); else switchPage('viewEstudar');
 });
 
+// ----- "Praticar este tema": do fim de cada parte do resumo para o treino por tema do simulado -----
+// [simulado, partes do simulado que cobrem a mesma matéria]
+const RS_TREINO = {
+  'embriologia:0':['bases-n2', ['fert', 'semanas']], 'embriologia:1':['bases-n2', ['dna', 'calc']], 'embriologia:2':['bases-n2', ['traducao']],
+  'piaget:0':['aprendizagem-n2', ['piaget']], 'aprendizagem-4-6:0':['aprendizagem-n2', ['vygotsky']], 'aprendizagem-4-6:1':['aprendizagem-n2', ['freire']], 'aprendizagem-4-6:2':['aprendizagem-n2', ['dislexia', 'dislexia-tipos']],
+  'aprendizagem-7-9:0':['aprendizagem-n2', ['discalculia']], 'aprendizagem-7-9:1':['aprendizagem-n2', ['tdah']], 'aprendizagem-7-9:2':['aprendizagem-n2', ['tea']],
+  'experimental:2':['experimental-n2', ['selecao', 'respondente', 'casos']], 'experimental:3':['experimental-n2', ['operante', 'reforcadores']],
+  'idoso-n2:0':['idoso-n2', ['apos']], 'idoso-n2:1':['idoso-n2', ['cognicao']], 'idoso-n2:2':['idoso-n2', ['saude']], 'idoso-n2:3':['idoso-n2', ['luto']],
+  'medula-sna:0':['neuro-n2', ['org', 'sinapses']], 'medula-sna:1':['neuro-n2', ['medula', 'vias']], 'medula-sna:2':['neuro-n2', ['sna', 'sna-anat']], 'medula-sna:3':['neuro-n2', ['nervos1', 'nervos2']], 'medula-sna:4':['neuro-n2', ['casos']]};
+function rsPraticarHTML(id, cap, disc){
+  const m = RS_TREINO[id + ':' + cap], sim = m && SIM_JOGO.find(x => x.id === m[0]);
+  const partes = sim ? m[1].map(k => (sim.partes || []).find(p => p.k === k)).filter(Boolean) : [];
+  const nEx = disc ? TOOL_LIST.filter(t => t.disc === disc).length : 0;
+  if(!partes.length && !nEx) return '';
+  return `<div class="rs-pratica"><div class="rs-pratica-h">Praticar este tema</div>
+    ${partes.map(p => `<button class="rs-pratica-b" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><b>${escHTML(p.t)}</b><span>Treino por tema · ${p.n} questões</span></button>`).join('')}
+    ${nEx ? `<button class="rs-pratica-b sec" data-open-disc="${disc}"><b>Exercícios da disciplina</b><span>${nEx} ${nEx === 1 ? 'exercício' : 'exercícios'} na página da disciplina</span></button>` : ''}</div>`;
+}
 function renderResumo(){
   const r = RESUMOS[resumoAtual];
   const c = r.caps[capResumo];
@@ -23208,6 +23270,7 @@ function renderResumo(){
     <div class="rs-quiz"></div>
     <div class="rs-score"></div>
     <div class="rs-center"><button class="rs-again" hidden>Refazer o quiz</button></div>
+    ${rsPraticarHTML(resumoAtual, capResumo, r.disc)}
     ${prox ? `<div class="rs-center"><button class="rs-next" data-rs-cap="${capResumo+1}">Próxima: ${prox.aba} →</button></div>` : ''}
     <p class="rs-foot">${r.fonte} O conteúdo das aulas sempre prevalece como referência final.</p>`;
   rsProgresso();
@@ -26834,7 +26897,8 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     const o = dsLer();
     abrirDs(`<div class="eyebrow">Treino de discursiva</div><h2>Escolha a disciplina</h2><p class="conta-sub">Perguntas no formato de prova e estudos de caso. Você escreve, corrige a própria resposta pelos critérios, como um professor, e compara com a resposta modelo.</p>
       <div class="ben-escolha">${DISC_MEU().map(d => { const n = dsDe(d.n).length; return n ? `<button data-ds-menu="${d.n}"><b>${escHTML(d.name)}</b><span>${n} perguntas</span></button>` : ''; }).join('')}</div>
-      ${o.hist.length ? '<div class="ben-acoes"><button class="conta-btn sec" data-ds-hist>Ver seu histórico</button></div>' : ''}`);
+      ${o.hist.length ? '<div class="ben-acoes"><button class="conta-btn sec" data-ds-hist>Ver seu histórico</button></div>' : ''}
+      <p class="treino-ponte">Para Piaget, Vygotsky e Freire também há um treino com resposta-modelo em <a href="#exercicio-treino-de-discursivas-piaget-vygotsky-e-freire" data-ds-fechar-ir>Exercícios › Psicologia da Aprendizagem</a>.</p>`);
   }
   function menu(disc){
     const qs = dsDe(disc), temas = [...new Set(qs.map(q => q.tema))];
@@ -26914,6 +26978,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   window.avDiscursivasDe = disc => dsDe(disc).filter(q => q.q && (q.crit || q.modelo));
 
   document.addEventListener('click', e => {
+    if(e.target.closest('[data-ds-fechar-ir]')){ fundo.hidden = true; return; }
     if(e.target.closest('[data-ds-escolher]')){ escolher(); return; }
     const mn = e.target.closest('[data-ds-menu]'); if(mn){ menu(mn.dataset.dsMenu); return; }
     const um = e.target.closest('[data-ds-uma]'); if(um){ iniciar(null, um.dataset.dsUma); return; }
@@ -27614,7 +27679,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   function render(){
     const el = document.getElementById('adminPage'); if(!el) return;
     const eu = EU();
-    if(!eu || !eu.admin){ el.innerHTML = '<section class="hj-card"><p class="hj-vazio">Esta página é só para o administrador.</p></section>'; return; }
+    if(!eu || !eu.admin){ el.innerHTML = ''; return; }
     if(window.avAdminAba){ aba = window.avAdminAba; window.avAdminAba = null; }
     el.innerHTML = `<header class="hj-head"><div class="hj-topo"><div class="eyebrow adm-eyebrow">Administração</div><span class="adm-so">Só você vê esta página</span></div>
         <div class="ma-ola"><span class="adm-ic">${ic('escudo')}</span><div><h1>Painel do administrador</h1></div></div>
@@ -27667,10 +27732,19 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     desenharCorpo();
   });
   const _sp = window.switchPage;
-  if(typeof _sp === 'function'){ window.switchPage = switchPage = function(id, o){ const r = _sp.apply(this, arguments); if(id === 'viewAdmin'){ render(); if(window.avMuralAtualizar) window.avMuralAtualizar(); } return r; }; }
-  // mostra o item do menu só para o administrador, assim que a conta é reconhecida
-  let n = 0; const t = setInterval(() => { const eu = EU(); const na = document.querySelector('.nav-admin'); if(na && eu){ na.hidden = !eu.admin; } if(eu || ++n > 40) clearInterval(t);
-    const v = document.getElementById('viewAdmin'); if(eu && v && v.style.display !== 'none') render(); }, 1000);
+  // quem não é administrador nunca vê esta página: o endereço #admin leva ao início, sem aviso
+  if(typeof _sp === 'function'){ window.switchPage = switchPage = function(id, o){
+    if(id === 'viewAdmin'){ const eu = EU(); if(!eu || !eu.admin){ if(!eu) window.avAdminPendente = true; if(location.hash === '#admin') history.replaceState(null, '', location.pathname + location.search); return _sp.call(this, 'top', o); } }
+    const r = _sp.apply(this, arguments); if(id === 'viewAdmin'){ render(); if(window.avMuralAtualizar) window.avMuralAtualizar(); } return r; }; }
+  // assim que a conta é reconhecida: o administrador ganha o item do menu; para os outros, o item e a página saem da tela
+  let n = 0; const t = setInterval(() => { const eu = EU();
+    if(eu){
+      if(eu.admin){ document.querySelectorAll('.nav-admin').forEach(na => { na.hidden = false; }); if(window.avAdminPendente){ window.avAdminPendente = false; switchPage('viewAdmin'); } }
+      else { document.querySelectorAll('.nav-admin').forEach(na => na.remove()); const ap = document.getElementById('adminPage'); if(ap) ap.innerHTML = ''; window.avAdminPendente = false;
+        const va = document.getElementById('viewAdmin'); if(va && va.style.display !== 'none'){ if(location.hash === '#admin') history.replaceState(null, '', location.pathname + location.search); switchPage('top'); } }
+    }
+    if(eu || ++n > 40) clearInterval(t);
+    const v = document.getElementById('viewAdmin'); if(eu && eu.admin && v && v.style.display !== 'none') render(); }, 1000);
 })();
 </script>
 <div class="conta-fundo cv-fundo" id="conviteFundo" hidden>
