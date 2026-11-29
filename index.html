@@ -3220,6 +3220,21 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   :is(#hojePage, #muralPage, #adminPage) .ma-abas button{flex:0 1 auto; position:relative; font-size:14px; font-weight:600; color:var(--ink-faint); background:none; border-radius:0; padding:10px 0 12px;}
   :is(#hojePage, #muralPage, #adminPage) .ma-abas button[aria-selected="true"]{background:none; color:var(--ink);}
   :is(#hojePage, #muralPage, #adminPage) .ma-abas button[aria-selected="true"]::after{content:''; position:absolute; left:0; right:0; bottom:-1px; height:2.5px; border-radius:2px; background:var(--petrol);}
+  .ma-desemp{display:block; width:100%; text-align:left; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--rule); cursor:pointer;}
+  .ma-desemp .mde-top{display:flex; align-items:center; gap:12px;}
+  .ma-desemp .mde-tx{flex:1; min-width:0;} .ma-desemp .mde-tx b{display:block; font-size:15px;} .ma-desemp .mde-tx small{display:block; font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+  .ma-desemp .ma-chev{font-size:22px; color:var(--ink-faint); line-height:1;}
+  .ma-desemp .mde-fx{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:14px;}
+  .ma-desemp .mde-fx > span{display:block; border:1px solid var(--rule); border-left:3px solid; border-radius:10px; padding:7px 10px; font-size:12px; color:var(--ink-soft);}
+  .ma-desemp .mde-fx b{display:block; font-family:var(--serif, Georgia, serif); font-size:20px; color:var(--ink);}
+  .ma-desemp .mde-rev{border-left-color:#B5462F !important;} .ma-desemp .mde-bom{border-left-color:var(--ochre) !important;} .ma-desemp .mde-dom{border-left-color:#7FAF94 !important;}
+  .ma-desemp .mde-foco{display:block; margin-top:10px; font-size:13px; color:var(--ink-soft);}
+  .ma-config .conta-tema{background:none; border:0; border-radius:0; margin:0; padding:12px 0; border-bottom:1px solid var(--rule);}
+  .ma-config .conta-tema > svg{width:34px; height:34px; padding:7px; border-radius:10px; background:var(--paper-alt);}
+  .ma-sync p{margin:0 0 12px; font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
+  .ma-sair{font:inherit; font-size:14px; font-weight:600; color:#B5462F; background:none; border:1px solid var(--rule); border-radius:10px; padding:9px 14px; cursor:pointer;}
+  .ma-renovar{margin-left:auto; flex:none; font:inherit; font-size:13.5px; font-weight:700; color:var(--ink); background:#fff; border:0; border-radius:999px; padding:8px 14px; cursor:pointer;}
+  @media (max-width:400px){ :is(#hojePage, #muralPage, #adminPage) .ma-abas button{font-size:clamp(12px, 3.45vw, 14px);} }
   .ma-grupo-t{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin:22px 4px 8px;}
   :is(#hojePage, #muralPage, #adminPage) .hj-card{border-radius:14px; padding:16px 18px; box-shadow:0 1px 2px var(--shadow);}
   .ma-corpo > .ma-grupo-t + .hj-card{margin-top:0;}
@@ -4229,8 +4244,9 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
         <div class="nav-group-label">Sua conta</div>
         <div class="nav-dropdown">
           <button class="nav-item" data-page="viewHoje" data-ma-ir="hoje"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="ni-text"><strong>Minha área</strong><small>Plano do dia, progresso e treinos</small></span></button>
+          <button class="nav-item" data-page="viewHoje" data-ma-ir="conta"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="ni-text"><strong>Conta e configurações</strong><small>Foto, modo escuro, Psiu, notificações e sair</small></span></button>
           <button class="nav-item nav-apoio-dest" data-apoio data-nav-apoio><span class="ni-icon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.87l-5.5 2.88 1.05-6.12L3.1 9.3l6.15-.9z"/></svg></span><span class="ni-text"><strong id="navApoioT">Apoiar o Arquivo Vivo</strong><small id="navApoioSub">Pix de R$ 10 a R$ 50 ou livre · vale 30 dias</small></span></button>
-          <button class="nav-item nav-ap" data-page="viewHoje" data-ma-ir="ferramentas"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="16" r="1.2"/></svg></span><span class="ni-text"><strong>Recursos de apoiador <span class="ap-selo">★</span></strong><small id="navApSub">O que o apoio libera</small></span></button>
+          <button class="nav-item nav-ap" data-page="viewHoje" data-ma-ir="ferramentas"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="16" r="1.2"/></svg></span><span class="ni-text"><strong>★ Apoiador</strong><small id="navApSub">O que o apoio libera</small></span></button>
           <button class="nav-item" data-share-menu><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="ni-text"><strong>Compartilhar o site</strong><small>Mande o link para a turma</small></span></button>
           <button class="nav-item nav-admin" data-page="viewAdmin" hidden><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="ni-text"><strong>Painel do administrador</strong><small>Acessos, avisos, corredor e turma</small></span></button>
         </div>
@@ -5895,6 +5911,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
+  {date: '2026-11-29', disc: 'Geral', desc: 'Minha área reorganizada: Seu desempenho no Progresso e as configurações (modo escuro, Psiu, sair) direto na aba Conta.', link: {url:'#minha-area'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'O domínio por assunto agora junta temas com poucas questões e nomes diferentes do mesmo assunto, para classificar mais rápido.', link: {url:'#modo-prova'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Nova página Tem um feedback?: mande sugestões, erros e elogios, até de forma anônima.', link: {url:'#feedback'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Resumos divididos por tema, Revisão dos erros mostra onde você mais erra e os exercícios não repetem questões até você ver todas.', link: {url:'#resumos'}},
@@ -25172,6 +25189,9 @@ function desenharConta(m){
   const sair = document.getElementById('contaSair'); if(sair) sair.onclick = async ()=>{ await enviar(); fundo.hidden = true; await signOut(auth); };
 }
 function ligarTema(){ const b = corpo.querySelector('[data-conta-tema]'); if(b) b.onclick = () => { document.getElementById('themeBtn').click(); b.setAttribute('aria-checked', document.body.classList.contains('dark')); }; }
+window.avTemaHTML = () => temaHTML().replace('data-conta-tema', 'data-ma-tema');
+window.avSyncTexto = () => quando(ultimaSync);
+window.avSair = async () => { try{ await enviar(); }catch(_){} await signOut(auth); };
 window.avAbrirConta = aba => { if(aba === 'acessos' && ehAdmin(usuario)){ window.avAdminAba = 'acessos'; switchPage('viewAdmin'); return; } contaAba = aba || 'conta'; desenharConta(); fundo.hidden = false; };
 // painel do administrador (página própria): acessos, contagens e a fila de avisos
 // Meta mensal de apoio: só a soma do mês fica pública (nunca quem pagou nem quanto cada um pagou)
@@ -25499,20 +25519,26 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') gravarTempo(); });
 
   // ================= Seu desempenho =================
-  function desempenhoHTML(){
+  // acertos agrupados por assunto (a mesma conta do fim do simulado)
+  function desempDados(){
     const o = desempLer(); const ids = Object.keys(o.sims || {});
     const tot = ids.reduce((acc, id) => { Object.values(o.sims[id]).forEach(t => { acc.a += t.a; acc.n += t.n; }); return acc; }, {a:0, n:0});
-    let h = EB('Área do apoiador') + `<h2>Seu desempenho</h2><p class="conta-sub">Seus acertos nos simulados, com os assuntos separados pelo quanto você já domina cada um.</p>`;
-    if(!tot.n) return h + `<div class="de-vazio">Ainda não há respostas registradas. Faça um simulado (pode ser só uma parte) e volte aqui: cada questão respondida entra na conta do tema dela.</div>`;
     const temas = [];
     ids.forEach(id => { const sm = SIM_JOGO.find(x => x.id === id), ag = {};
       Object.entries(o.sims[id]).forEach(([tema, t]) => { const k = sm ? simAssunto(sm, tema) : tema; const g = ag[k] = ag[k] || {a:0, n:0}; g.a += t.a; g.n += t.n; });
       Object.entries(ag).forEach(([tema, t]) => temas.push({id, tema, a:t.a, n:t.n, pc:Math.round(t.a / t.n * 100)})); });
+    const faixa = t => t.n < 3 ? 'poucas' : t.pc >= 90 ? 'dom' : t.pc >= 70 ? 'bom' : 'rev';
     const fracos = temas.filter(t => t.n >= 3).sort((a, b) => a.pc - b.pc).slice(0, 3).filter(t => t.pc < 80);
+    return {o, ids, tot, temas, faixa, fracos};
+  }
+  window.avDesempResumo = () => { const d = desempDados(); const c = {rev:0, bom:0, dom:0, poucas:0}; d.temas.forEach(t => c[d.faixa(t)]++); return {n:d.tot.n, pc:d.tot.n ? Math.round(d.tot.a / d.tot.n * 100) : 0, faixas:c, foco:d.fracos[0] ? d.fracos[0].tema : ''}; };
+  function desempenhoHTML(){
+    const {o, ids, tot, temas, faixa, fracos} = desempDados();
+    let h = EB('Área do apoiador') + `<h2>Seu desempenho</h2><p class="conta-sub">Seus acertos nos simulados, com os assuntos separados pelo quanto você já domina cada um.</p>`;
+    if(!tot.n) return h + `<div class="de-vazio">Ainda não há respostas registradas. Faça um simulado (pode ser só uma parte) e volte aqui: cada questão respondida entra na conta do assunto dela.</div>`;
     h += `<div class="de-resumo"><div><b>${Math.round(tot.a / tot.n * 100)}%</b><span>de acertos no geral</span></div><div><b>${tot.n}</b><span>questões respondidas</span></div><div><b>${(o.hist || []).length}</b><span>simulados concluídos</span></div></div>`;
     if(fracos.length) h += `<div class="de-foco"><b>Revise primeiro</b><ol>${fracos.map(t => { const s = SIM_JOGO.find(x => x.id === t.id); return `<li>${escHTML(t.tema)} <small>(${t.pc}% · ${s ? escHTML(nomeDisc(s.disc)) : ''})</small></li>`; }).join('')}</ol></div>`;
     // domínio por assunto, com a mesma régua do fim do simulado; cada faixa abre a lista dos seus assuntos
-    const faixa = t => t.n < 3 ? 'poucas' : t.pc >= 90 ? 'dom' : t.pc >= 70 ? 'bom' : 'rev';
     const FX = [['rev', 'Precisa revisar', 'menos de 70%'], ['bom', 'Bom', 'de 70% a 89%'], ['dom', 'Domina', '90% ou mais'], ['poucas', 'Poucas questões', 'menos de 3 respostas']];
     const linha = t => { const s = SIM_JOGO.find(x => x.id === t.id); return `<div class="de-tema de-${faixa(t)}"><span>${escHTML(t.tema)} <small>${s ? escHTML(nomeDisc(s.disc)) + ' · ' : ''}${t.a}/${t.n}</small></span><span class="bar"><i style="width:${t.pc}%"></i></span><span class="pc">${t.pc}%</span></div>`; };
     h += `<div class="de-dom-t">Seu domínio por assunto</div><div class="de-faixas" role="tablist">${FX.map(([k, t, r]) => { const n = temas.filter(x => faixa(x) === k).length; return `<button class="de-faixa de-f-${k}" data-de-faixa="${k}" aria-expanded="false"${n ? '' : ' disabled'}><b>${n}</b><span>${t}</span><small>${r}</small></button>`; }).join('')}</div>`;
@@ -25964,7 +25990,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
 
   // ================= abrir cada benefício =================
   const BEN = {
-    desempenho: {t:'Seu desempenho', d:'Acertos por tema e o que revisar primeiro', html:desempenhoHTML},
+    desempenho: {t:'Seu desempenho', d:'Acertos por assunto e o que revisar primeiro', html:desempenhoHTML},
     plano: {t:'Plano de estudos', d:'Sugerido pelo site ou montado por você', html:planoHTML},
     semestre: {t:'Seu semestre em números', d:'Seu resumo do semestre, em formato de story', html:semestreHTML},
     simpdf: {t:'Simulado em PDF', d:'Prova com questões no estilo da faculdade e gabarito comentado', disc:true},
@@ -26505,22 +26531,31 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
       </div>`;
     const pctTot = tot.caps ? Math.round(tot.lidos / tot.caps * 100) : 0;
     if(maAba === 'notas') corpo = window.avNotasHTML ? window.avNotasHTML() : '';
-    if(maAba === 'progresso') corpo = `<section class="ma-resumo"><div class="ma-anel" style="--p:${pctTot}"><b>${pctTot}%</b></div><div class="ma-resumo-tx"><small>Seu ${avSemestre()}º semestre</small><b>${tot.lidos} de ${tot.caps} partes de resumo lidas</b><span>${tot.sims} de ${tot.simsTot} simulados feitos</span></div></section>
-      <div class="ma-grupo-t">Por disciplina</div><section class="hj-card ma-prog">${linhas}</section>`;
-    const BEN_IC = {desempenho:['grafico', 'verde'], plano:['lista', 'cinza'], semestre:['estrela', 'ocre'], simpdf:['pdf', 'rosa'], notas:['nota', 'roxo']};
-    if(maAba === 'ferramentas' && apoia) corpo = `<section class="ma-apoio-faixa"><span class="ma-apoio-estrela">★</span><div><small>Apoiador do Arquivo Vivo</small><b>Obrigado por manter o site no ar</b>${window.avApoioAte ? `<span>Seus recursos valem até ${new Date(window.avApoioAte).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'})}</span>` : ''}</div></section><div class="ma-grupo-t">Recursos de apoiador</div><section class="hj-card ma-lista">${(window.avBeneficiosDados ? window.avBeneficiosDados() : []).map(b => maRow(`data-ben="${b.k}"`, (BEN_IC[b.k] || ['estrela'])[0], (BEN_IC[b.k] || [0, 'cinza'])[1], escHTML(b.t), escHTML(b.d))).join('')}</section>`;
     const CAD = '<svg class="ma-cadeado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+    // Progresso = quanto do material você já estudou; Seu desempenho = como você vai nas questões
+    if(maAba === 'progresso'){ const dr = window.avDesempResumo ? window.avDesempResumo() : null, tem = dr && dr.n;
+      corpo = `<div class="ma-grupo-t">Como você vai nas questões</div><button class="hj-card ma-desemp${apoia ? '' : ' travado'}" data-ben="desempenho">
+        <span class="mde-top"><span class="ma-ic ma-ic-verde">${maIc('grafico')}</span><span class="mde-tx"><b>Seu desempenho${apoia ? '' : ' <span class="ap-selo">★ Apoiador</span>'}</b><small>${tem ? `${dr.pc}% de acerto em ${dr.n} ${dr.n === 1 ? 'questão' : 'questões'} dos simulados` : 'Faça um simulado para ver seus acertos por assunto'}</small></span>${apoia ? '' : CAD}<span class="ma-chev" aria-hidden="true">›</span></span>
+        ${apoia && tem ? `<span class="mde-fx"><span class="mde-rev"><b>${dr.faixas.rev}</b>precisa revisar</span><span class="mde-bom"><b>${dr.faixas.bom}</b>bom</span><span class="mde-dom"><b>${dr.faixas.dom}</b>domina</span></span>${dr.foco ? `<span class="mde-foco">Revise primeiro: <b>${escHTML(dr.foco)}</b></span>` : ''}` : ''}
+      </button>
+      <div class="ma-grupo-t">Quanto você já estudou</div><section class="ma-resumo"><div class="ma-anel" style="--p:${pctTot}"><b>${pctTot}%</b></div><div class="ma-resumo-tx"><small>Seu ${avSemestre()}º semestre</small><b>${tot.lidos} de ${tot.caps} partes de resumo lidas</b><span>${tot.sims} de ${tot.simsTot} simulados feitos</span></div></section>
+      <div class="ma-grupo-t">Por disciplina</div><section class="hj-card ma-prog">${linhas}</section>`; }
+    const BEN_IC = {desempenho:['grafico', 'verde'], plano:['lista', 'cinza'], semestre:['estrela', 'ocre'], simpdf:['pdf', 'rosa'], notas:['nota', 'roxo']};
+    if(maAba === 'ferramentas' && apoia) corpo = `<section class="ma-apoio-faixa"><span class="ma-apoio-estrela">★</span><div><small>Apoiador do Arquivo Vivo</small><b>Obrigado por manter o site no ar</b>${window.avApoioAte ? `<span>Seus recursos valem até ${new Date(window.avApoioAte).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'})}</span>` : ''}</div><button class="ma-renovar" data-apoio>Renovar</button></section><div class="ma-grupo-t">Recursos de apoiador</div><section class="hj-card ma-lista">${(window.avBeneficiosDados ? window.avBeneficiosDados() : []).map(b => maRow(`data-ben="${b.k}"`, (BEN_IC[b.k] || ['estrela'])[0], (BEN_IC[b.k] || [0, 'cinza'])[1], escHTML(b.t), escHTML(b.d))).join('')}</section>`;
     if(maAba === 'ferramentas' && !apoia) corpo = `<section class="ma-convite"><div><small>★ Recursos de apoiador</small><b>Estude com mais estratégia</b><span>Um Pix de valor livre libera tudo por 30 dias. O resto do site continua grátis.</span></div><button data-apoio>Quero apoiar</button></section>
       <div class="ma-grupo-t">Veja uma prévia com os seus dados</div><section class="hj-card ma-lista">${(window.avBeneficiosDados ? window.avBeneficiosDados() : []).map(b => maRow(`data-ben="${b.k}"`, (BEN_IC[b.k] || ['estrela'])[0], (BEN_IC[b.k] || [0, 'cinza'])[1], escHTML(b.t), escHTML(b.d), CAD).replace('class="ma-row"', 'class="ma-row travado"')).join('')}</section>
       <p class="hj-vazio" style="margin-top:12px">Também para apoiadores: marca-texto e notas nos resumos, Resumão em PDF completo e acessórios especiais do Psiu.</p>`;
     if(maAba === 'conta') corpo = `<div class="ma-grupo-t">Perfil</div><section class="hj-card ma-perfil">${window.avFotoHTML ? window.avFotoHTML().replace('<b>Foto do perfil</b>', `<b>${escHTML(window.avNome || 'Sua conta')}</b>${window.avEmail ? `<small class="ma-email">${escHTML(window.avEmail)}</small>` : ''}`) : ''}</section>
-        ${window.avPushHTML ? `<div class="ma-grupo-t">Notificações</div><section class="hj-card ma-push">${window.avPushHTML()}</section>` : ''}
-        <div class="ma-grupo-t">Conta e preferências</div><section class="hj-card ma-lista">
-          ${maRow('data-ma-conta="conta"', 'dados', 'cinza', 'Conta e aparência', 'Modo escuro, foto, sincronização e sair')}
-          ${maRow('data-ma-conta="psiu"', 'psiu', 'roxo', 'Personalizar o Psiu', 'Acessórios, cor, fundo e comentários')}
+        <div class="ma-grupo-t">Configurações</div><section class="hj-card ma-lista ma-config">
+          ${window.avTemaHTML ? window.avTemaHTML() : ''}
+          ${maRow('data-psiu-vitrine', 'psiu', 'roxo', 'Personalizar o Psiu', 'Acessórios, cor, fundo e comentários')}
           ${window.avRumoOculto && window.avRumoOculto() ? maRow('data-rumo-mostrar', 'olho', 'ocre', 'Mostrar o Rumo à prova', 'Oculto até ' + new Date(+localStorage.getItem('av-rumo-oculto')).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})) : ''}
-          ${maRow('data-ma-conta="apoio"', 'apoio', 'rosa', apoia ? 'Meu apoio' : 'Apoiar o Arquivo Vivo', apoia ? (window.avApoioAte ? 'Vale até ' + new Date(window.avApoioAte).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) : 'Obrigado por apoiar!') : 'Contribuição voluntária, com extras')}
-        </section>`;
+        </section>
+        ${window.avPushHTML ? `<div class="ma-grupo-t">Notificações</div><section class="hj-card ma-push">${window.avPushHTML()}</section>` : ''}
+        <div class="ma-grupo-t">Apoio</div><section class="hj-card ma-lista">
+          ${maRow('data-ma-aba="ferramentas"', 'apoio', 'rosa', apoia ? '★ Apoiador' : 'Apoiar o Arquivo Vivo', apoia ? (window.avApoioAte ? 'Seus recursos valem até ' + new Date(window.avApoioAte).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) : 'Seus recursos de apoiador') : 'Contribuição voluntária, com extras')}
+        </section>
+        <div class="ma-grupo-t">Sincronização</div><section class="hj-card ma-sync"><p>Seu progresso (simulados, erros para revisar, resumos e exercícios) fica salvo na sua conta: <b>${window.avSyncTexto ? window.avSyncTexto() : ''}</b>.</p><button class="ma-sair" data-ma-sair>Sair da conta</button></section>`;
     el.innerHTML = `
       <header class="hj-head"><div class="hj-topo"><div class="eyebrow">Minha área</div><button class="hj-inicio" data-page="top">Ir para o início →</button></div>
         <div class="ma-ola">${window.avPsiuMini ? `<span class="ma-psiu">${window.avPsiuMini()}</span>` : ''}<div><h1>${saud}${nome ? ', ' + escHTML(nome) : ''}</h1>${apoia ? '<span class="ma-selo">★ Apoiador</span>' : ''}</div></div>
@@ -26584,7 +26619,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     const ap = !!(window.avApoiador || localStorage.getItem('av-apoiador-cache')), ate = +(window.avApoioAte || 0);
     const dd = ate > 1 ? new Date(ate).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) : '';
     document.getElementById('navApSub').textContent = ap ? 'Plano de estudos, desempenho, PDFs e mais' : 'O que o apoio libera';
-    document.getElementById('navApoioT').textContent = ap ? 'Meu apoio' : 'Apoiar o Arquivo Vivo';
+    document.getElementById('navApoioT').textContent = ap ? 'Renovar o apoio' : 'Apoiar o Arquivo Vivo';
     document.getElementById('navApoioSub').textContent = ap ? (dd ? 'Vale até ' + dd + ' · renove quando quiser' : 'Obrigado por apoiar!') : 'Pix de R$ 10 a R$ 50 ou livre · vale 30 dias';
   };
   // "Calcular quanto eu preciso tirar" (Regras das provas e busca): Minha área já na aba Progresso
@@ -27059,6 +27094,8 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     const ma = e.target.closest('[data-ma-aba]'); if(ma){ maAba = ma.dataset.maAba; renderHoje(); return; }
     const pn = e.target.closest('[data-parou-nao]'); if(pn){ try{ localStorage.setItem('av-parou-oculto', pn.dataset.parouNao); }catch(_){} renderHoje(); return; }
     const md = e.target.closest('[data-ma-disc]'); if(md){ location.hash = '#disc-' + md.dataset.maDisc; return; }
+    if(e.target.closest('[data-ma-tema]')){ document.getElementById('themeBtn').click(); const t = e.target.closest('[data-ma-tema]'); t.setAttribute('aria-checked', document.body.classList.contains('dark')); return; }
+    if(e.target.closest('[data-ma-sair]')){ if(window.avSair) window.avSair(); return; }
     const mc = e.target.closest('[data-ma-conta]'); if(mc){ if(window.avAbrirConta) window.avAbrirConta(mc.dataset.maConta); return; }
     const he2 = e.target.closest('[data-hj-erros]'); if(he2){ switchPage('viewErros', {errDisc:he2.dataset.hjErros}); return; }
     if(e.target.closest('[data-hj-montar]')){ if(window.avPlanoAjustar) window.avPlanoAjustar(); return; }
