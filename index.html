@@ -4601,9 +4601,6 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
       <label><input type="radio" name="modo" value="anon" checked><span><b>Anônimo</b><small>Seu nome, e-mail e conta não são gravados junto com a mensagem.</small></span></label>
       <label><input type="radio" name="modo" value="ident"><span><b>Com meu nome</b><small>Para o Thiago poder responder ou tirar uma dúvida sobre o que você escreveu.</small></span></label>
     </fieldset>
-    <label class="fb-campo" id="fbContatoCampo" hidden>Contato para resposta (opcional)
-      <input type="text" name="contato" maxlength="120" autocomplete="off" placeholder="WhatsApp, e-mail ou como prefere ser chamado">
-    </label>
     <p class="fb-priv">No modo anônimo, a mensagem chega sem nome, e-mail ou identificação da conta. Como o site exige login para abrir, não dá para garantir anonimato absoluto: o horário do envio fica registrado, e o serviço que guarda os dados sabe qual conta estava conectada naquele momento.</p>
     <p class="fb-erro" id="fbErro" hidden></p>
     <button class="btn btn-primary fb-enviar" type="submit">Enviar feedback</button>
@@ -20875,11 +20872,11 @@ document.querySelectorAll('.install-tab').forEach(tab=>{
 // ===== Tem um feedback? =====
 (function(){
   const f = document.getElementById('fbForm'); if(!f) return;
-  const erro = document.getElementById('fbErro'), ok = document.getElementById('fbOk'), cont = document.getElementById('fbCont'), cc = document.getElementById('fbContatoCampo');
+  const erro = document.getElementById('fbErro'), ok = document.getElementById('fbOk'), cont = document.getElementById('fbCont');
   const TIPOS = {sugestao:'sugestão', problema:'problema', dificuldade:'dificuldade', elogio:'elogio', ideia:'ideia', outro:'outro'};
   const mostrarErro = t => { erro.textContent = t; erro.hidden = !t; };
   f.addEventListener('input', () => { cont.textContent = f.texto.value.length.toLocaleString('pt-BR'); });
-  f.addEventListener('change', () => { cc.hidden = f.modo.value !== 'ident'; mostrarErro(''); });
+  f.addEventListener('change', () => mostrarErro(''));
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const tipo = f.tipo.value, texto = f.texto.value.trim(), anon = f.modo.value !== 'ident';
@@ -20888,16 +20885,16 @@ document.querySelectorAll('.install-tab').forEach(tab=>{
     if(!window.avEnviarFeedback) return mostrarErro('Entre na sua conta para enviar.');
     const bt = f.querySelector('.fb-enviar'); bt.disabled = true; bt.textContent = 'Enviando…'; mostrarErro('');
     try{
-      await window.avEnviarFeedback({tipo, texto, anon, contato: anon ? '' : f.contato.value.trim()});
+      await window.avEnviarFeedback({tipo, texto, anon});
       f.hidden = true; ok.hidden = false;
-      document.getElementById('fbOkTxt').textContent = anon ? 'Sua mensagem chegou ao Thiago sem o seu nome.' : 'Sua mensagem chegou ao Thiago com o seu nome' + (f.contato.value.trim() ? ' e o contato que você deixou.' : '.');
+      document.getElementById('fbOkTxt').textContent = anon ? 'Sua mensagem chegou ao Thiago sem o seu nome.' : 'Sua mensagem chegou ao Thiago com o seu nome.';
       ok.scrollIntoView({behavior:'smooth', block:'center'});
     }catch(err){
       // o texto continua no campo para tentar de novo
       mostrarErro('Não deu para enviar agora. Confira a internet e tente de novo; o seu texto continua aqui.');
     }finally{ bt.disabled = false; bt.textContent = 'Enviar feedback'; }
   });
-  document.getElementById('fbOutro').addEventListener('click', () => { f.reset(); cont.textContent = '0'; cc.hidden = true; ok.hidden = true; f.hidden = false; });
+  document.getElementById('fbOutro').addEventListener('click', () => { f.reset(); cont.textContent = '0'; ok.hidden = true; f.hidden = false; });
   window.avFeedbackTipos = TIPOS;
 })();
 
@@ -25319,7 +25316,7 @@ window.avEnviarFeedback = async f => {
   if(!usuario || !liberado) throw new Error('sem conta');
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const reg = {tipo: f.tipo, texto: f.texto, anon: !!f.anon, em: Date.now()};
-  if(!f.anon){ reg.uid = usuario.uid; reg.nome = (usuario.displayName || '').slice(0, 80); if(f.contato) reg.contato = f.contato.slice(0, 120); }
+  if(!f.anon){ reg.uid = usuario.uid; reg.nome = (usuario.displayName || '').slice(0, 80); }
   await set(ref(db, 'feedback/' + id), reg); return id;
 };
 window.avLerFeedback = async () => { if(!ehAdmin(usuario)) return null; return (await get(ref(db, 'feedback'))).val() || {}; };
