@@ -24132,7 +24132,9 @@ document.addEventListener('click', e=>{
   // ---------- arrastar o Psiu ----------
   function posicionar(x, y){
     const w = fab.offsetWidth, h = fab.offsetHeight;
-    x = Math.max(4, Math.min(window.innerWidth - w - 4, x)); y = Math.max(4, Math.min(window.innerHeight - h - 4, y));
+    // no celular, o Psiu não pode ficar em cima da barra de abas
+    const tb = document.querySelector('.tabbar'), tbTopo = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect().top - 6 : window.innerHeight - 4;
+    x = Math.max(4, Math.min(window.innerWidth - w - 4, x)); y = Math.max(4, Math.min(tbTopo - h, y));
     fab.style.left = x + 'px'; fab.style.top = y + 'px'; fab.style.right = 'auto'; fab.style.bottom = 'auto';
     fab.classList.toggle('balao-direita', x < 220);
     return {x, y};
