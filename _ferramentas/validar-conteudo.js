@@ -51,7 +51,12 @@ function objetivas(lista, rotulo, prova){
     if(!(Number.isInteger(q.c) && q.c >= 0 && q.c < q.o.length)) erro(`${onde}: gabarito fora das alternativas`);
     if(!q.w || q.w.length < 20) erro(`${onde}: falta a explicação (w) do gabarito`);
     if(prova && /\bPORQUE\b/.test(q.p) !== !!q.fixa) erro(`${onde}: asserção-razão (PORQUE) precisa de fixa:true, e só ela`);
-    semPra([q.p, q.w].concat(q.o).join(' '), onde);
+    if(q.wo !== undefined){
+      if(!Array.isArray(q.wo) || q.wo.length !== q.o.length) erro(`${onde}: wo precisa ter uma explicação por alternativa`);
+      else q.wo.forEach((x, k) => { if(k === q.c ? x !== null : !(typeof x === 'string' && x.length >= 20)) erro(`${onde}: wo[${k}] ${k === q.c ? 'deve ser null (é a correta)' : 'sem explicação de por que está errada'}`); });
+    }
+    if(q.chave !== undefined && !(typeof q.chave === 'string' && q.chave.length >= 15 && q.chave.length <= 180)) erro(`${onde}: conceito-chave (chave) deve ter entre 15 e 180 caracteres`);
+    semPra([q.p, q.w, q.chave || ''].concat(q.o, q.wo || []).join(' '), onde);
   });
 }
 const PE = avalia(html, 'const PROVA_ESTILO = {') || {};

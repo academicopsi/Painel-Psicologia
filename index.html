@@ -2349,7 +2349,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .sim-op.certa .sim-op-l::after{content:"✓";} .sim-op.certa .sim-op-l{font-size:0;} .sim-op.certa .sim-op-l::after{font-size:15px;}
   .sim-op.errada .sim-op-l{font-size:0;} .sim-op.errada .sim-op-l::after{content:"✕"; font-size:14px;}
 
-  .sim-fb{position:fixed; left:0; right:0; bottom:0; z-index:3; transform:translateY(100%); transition:transform .28s ease-out; max-height:62vh; overflow-y:auto; box-shadow:0 -10px 30px rgba(0,0,0,.35);}
+  .sim-fb{position:fixed; left:0; right:0; bottom:0; z-index:3; transform:translateY(100%); transition:transform .28s ease-out; max-height:74vh; overflow-y:auto; box-shadow:0 -10px 30px rgba(0,0,0,.35);}
   .sim-fb.in{transform:none;}
   .sim-fb[hidden]{display:none;}
   .sim-fb.ok{background:#1D8A50;} .sim-fb.no{background:#B8323F;}
@@ -2416,6 +2416,15 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .sim-tema-l small{opacity:.6; font-size:11.5px; margin-left:4px;}
   .sim-dom-nota{margin:4px 0 0; font-size:12.5px; opacity:.7; line-height:1.45;}
   .sim-dom-treino{margin-top:4px; text-align:left; background:none; border:0; color:#E6C38A; font-weight:600; font-size:14px; padding:4px 0; cursor:pointer;}
+  .sim-fb-marcou{margin-top:8px; font-size:14.5px;}
+  .sim-fb-bloco{margin-top:10px;} .sim-fb-bloco b, .sim-fb-chave b{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.8;}
+  .sim-fb .sim-fb-bloco p, .sim-fb .sim-fb-chave p{margin:3px 0 0;}
+  .sim-fb-outras{margin-top:10px; font-size:14px;} .sim-fb-outras summary{cursor:pointer; font-weight:600; font-size:14px;}
+  .sim-fb-outras p{margin:8px 0 0 !important; font-size:13.5px !important; line-height:1.45;}
+  .sim-fb-chave{margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(0,0,0,.18); border-left:3px solid #E6C38A;}
+  .sim-fb-ver{margin:12px 0 10px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13px; opacity:.9;}
+  .sim-fb-ir{border:1px solid rgba(255,255,255,.4); background:none; color:inherit; border-radius:999px; padding:5px 12px; font-size:13px; font-weight:600; cursor:pointer;}
+  .sim-rev-i .sim-fb-marcou, .sim-rev-i .sim-fb-certa{font-size:14px;}
   .sim-fb-volta{font-size:13.5px; opacity:.85; font-style:italic;}
   .sim-rev-res{margin:-4px 0 12px; font-size:14.5px; opacity:.85; line-height:1.5;}
   .sim-fim-acoes{display:flex; flex-direction:column; gap:10px; margin-top:4px;}
@@ -5713,6 +5722,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
+  {date: '2026-11-29', disc: 'Psicologia Experimental', desc: 'Feedback detalhado nos simulados: por que cada alternativa está errada, conceito-chave e onde revisar. Começa por Operante e reforçamento.', link: {url:'#modo-prova'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Simulados mostram o que você domina por assunto e têm o botão Revisar meus erros.', link: {url:'#modo-prova'}},
   {date: '2026-11-28', disc: 'Geral', desc: 'Discursivas e linguagem científica ganharam correção por conceitos, com dicas do que melhorar.', link: {url:'#exercicios'}},
   {date: '2026-11-27', disc: 'Geral', desc: 'Simulados no estilo da prova agora têm 40 questões por disciplina.', link: {url:'#modo-prova'}},
@@ -7220,77 +7230,77 @@ SIM_JOGO.push({
       "os dois são controlados pela consequência, mas em intensidades diferentes.",
       "o operante só existe em animais de laboratório, e o respondente, em humanos.",
       "o respondente só existe em humanos, e o operante, em todos os animais."],
-   c:1, w:"Respondente: eliciado pelo que vem antes (estímulo antecedente). Operante: muda de frequência conforme o que vem depois (consequência)."},
+   c:1, w:"Respondente: eliciado pelo que vem antes (estímulo antecedente). Operante: muda de frequência conforme o que vem depois (consequência).", wo:["Inverte os termos. Quem é controlado pelo antecedente é o respondente (o estímulo elicia a resposta); o operante é que muda conforme a consequência.", null, "Só o operante é controlado pela consequência. O respondente é eliciado pelo estímulo antecedente, independentemente do que vem depois.", "Operante e respondente existem em humanos e em outros animais. O laboratório apenas estuda esses processos de forma controlada.", "Respostas respondentes, como salivar ou piscar, ocorrem em humanos e em outros animais, assim como o operante."], chave:"Respondente: o antecedente elicia a resposta. Operante: a consequência altera a frequência da resposta."},
   {tema:"Respondente × operante", p:"Em uma caixa experimental, um rato com fome pressiona uma barra e recebe uma pelota de comida. Com o tempo, passa a pressionar a barra com muito mais frequência. Esse é um exemplo de",
    o:["comportamento respondente, pois a comida é um estímulo incondicionado.",
       "comportamento operante, selecionado pela consequência (a comida).",
       "comportamento filogenético.",
       "prática cultural.",
       "reflexo inato de pressionar barras."],
-   c:1, w:"O pressionar a barra ficou mais frequente por causa do que veio depois dele: condicionamento operante, 2º nível."},
+   c:1, w:"O pressionar a barra ficou mais frequente por causa do que veio depois dele: condicionamento operante, 2º nível.", wo:["A comida é estímulo incondicionado para salivar, não para pressionar a barra. Pressionar a barra aumentou por causa do que veio depois, e isso define o operante.", null, "Comportamento filogenético é o selecionado na história da espécie (1º nível). Aqui a resposta foi aprendida na história do próprio rato.", "Prática cultural é o 3º nível de seleção: comportamentos transmitidos entre membros de um grupo. Aqui há um único organismo aprendendo pela consequência.", "Pressionar a barra não é um reflexo inato: foi aprendido nessa situação, e sua frequência mudou conforme a consequência."], chave:"Se a frequência muda por causa do que vem depois da resposta, é operante."},
   {tema:"Reforçamento e operações motivadoras", p:"Na contingência tríplice, o celular toca, a pessoa atende e conversa com um amigo. Os termos Sᵈ, R e C correspondem, respectivamente, a",
    o:["atender, celular tocar e conversar.",
       "celular tocar, atender e conversar.",
       "conversar, atender e celular tocar.",
       "celular tocar, conversar e atender.",
       "atender, conversar e celular tocar."],
-   c:1, w:"Sᵈ é o sinal (o celular toca), R é a resposta (atender) e C é a consequência no ambiente (conversar)."},
+   c:1, w:"Sᵈ é o sinal (o celular toca), R é a resposta (atender) e C é a consequência no ambiente (conversar).", wo:["Atender é a resposta (R), não o Sᵈ. O Sᵈ é o sinal que vem antes e indica que a resposta pode ser reforçada: o celular tocando.", null, "Conversar acontece depois de atender: é a consequência (C), não o antecedente.", "Troca R e C de lugar. A resposta é atender; conversar é a consequência que vem depois.", "Começa pela resposta. A ordem da contingência tríplice é antecedente (Sᵈ), resposta (R) e consequência (C)."], chave:"Contingência tríplice: Sᵈ (o sinal antes) → R (o que a pessoa faz) → C (o que muda no ambiente depois)."},
   {tema:"Estudo dirigido", p:"Pela análise do comportamento, a melhor forma de saber se uma consequência foi reforçadora é",
    o:["perguntar se a pessoa gostou da consequência.",
       "observar se a frequência da resposta aumentou.",
       "verificar se a consequência foi agradável.",
       "conferir se a consequência foi dada logo depois.",
       "avaliar se a consequência tinha valor em dinheiro."],
-   c:1, w:"Reforçamento se define pelo efeito: aumento ou manutenção da frequência da resposta. O que é agradável para um pode não reforçar para outro."},
+   c:1, w:"Reforçamento se define pelo efeito: aumento ou manutenção da frequência da resposta. O que é agradável para um pode não reforçar para outro.", wo:["Gostar ou não é um relato sobre a consequência e não diz se o comportamento ficou mais frequente. Na análise do comportamento, o reforçador se define pelo efeito.", null, "Agradável é uma avaliação subjetiva. Algo agradável para uma pessoa pode não aumentar a resposta de outra, e algo desagradável pode reforçar.", "O momento da consequência influencia o reforçamento, mas não o define. Só o aumento da frequência mostra que houve reforço.", "Valor em dinheiro não define reforçador. O critério é o efeito sobre a frequência da resposta."], chave:"Reforçador é definido pelo efeito: aumenta ou mantém a frequência da resposta."},
   {tema:"Estudo dirigido", p:"Uma criança arruma o quarto e ganha meia hora a mais de videogame. Depois disso, passa a arrumar o quarto com mais frequência. Isso é",
    o:["reforçamento negativo.",
       "reforçamento positivo.",
       "punição positiva.",
       "esquiva.",
       "operação abolidora."],
-   c:1, w:"Um estímulo foi acrescentado (o tempo de videogame) e a frequência da resposta aumentou: reforçamento positivo."},
+   c:1, w:"Um estímulo foi acrescentado (o tempo de videogame) e a frequência da resposta aumentou: reforçamento positivo.", wo:["Negativo seria retirar algo. Aqui algo foi acrescentado: o tempo de videogame.", null, "Punição diminui a frequência da resposta. Aqui arrumar o quarto ficou mais frequente.", "Na esquiva, a resposta evita que um aversivo apareça. Aqui a resposta produziu algo novo, o tempo extra de videogame.", "Operação abolidora diminui o valor reforçador de um estímulo, como na saciação. Não é uma consequência da resposta."], chave:"Positivo acrescenta, negativo retira. Reforço aumenta a resposta; punição diminui."},
   {tema:"Reforçamento e operações motivadoras", p:"Sobre o reforçamento negativo, é correto afirmar que",
    o:["diminui a frequência do comportamento, como a punição.",
       "aumenta a frequência do comportamento pela retirada de um aversivo.",
       "consiste em acrescentar um estímulo desagradável após a resposta.",
       "só ocorre quando o comportamento é inadequado ou indesejado.",
       "é sinônimo de punição negativa na análise experimental do comportamento."],
-   c:1, w:"\"Negativo\" significa que algo foi retirado. Como todo reforço, ele aumenta a frequência do comportamento; não é punição."},
+   c:1, w:"\"Negativo\" significa que algo foi retirado. Como todo reforço, ele aumenta a frequência do comportamento; não é punição.", wo:["Todo reforço aumenta ou mantém a frequência. Quem diminui é a punição.", null, "Acrescentar um estímulo aversivo após a resposta é punição positiva. No reforço negativo, o aversivo é retirado.", "O reforçamento negativo vale para qualquer comportamento, adequado ou não, como fechar a janela por causa do barulho.", "São processos opostos. A punição negativa retira um reforçador e diminui a resposta; o reforço negativo retira um aversivo e aumenta a resposta."], chave:"Negativo indica retirada, não algo ruim. Reforço negativo retira um aversivo e aumenta a resposta."},
   {tema:"Estudo dirigido", p:"Uma pessoa com dor de cabeça toma um analgésico, a dor passa, e ela volta a tomar o remédio nas próximas dores. O comportamento de tomar o remédio é mantido por",
    o:["reforçamento positivo.",
       "punição negativa.",
       "reforçamento negativo.",
       "operação estabelecedora.",
       "extinção."],
-   c:2, w:"A resposta retirou um estímulo aversivo (a dor) e a frequência aumentou: reforçamento negativo, na forma de fuga."},
+   c:2, w:"A resposta retirou um estímulo aversivo (a dor) e a frequência aumentou: reforçamento negativo, na forma de fuga.", wo:["No reforço positivo algo é acrescentado. Aqui a resposta retirou a dor.", "Punição diminui a resposta. Aqui tomar o remédio ficou mais frequente.", null, "A operação estabelecedora aumenta o valor de um reforçador (a dor torna o alívio mais valioso), mas não é a consequência que mantém a resposta.", "Extinção é a suspensão do reforço e leva à queda da resposta. Aqui a resposta continua sendo reforçada."], chave:"A resposta retira um aversivo já presente e passa a ocorrer mais: reforçamento negativo, na forma de fuga."},
   {tema:"Reforçamento e operações motivadoras", p:"O barulho de uma obra está alto e uma estudante fecha a janela. Fechar a janela é mantido por",
    o:["reforçamento positivo.",
       "esquiva.",
       "fuga.",
       "operação abolidora.",
       "punição positiva."],
-   c:2, w:"Na fuga, o aversivo já está presente e a resposta o remove."},
+   c:2, w:"Na fuga, o aversivo já está presente e a resposta o remove.", wo:["Nada foi acrescentado: a resposta removeu o barulho.", "Na esquiva, a resposta impede o aversivo de aparecer. Aqui o barulho já estava presente quando a estudante fechou a janela.", null, "Operação abolidora diminui o valor de um reforçador; não descreve a consequência de fechar a janela.", "Punição positiva acrescenta um aversivo e diminui a resposta. Fechar a janela tende a se repetir."], chave:"Fuga: o aversivo já está presente e a resposta o remove."},
   {tema:"Reforçamento e operações motivadoras", p:"Levar o guarda-chuva quando a previsão é de chuva é um comportamento mantido por",
    o:["fuga.",
       "esquiva.",
       "reforçamento positivo.",
       "saciação.",
       "extinção."],
-   c:1, w:"Na esquiva, a resposta evita que o aversivo apareça."},
+   c:1, w:"Na esquiva, a resposta evita que o aversivo apareça.", wo:["Na fuga, o aversivo já está presente. Levar o guarda-chuva acontece antes da chuva, para evitar se molhar.", null, "Nada agradável é acrescentado: a resposta evita um aversivo, o que é reforçamento negativo.", "Saciação é uma operação abolidora (diminui o valor de um reforçador), não a consequência que mantém o comportamento.", "Extinção é a suspensão do reforço. Aqui o comportamento é mantido, não enfraquecido."], chave:"Esquiva: a resposta impede que o aversivo apareça."},
   {tema:"Estudo dirigido", p:"A diferença entre fuga e esquiva é que",
    o:["na fuga o aversivo já está presente; na esquiva, não.",
       "a fuga aumenta o comportamento e a esquiva o diminui.",
       "a fuga é reforço positivo e a esquiva é negativo.",
       "a esquiva só acontece com estímulos muito intensos.",
       "a fuga é aprendida e a esquiva é sempre inata."],
-   c:0, w:"Na fuga, a resposta remove um aversivo que já está presente. Na esquiva, a resposta impede que ele apareça. As duas são reforçamento negativo."},
+   c:0, w:"Na fuga, a resposta remove um aversivo que já está presente. Na esquiva, a resposta impede que ele apareça. As duas são reforçamento negativo.", wo:[null, "As duas aumentam o comportamento, porque ambas são reforçamento negativo.", "Fuga e esquiva são formas de reforçamento negativo; nenhuma delas é reforço positivo.", "A esquiva não depende da intensidade do estímulo, e sim de a resposta impedir que o aversivo apareça.", "Fuga e esquiva são comportamentos operantes, aprendidos pelas consequências."], chave:"Fuga remove um aversivo presente; esquiva impede que ele apareça. As duas são reforçamento negativo."},
   {tema:"Estudo dirigido", p:"Assinale a alternativa que traz um comportamento operante.",
    o:["Lacrimejar quando um cisco cai no olho.",
       "Salivar ao sentir o cheiro de comida.",
       "Levantar a mão para pedir a palavra.",
       "Arrepiar-se com um vento frio inesperado.",
       "Contrair a pupila diante de uma luz forte."],
-   c:2, w:"Levantar a mão é emitido e mantido pela consequência (ganhar a palavra). As outras são respostas eliciadas, ou seja, respondentes."},
+   c:2, w:"Levantar a mão é emitido e mantido pela consequência (ganhar a palavra). As outras são respostas eliciadas, ou seja, respondentes.", wo:["Lacrimejar é eliciado pelo cisco, um estímulo antecedente: é respondente.", "Salivar diante do cheiro da comida é eliciado por um estímulo: é respondente.", null, "Arrepiar-se com o frio é uma resposta reflexa eliciada: é respondente.", "Contrair a pupila diante da luz é um reflexo: é respondente."], chave:"Respondente é eliciado pelo estímulo; operante é emitido e mantido pela consequência."},
   {tema:"Reforçamento e operações motivadoras", p:"Água, comida, sono e oxigênio são exemplos de reforçadores",
    o:["generalizados.",
       "condicionados.",
@@ -21854,6 +21864,44 @@ function simOrdem(q, antes){
   for(let t = 0; antes && t < 12 && o.indexOf(q.c) === antes.indexOf(q.c); t++) o = embaralhar(q.o.map((_, k)=>k));
   return o;
 }
+// ---------- feedback detalhado: certa, a marcada, as outras, conceito-chave e onde revisar ----------
+const SIM_STOP = new Set(['para','como','pelo','pela','entre','sobre','com','dos','das','nos','nas','uma','que','estudo','dirigido','casos','caso','revisao','professor','questoes']);
+const simVerCache = {};
+// partes de simulado cujo resumo não tem o mesmo nome: [id do resumo, capítulo]
+const SIM_VER = {'bases-n2:semanas':['embriologia', 0], 'bases-n2:calc':['embriologia', 1], 'aprendizagem-n2:dislexia':['aprendizagem-4-6', 2], 'aprendizagem-n2:dislexia-tipos':['aprendizagem-4-6', 2], 'aprendizagem-n2:tea':['aprendizagem-7-9', 2],
+  'experimental-n2:respondente':['experimental', 2], 'experimental-n2:casos':['experimental', 2], 'experimental-n2:operante':['experimental', 3], 'idoso-n2:cognicao':['idoso-n2', 1], 'idoso-n2:saude':['idoso-n2', 2],
+  'neuro-n2:vias':['medula-sna', 1], 'neuro-n2:sna':['medula-sna', 2], 'neuro-n2:sna-anat':['medula-sna', 2]};
+function simVerResumo(sim, i){
+  const q = sim.questoes[i], pk = domParteDe(sim, i), parte = (sim.partes || []).find(p => p.k === pk);
+  const chave = sim.id + '|' + i; if(chave in simVerCache) return simVerCache[chave];
+  const N = t => String(t || '').replace(/<[^>]+>/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let achou = null;
+  if(q.ver && RESUMOS[q.ver.id]) achou = {id:q.ver.id, cap:q.ver.cap || 0};
+  else if(SIM_VER[sim.id + ':' + pk] && RESUMOS[SIM_VER[sim.id + ':' + pk][0]]) achou = {id:SIM_VER[sim.id + ':' + pk][0], cap:SIM_VER[sim.id + ':' + pk][1]};
+  else [q.tema, parte && parte.t].forEach(rot => {
+    if(achou || !rot) return;
+    const pal = N(rot).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !SIM_STOP.has(w)); if(!pal.length) return;
+    Object.entries(RESUMOS).filter(([, r]) => r.disc === sim.disc).forEach(([id, r]) => (r.caps || []).forEach((c, ci) => {
+      if(achou) return; const tt = N((c.titulo || '') + ' ' + (c.aba || ''));
+      if(pal.every(w => tt.includes(w.slice(0, Math.max(5, w.length - 2))))) achou = {id, cap:ci, t:(c.titulo || c.aba || '').replace(/<[^>]+>/g, '')};
+    }));
+  });
+  const disc = (DISC_TODAS().find(d => d.n === sim.disc) || {}).name || '';
+  return simVerCache[chave] = {disc, tema:parte && parte.k !== 'prova' ? parte.t : q.tema, res:achou};
+}
+function simExplicacao(sim, i, k, ordem, comBotao){
+  const q = sim.questoes[i], L = x => 'ABCDE'[ordem.indexOf(x)], certo = k === q.c;
+  const ver = simVerResumo(sim, i);
+  let h = '';
+  if(!certo) h += `<div class="sim-fb-marcou">${k >= 0 ? `Você marcou: <b>${L(k)}. ${escHTML(q.o[k])}</b>` : 'O tempo acabou antes da resposta.'}</div><div class="sim-fb-certa">Resposta certa: ${L(q.c)}. ${escHTML(q.o[q.c])}</div>`;
+  h += `<div class="sim-fb-bloco"><b>Por que ${L(q.c)} está certa</b><p>${q.w}</p></div>`;
+  if(!certo && k >= 0 && q.wo && q.wo[k]) h += `<div class="sim-fb-bloco"><b>Por que ${L(k)} não serve</b><p>${q.wo[k]}</p></div>`;
+  if(q.wo){ const outras = ordem.filter(x => x !== q.c && x !== k && q.wo[x]);
+    if(outras.length) h += `<details class="sim-fb-outras"><summary>Por que as ${certo ? 'outras' : 'demais'} alternativas estão erradas</summary>${outras.map(x => `<p><b>${L(x)}. ${escHTML(q.o[x])}</b><br>${q.wo[x]}</p>`).join('')}</details>`; }
+  if(q.chave) h += `<div class="sim-fb-chave"><b>Conceito-chave</b><p>${q.chave}</p></div>`;
+  h += `<div class="sim-fb-ver"><span>Revisar: ${escHTML(ver.disc)} → ${escHTML(ver.tema)}</span>${comBotao && ver.res ? `<button class="sim-fb-ir" data-sim-ver='${JSON.stringify({id:ver.res.id, cap:ver.res.cap})}'>Abrir o resumo</button>` : ''}</div>`;
+  return h;
+}
 function simComecar(indices, rev){
   const e = simEst;
   let fila = embaralhar(indices).map(i=>({i, ordem:simOrdem(e.sim.questoes[i], rev && rev.ordens[i])}));
@@ -21923,8 +21971,7 @@ function simResponder(k){
   fb.className = 'sim-fb ' + (certo ? 'ok' : 'no');
   fb.innerHTML = `<div class="sim-fb-in">
       <div class="sim-fb-top"><strong>${titulo}</strong>${certo ? `<span class="sim-ganho">+${ganho}</span>` : ''}</div>
-      ${certo ? '' : `<div class="sim-fb-certa">Resposta certa: ${escHTML(q.o[q.c])}</div>`}
-      <p>${q.w}</p>
+      ${simExplicacao(e.sim, item.i, k, item.ordem, false)}
       ${volta ? '<p class="sim-fb-volta">Esta questão volta daqui a pouco, com as alternativas em outra ordem.</p>' : ''}
       <button class="sim-prox" data-sim-prox>${ultima ? 'Ver resultado' : 'Próxima →'}</button>
     </div>`;
@@ -22133,9 +22180,7 @@ function simRender(){
           <div class="sim-rev-i ${x.certo ? 'ok' : 'no'}">
             <div class="sim-rev-h"><span>${n + 1}. ${escHTML(q.tema)}</span><b>${x.certo ? 'Acertou' : (x.k === -1 ? 'Tempo esgotado' : 'Errou')}</b></div>
             <div class="sim-rev-q">${q.p}</div>
-            ${!x.certo && x.k >= 0 ? `<div class="sim-rev-sua">Sua resposta: ${escHTML(q.o[x.k])}</div>` : ''}
-            <div class="sim-rev-certa">Resposta certa: ${escHTML(q.o[q.c])}</div>
-            <p>${q.w}</p>
+            ${simExplicacao(e.sim, x.i, x.k, x.ordem || q.o.map((_, j) => j), true)}
           </div>`; }).join('')}</div>
       </div>`;
     ov.scrollTop = 0;
@@ -22173,6 +22218,7 @@ function simClique(ev){
   if(t.closest('[data-sim-prox]')){ simProxima(); return; }
   if(t.closest('[data-sim-revisar]')){ const r = document.querySelector('#simOverlay .sim-rev'); r.hidden = !r.hidden; if(!r.hidden) r.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if(t.closest('[data-sim-refazer]')){ simRevisarErros(); return; }
+  const vr = t.closest('[data-sim-ver]'); if(vr){ const v = JSON.parse(vr.dataset.simVer); simSair(); setTimeout(() => openResumo(v.id, {cap:v.cap}), 250); return; }
   const tr = t.closest('[data-sim-tema-treino]'); if(tr){ e.parte = 'fracos'; simComecar(simIndices(e.sim, 'fracos')); return; }
   if(t.closest('[data-sim-denovo]')){ e.tela = 'inicio'; e.rev = null; simRender(); return; }
   if(t.closest('[data-sim-compartilhar]')){ simCartaoMostrar(); return; }
