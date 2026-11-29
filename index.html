@@ -2932,6 +2932,9 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .ps-toast svg{width:48px; height:48px; flex:none; background:var(--petrol-soft); border-radius:50%;}
   .ps-toast{line-height:1.3;} .ps-toast b{display:block; font-size:14px;}
   .ps-toast span{font-size:13px; color:var(--ink-soft);}
+  .ps-toast{width:min(380px, calc(100vw - 28px)); box-sizing:border-box;} .ps-toast > div{flex:1; min-width:0;}
+  .ps-toast .ps-toast-por{display:block; margin-top:3px; font-size:12px; color:var(--petrol); font-weight:600;}
+  .ps-item em.ps-feito{color:var(--petrol); opacity:.85;}
   .ps-toast button{font:inherit; font-size:13.5px; font-weight:600; background:var(--petrol); color:#fff; border:0; border-radius:8px; padding:8px 12px; cursor:pointer;}
 
   .bot-fab::before{content:""; position:absolute; inset:1px; border-radius:50%; background:var(--psiu-fundo, transparent); box-shadow:0 0 0 2px var(--psiu-anel, transparent); z-index:-1; pointer-events:none;}
@@ -26297,7 +26300,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         const ok = liberado(a, prog), sel = v[a.slot] === a.id;
         const dica = a.grupo === 'apoio' ? 'Apoiador' : (a.regra || '');
         const extra = a.grupo === 'conquista' && !ok && prog[a.id].txt ? `<small>${prog[a.id].txt}</small>` : '';
-        return `<button class="ps-item${ok ? '' : ' trancado'}${sel ? ' sel' : ''}" data-ps="${a.id}" ${ok ? '' : 'aria-disabled="true"'} title="${escHTML(a.nome)}">${mini(a.svg)}<b>${escHTML(a.nome)}</b>${ok ? `<span class="ps-slot">${sel ? 'Vestindo · ' : ''}${nomeSlot(a.slot)}</span>` : `<em>🔒 ${escHTML(dica)}</em>${extra}`}</button>`;
+        return `<button class="ps-item${ok ? '' : ' trancado'}${sel ? ' sel' : ''}" data-ps="${a.id}" ${ok ? '' : 'aria-disabled="true"'} title="${escHTML(a.nome)}">${mini(a.svg)}<b>${escHTML(a.nome)}</b>${ok ? `<span class="ps-slot">${sel ? 'Vestindo · ' : ''}${nomeSlot(a.slot)}</span>${a.grupo === 'conquista' && a.regra ? `<em class="ps-feito">✓ ${escHTML(a.regra)}</em>` : ''}` : `<em>🔒 ${escHTML(dica)}</em>${extra}`}</button>`;
       }).join('')}</div>`;
       h += `<p class="conta-sub">Combine um acessório por espaço: cabeça, rosto, pescoço, objeto e efeito. Toque de novo para tirar. Você tem ${nOk} de ${A.length} liberados.</p>`
         + grupo('basico', 'Para todos', 'Liberados para todo mundo.') + grupo('conquista', 'Conquistas', 'Liberados conforme você usa o site: simulados, resumos, exercícios, revisão dos erros, constância e mais.')
@@ -26343,7 +26346,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     if(!novas.length) return;
     const a = A.find(x => x.id === novas[0]);
     const t = document.createElement('div'); t.className = 'ps-toast';
-    t.innerHTML = `${mini(a.svg)}<div><b>Conquista desbloqueada!</b><span>${escHTML(a.nome)} para o Psiu</span></div><button data-ps-vestir="${a.id}">Vestir</button>`;
+    t.innerHTML = `${mini(a.svg)}<div><b>Conquista desbloqueada!</b><span>${escHTML(a.nome)} para o Psiu</span>${a.regra ? `<small class="ps-toast-por">✓ ${escHTML(a.regra)}</small>` : ''}</div><button data-ps-vestir="${a.id}">Vestir</button>`;
     document.body.appendChild(t); requestAnimationFrame(() => t.classList.add('in'));
     t.querySelector('button').onclick = () => { const v = vestidos(); v[a.slot] = a.id; salvarVestidos(v); if(window.avPsiuRedesenhar) window.avPsiuRedesenhar(); t.remove(); };
     setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, 7000);
