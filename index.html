@@ -2407,6 +2407,17 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .sim-tema-l b{font-family:var(--mono); font-size:12.5px; text-align:right;}
   .sim-tema-bar{height:7px; background:rgba(255,255,255,.12); border-radius:4px; overflow:hidden;}
   .sim-tema-bar i{display:block; height:100%; background:#22A45D;}
+  .sim-dom-foco{margin:2px 0 4px; font-size:14px; line-height:1.5;}
+  .sim-dom-g{display:flex; flex-direction:column; gap:6px; padding-top:8px; border-top:1px solid rgba(255,255,255,.1);}
+  .sim-dom-h{display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px;}
+  .sim-dom-h small{opacity:.65;}
+  .sim-dom-rev .sim-dom-h b{color:#F2A7A0;} .sim-dom-bom .sim-dom-h b{color:#E6C38A;} .sim-dom-dom .sim-dom-h b{color:#7FD3A4;} .sim-dom-poucas .sim-dom-h b{color:rgba(255,255,255,.8);}
+  .sim-tema-rev .sim-tema-bar i{background:#D9675C;} .sim-tema-bom .sim-tema-bar i{background:#D4A24C;}
+  .sim-tema-l small{opacity:.6; font-size:11.5px; margin-left:4px;}
+  .sim-dom-nota{margin:4px 0 0; font-size:12.5px; opacity:.7; line-height:1.45;}
+  .sim-dom-treino{margin-top:4px; text-align:left; background:none; border:0; color:#E6C38A; font-weight:600; font-size:14px; padding:4px 0; cursor:pointer;}
+  .sim-fb-volta{font-size:13.5px; opacity:.85; font-style:italic;}
+  .sim-rev-res{margin:-4px 0 12px; font-size:14.5px; opacity:.85; line-height:1.5;}
   .sim-fim-acoes{display:flex; flex-direction:column; gap:10px; margin-top:4px;}
   .sim-cartao{margin-top:6px; display:flex; flex-direction:column; align-items:center; gap:10px;}
   .sim-cartao[hidden]{display:none;}
@@ -5702,6 +5713,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
+  {date: '2026-11-29', disc: 'Geral', desc: 'Simulados mostram o que você domina por assunto e têm o botão Revisar meus erros.', link: {url:'#modo-prova'}},
   {date: '2026-11-28', disc: 'Geral', desc: 'Discursivas e linguagem científica ganharam correção por conceitos, com dicas do que melhorar.', link: {url:'#exercicios'}},
   {date: '2026-11-27', disc: 'Geral', desc: 'Simulados no estilo da prova agora têm 40 questões por disciplina.', link: {url:'#modo-prova'}},
   // só conteúdo e ferramentas, em uma ou duas linhas; ajustes de visual e correções ficam de fora
@@ -21835,15 +21847,28 @@ function simSair(){
   if(disc && location.hash.startsWith('#simulado-')) history.replaceState({disc}, '', '#disc-' + disc);
 }
 
-function simComecar(indices){
+// ordem das alternativas; com "antes", a certa muda de posição em relação à tentativa anterior
+function simOrdem(q, antes){
+  if(q.fixa) return q.o.map((_, k)=>k);
+  let o = embaralhar(q.o.map((_, k)=>k));
+  for(let t = 0; antes && t < 12 && o.indexOf(q.c) === antes.indexOf(q.c); t++) o = embaralhar(q.o.map((_, k)=>k));
+  return o;
+}
+function simComecar(indices, rev){
   const e = simEst;
-  const fila = embaralhar(indices).map(i=>{
-    const q = e.sim.questoes[i];
-    const ordem = q.fixa ? q.o.map((_, k)=>k) : embaralhar(q.o.map((_, k)=>k));
-    return {i, ordem};
-  });
-  Object.assign(e, {tela:'jogo', fila, pos:0, pontos:0, seq:0, maxSeq:0, acertos:0, resp:[], t0:Date.now(), respondida:false});
+  let fila = embaralhar(indices).map(i=>({i, ordem:simOrdem(e.sim.questoes[i], rev && rev.ordens[i])}));
+  // a revisão não começa pela questão errada por último
+  if(rev && fila.length > 1 && fila[0].i === rev.ultima) fila.push(fila.shift());
+  Object.assign(e, {tela:'jogo', fila, pos:0, pontos:0, seq:0, maxSeq:0, acertos:0, resp:[], t0:Date.now(), respondida:false, rev:rev ? {total:indices.length} : null});
   simRender();
+}
+// abre a revisão só com as questões erradas da rodada que acabou
+function simRevisarErros(){
+  const e = simEst, err = e.resp.filter(x => !x.certo);
+  const ids = [...new Set(err.map(x => x.i))].filter(i => !e.resp.some(x => x.i === i && x.certo));
+  if(!ids.length) return;
+  const ordens = {}; e.resp.forEach(x => { ordens[x.i] = x.ordem; });
+  simComecar(ids, {ordens, ultima:err[err.length - 1].i});
 }
 
 function simPararTempo(){ if(simEst && simEst.timer){ clearInterval(simEst.timer); simEst.timer = null; } }
@@ -21876,7 +21901,10 @@ function simResponder(k){
     ganho = Math.round(600 + 400 * rapidez + Math.min(e.seq - 1, 5) * 50);
     e.pontos += ganho;
   } else e.seq = 0;
-  e.resp.push({i:item.i, k, certo, seg});
+  e.resp.push({i:item.i, k, certo, seg, ordem:item.ordem});
+  // na revisão, a questão errada volta mais adiante (uma vez), com as alternativas em outra ordem
+  let volta = false;
+  if(!certo && e.rev && !item.volta){ const onde = Math.min(e.fila.length, e.pos + 3); e.fila.splice(onde, 0, {i:item.i, ordem:simOrdem(q, item.ordem), volta:true}); volta = true; }
   desempRegistrar(e.sim.id, q.tema, certo);
   errRegistrar({k:'s:' + e.sim.id + ':' + errHash(q.p), tipo:'simulado', ref:e.sim.id, disc:e.sim.disc, origem:'Simulado · ' + q.tema, q:q.p, ops:q.o, c:q.o[q.c], w:q.w}, certo);
 
@@ -21897,6 +21925,7 @@ function simResponder(k){
       <div class="sim-fb-top"><strong>${titulo}</strong>${certo ? `<span class="sim-ganho">+${ganho}</span>` : ''}</div>
       ${certo ? '' : `<div class="sim-fb-certa">Resposta certa: ${escHTML(q.o[q.c])}</div>`}
       <p>${q.w}</p>
+      ${volta ? '<p class="sim-fb-volta">Esta questão volta daqui a pouco, com as alternativas em outra ordem.</p>' : ''}
       <button class="sim-prox" data-sim-prox>${ultima ? 'Ver resultado' : 'Próxima →'}</button>
     </div>`;
   fb.hidden = false;
@@ -21916,6 +21945,12 @@ function simFinalizar(){
   e.seg = Math.round((Date.now() - e.t0) / 1000);
   const pct = Math.round(e.acertos / e.fila.length * 100);
   e.pct = pct;
+  if(e.rev){
+    const ids = [...new Set(e.resp.map(x => x.i))];
+    e.rev.corrigidas = ids.filter(i => e.resp.some(x => x.i === i && x.certo)).length;
+    e.rev.primeira = ids.filter(i => (e.resp.find(x => x.i === i) || {}).certo).length;
+    e.recorde = false; return;
+  }
   if(window.avConquistaAntes) window.avConquistaAntes();
   desempPartida(e.sim.id, pct, e.acertos, e.fila.length, e.maxSeq);
   domRegistrarRodada(e.sim, e.resp);
@@ -22066,28 +22101,33 @@ function simRender(){
 
   if(e.tela === 'fim'){
     const porTema = {};
-    e.resp.forEach(x=>{ const t = e.sim.questoes[x.i].tema; porTema[t] = porTema[t] || {a:0, n:0}; porTema[t].n++; if(x.certo) porTema[t].a++; });
-    const erradas = e.resp.filter(x=>!x.certo).length;
-    const msg = e.pct >= 85 ? 'Excelente!' : e.pct >= 70 ? 'Muito bem!' : e.pct >= 50 ? 'Bom começo.' : 'Vale revisar o conteúdo.';
-    ov.innerHTML = `${topo('<span class="sim-cont">Resultado</span>')}
+    // na revisão conta só a primeira resposta de cada questão
+    const vistas = new Set(), base = e.resp.filter(x => vistas.has(x.i) ? false : vistas.add(x.i));
+    base.forEach(x=>{ const t = e.sim.questoes[x.i].tema; porTema[t] = porTema[t] || {a:0, n:0}; porTema[t].n++; if(x.certo) porTema[t].a++; });
+    const erradas = new Set(e.resp.filter(x => !x.certo && !e.resp.some(y => y.i === x.i && y.certo)).map(x => x.i)).size;
+    const msg = e.rev ? (e.rev.corrigidas === e.rev.total ? 'Tudo corrigido!' : 'Revisão feita.') : e.pct >= 85 ? 'Excelente!' : e.pct >= 70 ? 'Muito bem!' : e.pct >= 50 ? 'Bom começo.' : 'Vale revisar o conteúdo.';
+    const dominioHTML = e.rev ? '' : simDominioHTML(porTema, e);
+    const pctRev = e.rev ? Math.round(e.rev.corrigidas / e.rev.total * 100) : e.pct;
+    ov.innerHTML = `${topo(`<span class="sim-cont">${e.rev ? 'Revisão dos erros' : 'Resultado'}</span>`)}
       <div class="sim-fim">
-        <div class="sim-anel" style="--p:${e.pct}"><div><b>${e.pct}%</b><span>de acerto</span></div></div>
+        <div class="sim-anel" style="--p:${pctRev}"><div><b>${e.rev ? e.rev.corrigidas + '/' + e.rev.total : e.pct + '%'}</b><span>${e.rev ? 'corrigidas' : 'de acerto'}</span></div></div>
         <h2>${msg}</h2>
+        ${e.rev ? `<p class="sim-rev-res">${e.rev.primeira} de ${e.rev.total} de primeira${e.rev.corrigidas > e.rev.primeira ? `, ${e.rev.corrigidas - e.rev.primeira} na segunda chance` : ''}.${erradas ? ` ${erradas === 1 ? 'Uma questão continua' : erradas + ' questões continuam'} na Revisão dos erros do site.` : ''}</p>` : ''}
         ${e.recorde ? `<div class="sim-recorde">Novo recorde! Antes: ${e.recAnterior ? e.recAnterior.pontos.toLocaleString('pt-BR') : ''} pontos</div>` : ''}
-        <div class="sim-stats">
+        ${e.rev ? '' : `<div class="sim-stats">
           <div><b>${e.acertos}/${e.fila.length}</b><span>acertos</span></div>
           <div><b>${e.pontos.toLocaleString('pt-BR')}</b><span>pontos</span></div>
           <div><b>${e.maxSeq}</b><span>maior sequência</span></div>
           <div><b>${simFmtTempo(e.seg)}</b><span>tempo total</span></div>
-        </div>
-        <div class="sim-temas"><div class="sim-ini-l">Por assunto</div>${Object.entries(porTema).map(([t, v])=>`<div class="sim-tema-l"><span>${escHTML(t)}</span><span class="sim-tema-bar"><i style="width:${Math.round(v.a / v.n * 100)}%"></i></span><b>${v.a}/${v.n}</b></div>`).join('')}</div>
+        </div>`}
+        ${dominioHTML}
         <div class="sim-fim-acoes">
-          <button class="sim-start" data-sim-revisar>Revisar respostas</button>
-          ${erradas ? `<button class="sim-sec" data-sim-refazer>Refazer as ${erradas} que errei</button>` : ''}
-          <button class="sim-sec" data-sim-denovo>Jogar de novo</button>
-          <button class="sim-sec" data-sim-compartilhar>Compartilhar resultado</button>
+          ${erradas ? `<button class="sim-start" data-sim-refazer>${e.rev ? 'Revisar de novo' : 'Revisar meus erros'} (${erradas})</button>` : ''}
+          <button class="${erradas ? 'sim-sec' : 'sim-start'}" data-sim-revisar>Ver respostas comentadas</button>
+          <button class="sim-sec" data-sim-denovo>${e.rev ? 'Voltar ao simulado' : 'Jogar de novo'}</button>
+          ${e.rev ? '' : '<button class="sim-sec" data-sim-compartilhar>Compartilhar resultado</button>'}
         </div>
-        ${e.pct >= 70 && !(window.avApoiador || localStorage.getItem('av-apoiador-cache')) ? '<button class="sim-apoio" data-apoio>O site te ajudou a mandar bem? Ajude a manter o Arquivo Vivo no ar com um apoio no valor que quiser →</button>' : ''}
+        ${!e.rev && e.pct >= 70 && !(window.avApoiador || localStorage.getItem('av-apoiador-cache')) ? '<button class="sim-apoio" data-apoio>O site te ajudou a mandar bem? Ajude a manter o Arquivo Vivo no ar com um apoio no valor que quiser →</button>' : ''}
         <div class="sim-cartao" hidden></div>
         <div class="sim-rev" hidden>${e.resp.map((x, n)=>{ const q = e.sim.questoes[x.i]; return `
           <div class="sim-rev-i ${x.certo ? 'ok' : 'no'}">
@@ -22102,6 +22142,24 @@ function simRender(){
   }
 }
 
+// ---------- domínio por assunto, no fim do simulado ----------
+function simDominioHTML(porTema, e){
+  const temas = Object.entries(porTema).map(([t, v]) => ({t, a:v.a, n:v.n, pc:Math.round(v.a / v.n * 100)}));
+  if(!temas.length) return '';
+  // com menos de 3 questões não dá para classificar o assunto: ele aparece à parte
+  const grupo = x => x.n < 3 ? 'poucas' : x.pc >= 90 ? 'dom' : x.pc >= 70 ? 'bom' : 'rev';
+  const G = {rev:['Precisa revisar', 'menos de 70% de acerto'], bom:['Bom', 'de 70% a 89%'], dom:['Domina', '90% ou mais'], poucas:['Poucas questões nesta rodada', 'ainda sem classificação']};
+  const lin = x => `<div class="sim-tema-l sim-tema-${grupo(x) === 'poucas' ? (x.a === x.n ? 'dom' : 'rev') : grupo(x)}"><span>${escHTML(x.t)}</span><span class="sim-tema-bar"><i style="width:${x.pc}%"></i></span><b>${x.a}/${x.n}</b></div>`;
+  let fracos = temas.filter(x => grupo(x) === 'rev').sort((a, b) => a.pc - b.pc || b.n - a.n);
+  const pista = !fracos.length; if(pista) fracos = temas.filter(x => x.a < x.n).sort((a, b) => a.pc - b.pc || b.n - a.n);
+  let h = '<div class="sim-temas"><div class="sim-ini-l">O que você domina e o que falta</div>';
+  if(fracos.length) h += `<p class="sim-dom-foco">${pista ? 'Você errou em' : 'Comece a revisão por'} <b>${escHTML(fracos[0].t)}</b>${fracos[1] ? `${fracos.length > 2 && pista ? ', ' : ' e '}<b>${escHTML(fracos[1].t)}</b>` : ''}${pista && fracos.length > 2 ? ` e mais ${fracos.length - 2}` : ''}.</p>`;
+  else h += '<p class="sim-dom-foco">Você acertou todas as questões desta rodada.</p>';
+  ['rev', 'bom', 'dom', 'poucas'].forEach(g => { const l = temas.filter(x => grupo(x) === g).sort((a, b) => a.pc - b.pc); if(l.length) h += `<div class="sim-dom-g sim-dom-${g}"><div class="sim-dom-h"><b>${G[g][0]}</b><small>${G[g][1]}</small></div>${l.map(lin).join('')}</div>`; });
+  if(temas.some(x => x.n < 3)) h += '<p class="sim-dom-nota">Um assunto só é classificado a partir de 3 questões. Com menos, o resultado é uma pista: treine o tema para confirmar.</p>';
+  if(!e.rev && domFracos(e.sim).length) h += `<button class="sim-dom-treino" data-sim-tema-treino>Treinar os temas que ainda estão em Praticando →</button>`;
+  return h + '</div>';
+}
 function simClique(ev){
   const e = simEst; if(!e) return;
   const t = ev.target;
@@ -22114,8 +22172,9 @@ function simClique(ev){
   const op = t.closest('[data-sim-op]'); if(op && !op.disabled){ simResponder(+op.dataset.simOp); return; }
   if(t.closest('[data-sim-prox]')){ simProxima(); return; }
   if(t.closest('[data-sim-revisar]')){ const r = document.querySelector('#simOverlay .sim-rev'); r.hidden = !r.hidden; if(!r.hidden) r.scrollIntoView({behavior:'smooth', block:'start'}); return; }
-  if(t.closest('[data-sim-refazer]')){ simComecar(e.resp.filter(x=>!x.certo).map(x=>x.i)); return; }
-  if(t.closest('[data-sim-denovo]')){ e.tela = 'inicio'; simRender(); return; }
+  if(t.closest('[data-sim-refazer]')){ simRevisarErros(); return; }
+  const tr = t.closest('[data-sim-tema-treino]'); if(tr){ e.parte = 'fracos'; simComecar(simIndices(e.sim, 'fracos')); return; }
+  if(t.closest('[data-sim-denovo]')){ e.tela = 'inicio'; e.rev = null; simRender(); return; }
   if(t.closest('[data-sim-compartilhar]')){ simCartaoMostrar(); return; }
   if(t.closest('[data-sim-enviar]')){ simCartaoEnviar(); return; }
 }
