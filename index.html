@@ -25070,26 +25070,42 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     // o plano se ajusta: temas em "Praticando" vêm antes de tudo
     return fracos.concat(out);
   }
+  // Regras do plano (valem para os dois modos):
+  // 1. Blocos por disciplina: cerca de 30 min cada, até 3 por dia (30 min = 1 disciplina, 1h = 2, 1h30 ou mais = 3).
+  //    Cada disciplina fica num bloco contínuo, sem ir e voltar entre matérias no mesmo dia.
+  // 2. Rodízio entre os dias: quem ficou mais tempo sem aparecer entra primeiro, para nenhuma escolhida ficar de fora.
+  // 3. Prova mais perto desempata (no modo "Provas chegando", ela vem antes do rodízio).
+  const plBlocos = (min, n) => Math.max(1, Math.min(3, n, Math.floor((min + 5) / 30)));
+  function plEncher(dia, ordem, fila, cfg, nome = n => n){
+    const livre = cfg.min - dia.min; if(livre < 10 && dia.itens.length) return;
+    const com = ordem.filter(n => fila[n] && fila[n].length);
+    const escolhidas = com.slice(0, plBlocos(livre, com.length)); if(!escolhidas.length) return;
+    const cota = livre / escolhidas.length, bloco = {}; let usado = 0;
+    const cabe = (t, n) => { const bm = bloco[n].reduce((x, i) => x + i.min, 0);
+      return (!dia.itens.length && !usado) || (usado + t.min <= livre + 5 && (bm === 0 || bm + t.min <= cota + 5)); };
+    escolhidas.forEach(n => { bloco[n] = []; const q = fila[n];
+      while(q.length && cabe(q[0], n)){ const t = q.shift(); t.disc = nome(n); bloco[n].push(t); usado += t.min; } });
+    // sobrou tempo: completa nas mesmas disciplinas, sem abrir outra
+    escolhidas.forEach(n => { const q = fila[n];
+      while(q.length && usado + q[0].min <= livre + 5){ const t = q.shift(); t.disc = nome(n); bloco[n].push(t); usado += t.min; } });
+    escolhidas.forEach(n => { bloco[n].forEach(t => dia.itens.push(t)); if(bloco[n].length) dia.discs.push(nome(n)); });
+    dia.min += usado;
+  }
   function montarPlano(cfg){
     const provas = provasFuturas(); if(!provas.length) return {dias:[], provas, sobra:0};
     const fila = {}; provas.forEach(p => { fila[p.data + p.disc] = tarefasDe(p.disc); });
-    const dias = [], hoje = new Date(hojeISO() + 'T12:00:00'), ultima = new Date(provas[provas.length - 1].data + 'T12:00:00');
-    for(let d = new Date(hoje); d < ultima; d.setDate(d.getDate() + 1)){
-      const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const dias = [], hoje = new Date(hojeISO() + 'T12:00:00'), ultima = new Date(provas[provas.length - 1].data + 'T12:00:00'), ult = {};
+    for(let d = new Date(hoje), i = 0; d < ultima; d.setDate(d.getDate() + 1), i++){
+      const iso = isoDe(d);
       if(!cfg.dias.includes(d.getDay())) continue;
-      const dia = {iso, itens:[], min:0};
-      const vespera = provas.filter(p => { const v = new Date(p.data + 'T12:00:00'); v.setDate(v.getDate() - 1); return v.toDateString() === d.toDateString(); });
-      vespera.forEach(p => { dia.itens.push({k:`f:${p.disc}:${p.data}`, tipo:'simulado', id:(SIM_JOGO.find(x => x.disc === p.disc) || {}).id, disc:p.disc, t:`Véspera de ${nomeDisc(p.disc)}: simulado completo`, min:30, vesp:true}); dia.min += 30; });
-      // revezamento entre as provas ainda por vir, para nenhuma disciplina ficar de fora
-      let avancou = true;
-      while(avancou){
-        avancou = false;
-        for(const p of provas){
-          if(p.data <= iso) continue;
-          const q = fila[p.data + p.disc];
-          if(q.length && dia.min + q[0].min <= cfg.min + 5){ const t = q.shift(); t.disc = p.disc; dia.itens.push(t); dia.min += t.min; avancou = true; }
-        }
-      }
+      const dia = {iso, itens:[], min:0, discs:[]};
+      provas.filter(p => { const v = new Date(p.data + 'T12:00:00'); v.setDate(v.getDate() - 1); return v.toDateString() === d.toDateString(); })
+        .forEach(p => { dia.itens.push({k:`f:${p.disc}:${p.data}`, tipo:'simulado', id:(SIM_JOGO.find(x => x.disc === p.disc) || {}).id, disc:p.disc, t:`Véspera de ${nomeDisc(p.disc)}: simulado completo`, min:30, vesp:true}); dia.min += 30; dia.discs.push(p.disc); });
+      // provas ainda por vir, da mais próxima para a mais distante; a disciplina da véspera não ganha outro bloco
+      const ordem = provas.filter(p => p.data > iso && !dia.discs.includes(p.disc)).map(p => p.data + p.disc);
+      ordem.sort((x, y) => x.slice(0, 10) === y.slice(0, 10) ? (ult[x] ?? -1) - (ult[y] ?? -1) : x.localeCompare(y));
+      plEncher(dia, ordem, fila, cfg, k => k.slice(10));
+      dia.itens.forEach(t => { const p = provas.find(p => p.disc === t.disc && p.data > iso); if(p) ult[p.data + p.disc] = i; });
       if(dia.itens.length) dias.push(dia);
     }
     const sobra = Object.values(fila).reduce((n, q) => n + q.length, 0);
@@ -25103,19 +25119,20 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   }
   const isoDe = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const discsPlano = () => DISC_MEU().filter(d => Object.values(RESUMOS).some(r => r.disc === d.n) || SIM_JOGO.some(x => x.disc === d.n));
-  // plano personalizado: as disciplinas escolhidas entram todo dia e o site preenche com o que falta estudar nelas
+  // plano personalizado: as disciplinas escolhidas se revezam pelos dias, em blocos, e o site preenche com o que falta estudar nelas
   function montarMeu(cfg){
-    const hoje = hojeISO(), discs = cfg.foco, fila = {}, dias = [];
+    const hoje = hojeISO(), discs = cfg.foco, fila = {}, dias = [], ult = {}, provas = provasFuturas();
+    const proxProva = n => (provas.find(p => p.disc === n) || {}).data || '9999';
     discs.forEach(n => { fila[n] = tarefasDe(n); });
     for(let i = 0, d = new Date(hoje + 'T12:00:00'); dias.length < 7 && i < 21; i++, d.setDate(d.getDate() + 1)){
       if(!cfg.dias.includes(d.getDay())) continue;
-      const dia = {iso:isoDe(d), itens:[], min:0};
-      let avancou = true;
-      while(avancou){ avancou = false;
-        for(const n of discs){ const q = fila[n]; if(q.length && (dia.min === 0 || dia.min + q[0].min <= cfg.min + 5)){ const t = q.shift(); t.disc = n; dia.itens.push(t); dia.min += t.min; avancou = true; } } }
+      const dia = {iso:isoDe(d), itens:[], min:0, discs:[]};
+      const ordem = discs.slice().sort((x, y) => ((ult[x] ?? -99) - (ult[y] ?? -99)) || proxProva(x).localeCompare(proxProva(y)) || discs.indexOf(x) - discs.indexOf(y));
+      plEncher(dia, ordem, fila, cfg);
+      dia.discs.forEach(n => { ult[n] = i; });
       if(dia.itens.length) dias.push(dia);
     }
-    return {dias, provas:provasFuturas(), sobra:Object.values(fila).reduce((n, q) => n + q.length, 0)};
+    return {dias, provas, sobra:Object.values(fila).reduce((n, q) => n + q.length, 0)};
   }
   const planoAtual = c => c.foco.length ? montarMeu(c) : montarPlano(c);
   window.avPlanoFoco = n => { const c = planoCfg(); c.foco = n === null ? [] : c.foco.includes(n) ? c.foco.filter(x => x !== n) : c.foco.concat(n); gravarJ('av-plano', c); };
@@ -25149,6 +25166,13 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   const plRing = (pc, r = 22, w = 5) => { const c = 2 * Math.PI * r; return `<svg class="pl4-ring" viewBox="0 0 ${2 * r + w * 2} ${2 * r + w * 2}" aria-hidden="true"><circle cx="${r + w}" cy="${r + w}" r="${r}" fill="none" stroke-width="${w}" class="pl4-ring-f"/><circle cx="${r + w}" cy="${r + w}" r="${r}" fill="none" stroke-width="${w}" stroke-linecap="round" class="pl4-ring-v" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pc / 100)}" transform="rotate(-90 ${r + w} ${r + w})"/></svg>`; };
   const plDiasAte = iso => Math.round((new Date(iso + 'T12:00:00') - new Date(hojeISO() + 'T12:00:00')) / 864e5);
   const plQuando = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : 'em ' + n + ' dias';
+  // explica em uma frase como o plano foi distribuído
+  function plRegra(cfg, pl){
+    const n = cfg.foco.length || new Set(pl.provas.map(p => p.disc)).size; if(!n) return '';
+    const k = plBlocos(cfg.min, n), qt = k === 1 ? 'uma disciplina por dia' : k + ' disciplinas por dia, cada uma em um bloco';
+    if(n <= k) return `Com ${plMin(cfg.min)} por dia, ${n === 1 ? 'o tempo todo vai para ela' : 'todas entram no mesmo dia, cada uma em um bloco'}.`;
+    return cfg.foco.length ? `Com ${plMin(cfg.min)} por dia, ${qt}, em rodízio entre as ${n} escolhidas.` : `Com ${plMin(cfg.min)} por dia, ${qt}, começando pela prova mais próxima.`;
+  }
   function plHero(cfg, pl){
     const meu = cfg.foco.length > 0, nd = cfg.dias.length;
     const itens = pl.dias.flatMap(d => d.itens), feitos = itens.filter(t => cfg.feitos[t.k]).length, pc = itens.length ? Math.round(feitos / itens.length * 100) : 0;
@@ -25159,7 +25183,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     const rotina = [meu ? 'Escolhido por você' : 'Sugerido pelo site', plMin(cfg.min) + ' por dia', nd === 7 ? 'todos os dias' : nd + (nd === 1 ? ' dia' : ' dias') + ' por semana'];
     return `<header class="pl4-hero">
       <span class="pl4-eb">★ Área do apoiador</span><h2>Plano de estudos</h2>
-      <p class="pl4-sub">${meu ? 'Montado com as disciplinas que você escolheu.' : 'Montado pelo site a partir das datas das provas e do que você já estudou.'}</p>
+      <p class="pl4-sub">${meu ? 'Montado com as disciplinas que você escolheu.' : 'Montado pelo site a partir das datas das provas e do que você já estudou.'} ${escHTML(plRegra(cfg, pl))}</p>
       <div class="pl4-stats">
         ${stat('Semana', pc + '%', feitos + ' de ' + itens.length + ' tarefas', `<span class="pl4-mini">${plRing(pc, 15, 4)}</span>`)}
         ${stat('Hoje', hoje ? hoje.itens.length + (hoje.itens.length === 1 ? ' tarefa' : ' tarefas') : 'Folga', hoje ? plMin(hoje.min) : 'nada marcado')}
