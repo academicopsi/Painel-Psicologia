@@ -16,7 +16,6 @@ Erros (✗) precisam ser corrigidos. Avisos (!) pedem leitura humana.
 - Critério sempre objetivo: uma única alternativa correta, sem margem de interpretação.
 - Estilo prova: 5 alternativas, sem repetidas; asserção-razão (com "PORQUE") leva `fixa:true`, e só ela. Cada disciplina tem 40 questões no estilo prova.
 - Todo gabarito tem explicação (`w` ou `explicacao`) que diga por que a certa está certa, e não só o nome do conceito.
-- Questões novas de simulado também levam `wo` (uma explicação por alternativa, dizendo por que aquela está errada, com `null` na correta) e `chave` (o conceito-chave em uma frase curta). Quando o assunto da parte não tem resumo com o mesmo nome, mapeie em `SIM_VER` para o botão "Abrir o resumo" funcionar.
 - Em exercícios de classificação, a situação precisa caber em uma só categoria. Se dois rótulos forem defensáveis, reescreva a situação (foi o caso da coleira do cachorro em "Reforço ou Punição?").
 - Respostas numéricas aceitam vírgula ou ponto e usam tolerância; o campo é `type="text" inputmode="decimal"`, nunca `type="number"`.
 
