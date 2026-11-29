@@ -2815,7 +2815,30 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .de-foco{background:var(--ochre-soft); border-radius:10px; padding:12px 14px; margin:0 0 16px; font-size:14px;}
   .de-foco b{display:block; margin-bottom:4px;}
   .de-foco ol{margin:0; padding-left:20px;}
-  .de-sim{border-top:1px solid var(--rule); padding-top:14px; margin-top:14px;}
+  .de-sim{border-top:1px solid var(--rule); padding:12px 0 4px;}
+  .de-sim > summary{display:flex; justify-content:space-between; align-items:center; gap:12px; cursor:pointer; list-style:none;}
+  .de-sim > summary::-webkit-details-marker{display:none;}
+  .de-sim > summary > span:first-child{display:flex; flex-direction:column; min-width:0;}
+  .de-sim > summary b{font-family:var(--serif, Georgia, serif); font-size:16px; font-weight:600;}
+  .de-sim > summary small{font-size:12.5px; color:var(--ink-faint);}
+  .de-sim-pc{display:flex; flex-direction:column; align-items:flex-end; font-weight:700; color:var(--petrol); font-size:17px; flex:none;}
+  .de-sim[open] > summary{margin-bottom:8px;}
+  .de-dom-t{font-family:var(--mono, monospace); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ochre); margin:18px 0 8px;}
+  .de-faixas{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px;}
+  .de-faixa{display:flex; flex-direction:column; align-items:flex-start; gap:1px; text-align:left; font:inherit; background:var(--bg); border:1px solid var(--rule); border-left:4px solid var(--fx, var(--rule)); border-radius:10px; padding:10px 12px; cursor:pointer; color:var(--ink);}
+  .de-faixa b{font-family:var(--serif, Georgia, serif); font-size:24px; line-height:1.1; color:var(--fx, var(--ink));}
+  .de-faixa span{font-size:13.5px; font-weight:700;} .de-faixa small{font-size:11.5px; color:var(--ink-faint);}
+  .de-faixa[aria-expanded="true"]{background:color-mix(in srgb, var(--fx, var(--petrol)) 10%, var(--paper)); border-color:var(--fx, var(--petrol));}
+  .de-faixa:disabled{opacity:.45; cursor:default;}
+  .de-f-rev{--fx:#B5432E;} .de-f-bom{--fx:#B7791F;} .de-f-dom{--fx:#2F7D54;} .de-f-poucas{--fx:var(--ink-faint);}
+  .de-painel{margin-top:10px; padding:10px 12px; border:1px solid var(--rule); border-radius:10px; background:var(--paper);}
+  .de-painel[hidden]{display:none;}
+  .de-painel-h{font-weight:700; font-size:14px; margin-bottom:4px;} .de-painel-h small{font-weight:400; color:var(--ink-faint);}
+  .de-rev .bar i{background:#B5432E !important;} .de-bom .bar i{background:#B7791F !important;} .de-dom .bar i{background:#2F7D54 !important;} .de-poucas .bar i{background:var(--ink-faint) !important;}
+  .de-dica{font-size:12.5px; color:var(--ink-faint); margin:8px 0 0;}
+  .de-painel .de-tema, details.de-sim .de-tema{grid-template-columns:minmax(0,1fr) 72px 40px;}
+  .de-painel .de-tema small, details.de-sim .de-tema small{display:block; margin-top:1px;}
+  @media (max-width:520px){ .de-faixas{grid-template-columns:repeat(2, minmax(0, 1fr));} }
   .de-sim h3{font-family:var(--serif, Georgia, serif); font-size:17px; font-weight:600; margin:0 0 2px;}
   .de-sim .de-sub{font-size:13px; color:var(--ink-soft); margin:0 0 10px;}
   .de-tema{display:grid; grid-template-columns:minmax(0,1fr) 120px 42px; align-items:center; gap:10px; font-size:13.5px; padding:5px 0;}
@@ -25449,22 +25472,29 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   function desempenhoHTML(){
     const o = desempLer(); const ids = Object.keys(o.sims || {});
     const tot = ids.reduce((acc, id) => { Object.values(o.sims[id]).forEach(t => { acc.a += t.a; acc.n += t.n; }); return acc; }, {a:0, n:0});
-    let h = EB('Área do apoiador') + `<h2>Seu desempenho</h2><p class="conta-sub">Acertos por tema em cada simulado, do tema mais fraco para o mais forte.</p>`;
+    let h = EB('Área do apoiador') + `<h2>Seu desempenho</h2><p class="conta-sub">Seus acertos nos simulados, com os assuntos separados pelo quanto você já domina cada um.</p>`;
     if(!tot.n) return h + `<div class="de-vazio">Ainda não há respostas registradas. Faça um simulado (pode ser só uma parte) e volte aqui: cada questão respondida entra na conta do tema dela.</div>`;
     const temas = [];
     ids.forEach(id => Object.entries(o.sims[id]).forEach(([tema, t]) => temas.push({id, tema, a:t.a, n:t.n, pc:Math.round(t.a / t.n * 100)})));
     const fracos = temas.filter(t => t.n >= 3).sort((a, b) => a.pc - b.pc).slice(0, 3).filter(t => t.pc < 80);
     h += `<div class="de-resumo"><div><b>${Math.round(tot.a / tot.n * 100)}%</b><span>de acertos no geral</span></div><div><b>${tot.n}</b><span>questões respondidas</span></div><div><b>${(o.hist || []).length}</b><span>simulados concluídos</span></div></div>`;
     if(fracos.length) h += `<div class="de-foco"><b>Revise primeiro</b><ol>${fracos.map(t => { const s = SIM_JOGO.find(x => x.id === t.id); return `<li>${escHTML(t.tema)} <small>(${t.pc}% · ${s ? escHTML(nomeDisc(s.disc)) : ''})</small></li>`; }).join('')}</ol></div>`;
+    // domínio por assunto, com a mesma régua do fim do simulado; cada faixa abre a lista dos seus assuntos
+    const faixa = t => t.n < 3 ? 'poucas' : t.pc >= 90 ? 'dom' : t.pc >= 70 ? 'bom' : 'rev';
+    const FX = [['rev', 'Precisa revisar', 'menos de 70%'], ['bom', 'Bom', 'de 70% a 89%'], ['dom', 'Domina', '90% ou mais'], ['poucas', 'Poucas questões', 'menos de 3 respostas']];
+    const linha = t => { const s = SIM_JOGO.find(x => x.id === t.id); return `<div class="de-tema de-${faixa(t)}"><span>${escHTML(t.tema)} <small>${s ? escHTML(nomeDisc(s.disc)) + ' · ' : ''}${t.a}/${t.n}</small></span><span class="bar"><i style="width:${t.pc}%"></i></span><span class="pc">${t.pc}%</span></div>`; };
+    h += `<div class="de-dom-t">Seu domínio por assunto</div><div class="de-faixas" role="tablist">${FX.map(([k, t, r]) => { const n = temas.filter(x => faixa(x) === k).length; return `<button class="de-faixa de-f-${k}" data-de-faixa="${k}" aria-expanded="false"${n ? '' : ' disabled'}><b>${n}</b><span>${t}</span><small>${r}</small></button>`; }).join('')}</div>`;
+    FX.forEach(([k, t]) => { const l = temas.filter(x => faixa(x) === k).sort((a, b) => a.pc - b.pc || b.n - a.n); if(l.length) h += `<div class="de-painel" data-de-painel="${k}" hidden><div class="de-painel-h">${t} <small>${l.length} ${l.length === 1 ? 'assunto' : 'assuntos'}</small></div>${l.map(linha).join('')}</div>`; });
+    h += '<p class="de-dica">Toque numa faixa para ver os assuntos dela. Um assunto só é classificado a partir de 3 respostas.</p><div class="de-dom-t">Por simulado</div>';
     ids.forEach(id => {
       const s = SIM_JOGO.find(x => x.id === id); if(!s) return;
       const lista = temas.filter(t => t.id === id).sort((a, b) => a.pc - b.pc);
       const a = lista.reduce((n, t) => n + t.a, 0), n = lista.reduce((n, t) => n + t.n, 0);
       const hist = (o.hist || []).filter(x => x.id === id).slice(-5).reverse();
-      h += `<div class="de-sim"><h3>${escHTML(nomeDisc(s.disc))}</h3><p class="de-sub">${escHTML(s.titulo)} · ${Math.round(a / n * 100)}% em ${n} respostas</p>
-        ${lista.map(t => `<div class="de-tema${t.pc < 60 && t.n >= 3 ? ' fraco' : ''}"><span>${escHTML(t.tema)} <small>${t.a}/${t.n}</small></span><span class="bar"><i style="width:${t.pc}%"></i></span><span class="pc">${t.pc}%</span></div>`).join('')}
+      h += `<details class="de-sim"><summary><span><b>${escHTML(nomeDisc(s.disc))}</b><small>${escHTML(s.titulo)}</small></span><span class="de-sim-pc">${Math.round(a / n * 100)}%<small>${n} respostas</small></span></summary>
+        ${lista.map(linha).join('')}
         ${hist.length ? `<ul class="de-hist">${hist.map(x => `<li>${new Date(x.t).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'})}: ${x.a} de ${x.n} (${x.pct}%)</li>`).join('')}</ul>` : ''}
-        <button class="de-ir" data-ben-sim="${id}">Treinar este simulado →</button></div>`;
+        <button class="de-ir" data-ben-sim="${id}">Treinar este simulado →</button></details>`;
     });
     return h + `<p class="conta-priv">Conta as respostas dadas desde que esta função entrou no site.</p>`;
   }
@@ -25937,6 +25967,11 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         if(o[rid] && o[rid][cid]){ delete o[rid][cid][i]; if(!Object.keys(o[rid][cid]).length) delete o[rid][cid]; if(!Object.keys(o[rid]).length) delete o[rid]; }
         notasGravar(o); }
       corpo.innerHTML = anotacoesHTML(); return; }
+    const fx = e.target.closest('[data-de-faixa]');
+    if(fx){ const k = fx.dataset.deFaixa, abrir = fx.getAttribute('aria-expanded') !== 'true', box = fx.closest('.ben-caixa, #benCorpo') || document;
+      box.querySelectorAll('[data-de-faixa]').forEach(b => b.setAttribute('aria-expanded', String(abrir && b === fx)));
+      box.querySelectorAll('[data-de-painel]').forEach(p => { p.hidden = !(abrir && p.dataset.dePainel === k); });
+      if(abrir) box.querySelector(`[data-de-painel="${k}"]`)?.scrollIntoView({behavior:'smooth', block:'nearest'}); return; }
     const sm = e.target.closest('[data-ben-sim]'); if(sm){ fechar(); location.hash = '#simulado-' + sm.dataset.benSim; return; }
     // plano
     const plRe = () => { const f = document.getElementById('benFundo'), y = f.scrollTop; abrir(planoHTML()); f.scrollTop = y; if(window.avRenderHoje) window.avRenderHoje(); };
