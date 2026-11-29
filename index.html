@@ -17717,8 +17717,8 @@ function routeFromHash(){
   if(md){ setTimeout(()=> openDisc(md[1], {fromHistory:true}), 0); return; }
   const mt = h.match(/^roteiro-([\w-]+)$/);
   if(mt){ setTimeout(()=> abrirRoteiro(mt[1]), 0); return; }
-  const mr = h.match(/^resumo-([\w-]+)$/);
-  if(mr){ setTimeout(()=> openResumo(mr[1], {fromHistory:true}), 0); return; }
+  const mr = h.match(/^resumo-([\w-]+?)(?:~(\d+))?$/);
+  if(mr){ setTimeout(()=> openResumo(mr[1], mr[2] ? {fromHistory:true, cap:+mr[2]} : {fromHistory:true}), 0); return; }
   const mx = h.match(/^exercicio-([\w-]+)$/);
   if(mx){ switchPage('viewFerramentas', {fromHistory:true}); setTimeout(()=> revealTarget('tool-' + mx[1]), 60); return; } // os ids dos exercícios são criados mais abaixo; o setTimeout espera por eles
   if(h === 'calendario'){ switchPage('viewPrazos', {fromHistory:true}); setTimeout(()=> revealTarget('calendario'), 60); return; }
