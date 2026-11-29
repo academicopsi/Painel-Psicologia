@@ -779,6 +779,10 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     background:var(--petrol-soft); padding:3px 9px; border-radius:6px;
   }
   .graveyard[open] > summary{border-bottom:1px solid var(--rule);}
+  .sorteio-cont{display:inline-block; margin-left:10px; font-size:12.5px; color:var(--ink-faint); font-weight:500; vertical-align:middle;}
+  .graveyard summary .gs-t{display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .graveyard summary .gs-t strong{background:none; padding:0; border-radius:0; font-size:15.5px; font-weight:700; color:var(--ink);}
+  .graveyard summary .gs-t small{font-size:13px; color:var(--ink-faint); font-weight:400;}
   .graveyard > .tool-card, .graveyard > .grave-list{margin:0 !important; border:none; border-radius:0;}
   .graveyard > .grave-list{padding:14px;}
   .grave-list{display:flex; flex-direction:column; gap:8px; margin-top:10px;}
@@ -952,6 +956,8 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   }
   .install-tab.active{background:var(--paper); color:var(--ink); box-shadow:0 1px 3px var(--shadow-lg);}
   .install-steps{display:flex; flex-direction:column; gap:12px;}
+  .install-agora[hidden], .install-ja[hidden]{display:none !important;}
+  .install-ja{background:var(--petrol-soft); border-left:3px solid var(--petrol); border-radius:6px; padding:12px 14px; font-size:14.5px; line-height:1.5; margin-bottom:16px;}
   .install-step{
     display:flex; gap:16px; align-items:flex-start;
     background:var(--paper); border:1px solid var(--rule); border-radius:var(--radius); padding:18px 20px;
@@ -1248,7 +1254,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   @media (max-width:600px){
     .hero-ctas .btn{flex:1 1 100%;}
     .gl-card{padding:12px;}
-    .gl-list{grid-template-columns:1fr; max-height:520px;}
+    .gl-list{grid-template-columns:1fr; max-height:none; overflow:visible; padding-right:0;}
     .ref-form{grid-template-columns:1fr;}
     .extras-index button{font-size:13px; padding:8px 12px;}
   }
@@ -1478,6 +1484,9 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   body.dark .mp-badge{color:#0F1615;}
   .mp-when{font-size:13.5px; font-weight:700; color:var(--ochre);}
   .mp-title{font-size:18px; font-weight:800; letter-spacing:-0.015em; margin:10px 0 12px; line-height:1.3;}
+  .mp-title:has(+ .mp-tipo){margin-bottom:2px;}
+  .mp-tipo{margin:0 0 12px; font-size:14px; font-weight:600; color:var(--ink-soft);}
+  .mp-tipo small{display:block; font-size:12.5px; font-weight:400; color:var(--ink-faint); margin-top:2px; line-height:1.4;}
   .mp-discs{display:flex; flex-direction:column; gap:8px;}
   .mp-disc{display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:center; text-align:left; width:100%; background:var(--paper); border:1px solid var(--rule); border-radius:6px; padding:11px 13px; cursor:pointer; color:var(--ink);}
   .mp-disc:hover{border-color:var(--petrol-line);}
@@ -2060,6 +2069,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   /* barra de letras */
   .gl-letras{display:flex; gap:4px; overflow-x:auto; padding:2px 0 6px; margin:8px 0 2px; scrollbar-width:none;}
   .gl-letras::-webkit-scrollbar{display:none;}
+  @media (max-width:600px){ .gl-letras{flex-wrap:wrap; overflow:visible;} .gl-letras button{width:30px; height:30px;} }
   .gl-letras button{flex:none; width:32px; height:32px; border-radius:8px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font:inherit; font-size:13px; font-weight:700; cursor:pointer;}
   .gl-letras button:hover{border-color:var(--petrol); color:var(--petrol);}
   .gl-list{position:relative;}
@@ -2248,6 +2258,44 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   body.dark #discPage .dp-section{background:var(--paper);}
   body.dark .wrap:not(#top) > header, body.dark .dp-header{border-bottom-color:var(--ink-soft);}
 
+  .sobre-proj{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin:0 0 26px;}
+  .sobre-proj > div{background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:16px 18px;}
+  .sobre-proj h3{font-family:var(--serif); font-size:18px; font-weight:600; margin:0 0 6px; color:var(--petrol);}
+  .sobre-proj p{margin:0; font-size:14.5px; line-height:1.55; color:var(--ink-soft);}
+  @media (max-width:640px){ .sobre-proj{grid-template-columns:1fr;} }
+  .course-pl{font-family:var(--mono, monospace); font-size:11.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:4px;}
+  .course-selos{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .course-selos span{font-size:12px; font-weight:600; color:var(--petrol); background:var(--petrol-soft); border-radius:999px; padding:3px 9px;}
+  .course-aviso{font-size:13px; color:var(--ink-faint); margin:14px 2px 0;}
+  /* Tem um feedback? */
+  .fb-form{display:flex; flex-direction:column; gap:18px; max-width:640px;}
+  .fb-form fieldset{border:0; padding:0; margin:0;}
+  .fb-form legend, .fb-campo{font-size:14.5px; font-weight:700; color:var(--ink); margin-bottom:8px;}
+  .fb-tipos-l{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;}
+  .fb-tipos-l label, .fb-ident label{display:flex; align-items:flex-start; gap:10px; background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:11px 12px; font-size:14.5px; cursor:pointer;}
+  .fb-tipos-l label:has(input:checked), .fb-ident label:has(input:checked){border-color:var(--petrol); background:var(--petrol-soft);}
+  .fb-tipos-l input, .fb-ident input{accent-color:var(--petrol); margin-top:3px; flex:none;}
+  .fb-ident{display:flex; flex-direction:column; gap:8px;}
+  .fb-ident span{display:flex; flex-direction:column; gap:2px;}
+  .fb-ident small{font-size:13px; color:var(--ink-soft); font-weight:400; line-height:1.4;}
+  .fb-campo{display:flex; flex-direction:column; gap:6px;}
+  .fb-campo textarea, .fb-campo input{font:inherit; font-size:15px; font-weight:400; line-height:1.5; padding:12px; border:1px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink); resize:vertical;}
+  .fb-campo textarea:focus, .fb-campo input:focus{outline:2px solid color-mix(in srgb, var(--petrol) 45%, transparent); outline-offset:1px;}
+  .fb-cont{font-size:12px; font-weight:400; color:var(--ink-faint); text-align:right;}
+  .fb-campo[hidden], .fb-erro[hidden], .fb-ok[hidden], .fb-form[hidden]{display:none !important;}
+  .fb-priv{font-size:13px; color:var(--ink-soft); line-height:1.5; margin:0; padding:10px 12px; border-left:3px solid var(--ochre); background:var(--ochre-soft); border-radius:4px;}
+  .fb-erro{margin:0; color:var(--danger); font-size:14px; font-weight:600;}
+  .fb-enviar{align-self:flex-start;}
+  .fb-ok{max-width:640px; background:var(--petrol-soft); border-left:3px solid var(--petrol); border-radius:8px; padding:18px;}
+  .fb-ok strong{font-family:var(--serif); font-size:20px;}
+  .fb-ok p{margin:6px 0 14px; color:var(--ink-soft);}
+  .fb-alt{margin-top:22px; font-size:14px; color:var(--ink-soft);}
+  @media (max-width:520px){ .fb-tipos-l{grid-template-columns:1fr;} }
+  .adm-fb h3{display:flex; align-items:baseline; gap:8px;} .adm-fb h3 small{font-size:13px; color:var(--ink-faint);}
+  .adm-fb-i{border-top:1px solid var(--rule); padding:12px 0;}
+  .adm-fb-m{display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12.5px; color:var(--ink-faint);}
+  .adm-fb-t{font-weight:700; color:var(--petrol); text-transform:capitalize;}
+  .adm-fb-i p{margin:6px 0; white-space:pre-wrap; line-height:1.5;}
   /* Revisão dos erros */
   .er-filtros{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
   .er-chip{font:inherit; font-size:13.5px; font-weight:600; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:999px; padding:7px 13px; cursor:pointer;}
@@ -2272,6 +2320,20 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .er-why.bad{background:rgba(181,67,46,.08);}
   .er-prox{margin-top:14px;}
   .er-aviso{border-left-color:var(--danger) !important;}
+  .er-ass{background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:14px 16px; margin-bottom:16px;}
+  .er-ass-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+  .er-ass-h strong{font-family:var(--serif); font-size:17px; font-weight:600;}
+  .er-ass-h span{font-size:12.5px; color:var(--ink-faint);}
+  .er-ass-l{display:flex; flex-direction:column; gap:6px;}
+  .er-ass-i{display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; text-align:left; font:inherit; font-size:14.5px; color:var(--ink); background:var(--paper-alt); border:1px solid transparent; border-radius:6px; padding:9px 12px; cursor:pointer;}
+  .er-ass-i b{flex:none; font-size:12.5px; font-weight:600; color:var(--danger);}
+  .er-ass-i.on{border-color:var(--petrol); background:var(--petrol-soft);}
+  .er-ass-dica{margin:10px 0 0; font-size:13px; color:var(--ink-faint);}
+  .er-ass .link-btn{margin-top:10px;}
+  .er-resp{margin-top:8px; font-size:14px;}
+  .er-resp summary{cursor:pointer; color:var(--petrol); font-weight:600; font-size:13.5px;}
+  .er-resp p{margin:6px 0 0; color:var(--ink-soft); line-height:1.5;}
+
 
   /* Projeto de Extensão: montador do relatório */
   .mt-txt{display:block; width:100%; margin-top:14px; font:inherit; font-size:15px; line-height:1.55; padding:12px; border:1px solid var(--rule); border-radius:6px; background:var(--paper); color:var(--ink); resize:vertical;}
@@ -3696,7 +3758,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .adm-ic svg{width:26px; height:26px;}
   .adm-sts{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;}
   /* abas do painel em grade, com ícone e contador, sem amontoar */
-  #adminPage .ma-abas.adm-abas{display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px; border:0; margin:22px 0 14px; overflow:visible;}
+  #adminPage .ma-abas.adm-abas{display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:8px; border:0; margin:22px 0 14px; overflow:visible;}
   #adminPage .adm-abas button{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-width:0; padding:12px 6px 10px; font-size:13px; font-weight:600; color:var(--ink-soft); background:var(--paper); border:1px solid var(--rule); border-radius:14px; transition:background .15s ease, color .15s ease, border-color .15s ease;}
   #adminPage .adm-abas button svg{width:20px; height:20px;}
   #adminPage .adm-abas button span{max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -3706,7 +3768,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   #adminPage .adm-abas em{position:absolute; top:6px; right:8px; min-width:18px; height:18px; padding:0 5px; border-radius:99px; background:#C2410C; color:#fff; font-style:normal; font-size:12px; font-weight:700; line-height:18px; text-align:center;}
   #adminPage .adm-abas em.ok{background:#2F7D54;}
   @media (max-width:720px){
-    #adminPage .ma-abas.adm-abas{grid-template-columns:repeat(3, minmax(0, 1fr));}
+    #adminPage .ma-abas.adm-abas{grid-template-columns:repeat(4, minmax(0, 1fr));}
     #adminPage .ma-ola h1{font-size:30px !important; line-height:1.1;}
     #adminPage .adm-ic{width:48px; height:48px; border-radius:14px;}
     #adminPage .adm-sts{gap:8px;}
@@ -4172,6 +4234,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
         <div class="nav-group-label">Sobre</div>
         <div class="nav-dropdown">
           <button class="nav-item" data-page="viewSobre"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span class="ni-text"><strong>Sobre o site</strong><small>O projeto e a organização do Drive</small></span></button>
+          <button class="nav-item" data-page="viewFeedback"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="ni-text"><strong>Tem um feedback?</strong><small>Sugestões, erros e elogios, até anônimos</small></span></button>
           <button class="nav-item" data-page="viewInstalar"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><span class="ni-text"><strong>Instale o app</strong><small>Instalação no celular</small></span></button>
           <button class="nav-item" data-scroll="atualizacoes"><span class="ni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="ni-text"><strong>Últimas atualizações</strong><small>O que entrou no site</small></span></button>
         </div>
@@ -4385,11 +4448,18 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     <p>Plataforma independente de apoio ao estudo de Psicologia, criada e mantida por um aluno.</p>
   </header>
 
+  <div class="sobre-proj">
+    <div><h3>O que é</h3><p>Um ambiente de estudo da turma de Psicologia da Afya Unigranrio Barra: o material das aulas, resumos, exercícios, simulados e um espaço para a turma, organizados por disciplina e por semestre.</p></div>
+    <div><h3>Por que existe</h3><p>Começou como a organização do Drive da turma, para ninguém perder slide nem prazo. Cresceu porque ter o material não basta: estudar pede um caminho para entender, praticar e revisar.</p></div>
+    <div><h3>Para quem</h3><p>Para os estudantes da turma, com o conteúdo do 1º e do 2º semestre. O acesso é por conta, liberada para quem é da turma.</p></div>
+    <div><h3>Como ele ajuda a estudar</h3><p>Cada resumo termina em perguntas, os exercícios e simulados seguem o formato das provas, os erros voltam para a revisão e o plano espalha o estudo pelo semestre. O conteúdo das aulas é sempre a referência.</p></div>
+  </div>
+
   <div class="sobre-autor">
     <h4 style="font-family:var(--serif) !important; font-size:20px !important; font-weight:600; margin:0 0 10px;">Quem faz o Arquivo Vivo</h4>
     <p>O Arquivo Vivo foi criado e é mantido por mim, Thiago Monteiro, aluno de Psicologia da turma 2030.2. Comecei organizando o Drive da turma e, com o tempo, o projeto virou uma plataforma de estudos: além do material das aulas, tem resumos, exercícios, simulados, treino de discursivas, plano de estudos e um espaço para a turma tirar dúvidas junto.</p>
     <p>Os resumos, os exercícios e as ferramentas interativas são produzidos por mim a partir das aulas e dos slides dos professores. É um trabalho voluntário, feito junto com a faculdade e minhas outras responsabilidades, então as atualizações acontecem quando dá, não num cronograma fixo.</p>
-    <p>Erros, sugestões e conteúdos faltando podem ser avisados diretamente a mim ou no Corredor da turma, na categoria Elogios e críticas. Muita coisa que está aqui nasceu desses avisos.</p>
+    <p>Erros, sugestões e conteúdos faltando podem ser avisados em <button class="link-btn" data-page="viewFeedback">Tem um feedback?</button>, até de forma anônima, ou no Corredor da turma, na categoria Elogios e críticas. Muita coisa que está aqui nasceu desses avisos.</p>
     <p>O site é aberto e mantido de forma voluntária. Quem quiser pode <button class="link-btn sobre-apoio" data-apoio>apoiar o Arquivo Vivo com um Pix</button> de valor livre.</p>
     <p class="sobre-assinatura">— Thiago Monteiro</p>
   </div>
@@ -4439,6 +4509,49 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   </section>
 </div>
 
+<!-- ============ PÁGINA: TEM UM FEEDBACK? ============ -->
+<div class="wrap" id="viewFeedback" style="display:none;">
+  <button class="back-link" id="backFromFeedback">← Voltar ao Arquivo Vivo</button>
+  <header>
+    <div class="eyebrow">Sobre</div>
+    <div class="pg-tit"><span class="pg-tit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><h1>Tem um feedback?</h1></div>
+    <p>O Arquivo Vivo melhora com o que a turma conta. Sugestão, erro num resumo, algo difícil de usar ou um elogio: tudo ajuda a decidir o que vem a seguir. Quem lê é o Thiago.</p>
+  </header>
+  <form class="fb-form" id="fbForm" novalidate>
+    <fieldset class="fb-tipos"><legend>Sobre o que é?</legend>
+      <div class="fb-tipos-l">
+        <label><input type="radio" name="tipo" value="sugestao" required><span>Sugestão de melhoria</span></label>
+        <label><input type="radio" name="tipo" value="problema"><span>Problema ou erro encontrado</span></label>
+        <label><input type="radio" name="tipo" value="dificuldade"><span>Dificuldade para usar</span></label>
+        <label><input type="radio" name="tipo" value="elogio"><span>Elogio</span></label>
+        <label><input type="radio" name="tipo" value="ideia"><span>Nova ideia</span></label>
+        <label><input type="radio" name="tipo" value="outro"><span>Outro</span></label>
+      </div>
+    </fieldset>
+    <label class="fb-campo">Sua mensagem
+      <textarea name="texto" rows="6" maxlength="2000" required placeholder="Conte com detalhes. Se for um erro, diga em que página ou resumo ele aparece."></textarea>
+      <small class="fb-cont"><span id="fbCont">0</span> de 2.000 caracteres</small>
+    </label>
+    <fieldset class="fb-ident"><legend>Como enviar</legend>
+      <label><input type="radio" name="modo" value="anon" checked><span><b>Anônimo</b><small>Seu nome, e-mail e conta não são gravados junto com a mensagem.</small></span></label>
+      <label><input type="radio" name="modo" value="ident"><span><b>Com meu nome</b><small>Para o Thiago poder responder ou tirar uma dúvida sobre o que você escreveu.</small></span></label>
+    </fieldset>
+    <label class="fb-campo" id="fbContatoCampo" hidden>Contato para resposta (opcional)
+      <input type="text" name="contato" maxlength="120" autocomplete="off" placeholder="WhatsApp, e-mail ou como prefere ser chamado">
+    </label>
+    <p class="fb-priv">No modo anônimo, a mensagem chega sem nome, e-mail ou identificação da conta. Como o site exige login para abrir, não dá para garantir anonimato absoluto: o horário do envio fica registrado, e o serviço que guarda os dados sabe qual conta estava conectada naquele momento.</p>
+    <p class="fb-erro" id="fbErro" hidden></p>
+    <button class="btn btn-primary fb-enviar" type="submit">Enviar feedback</button>
+  </form>
+  <div class="fb-ok" id="fbOk" hidden>
+    <strong>Recebido. Obrigado!</strong>
+    <p id="fbOkTxt">Sua mensagem chegou ao Thiago.</p>
+    <button class="btn" id="fbOutro" type="button">Enviar outro</button>
+  </div>
+  <p class="fb-alt">Prefere conversar com a turma? Use o <button class="link-btn" data-page="viewMural">Corredor</button>, na categoria Elogios e críticas.</p>
+  <footer>Arquivo Vivo · Psicologia · por Thiago Monteiro</footer>
+</div>
+
 <!-- ============ PÁGINA: COMO INSTALAR ============ -->
 <div class="wrap" id="viewInstalar" style="display:none;">
   <button class="back-link" id="backFromInstalar">← Voltar ao Arquivo Vivo</button>
@@ -4449,9 +4562,12 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     <p>O Arquivo Vivo pode ser instalado no celular e aberto como aplicativo, com ícone na tela inicial e sem a barra do navegador. Instalado, ele também recebe os avisos da turma e as respostas do Corredor como notificação. No iPhone, as notificações só funcionam com o app instalado.</p>
   </header>
 
+  <div class="install-ja" id="installJa" hidden><strong>Você já está usando o Arquivo Vivo instalado.</strong> Não precisa fazer mais nada neste aparelho. Os passos abaixo servem para instalar em outro.</div>
+
   <div class="install-tabs">
     <button class="install-tab active" data-os="android">Android</button>
     <button class="install-tab" data-os="ios">iPhone / iPad</button>
+    <button class="install-tab" data-os="pc">Computador</button>
   </div>
 
   <div class="install-steps" id="stepsAndroid">
@@ -4482,7 +4598,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
         <p>Confirme tocando em <strong>"Instalar"</strong>. O ícone do Arquivo Vivo aparece na tela inicial.</p>
       </div>
     </div>
-    <button class="correct-btn" id="installNowBtn" style="margin-top:8px;">Tentar instalar agora</button>
+    <button class="correct-btn install-agora" id="installNowBtn" style="margin-top:8px;" hidden>Instalar agora</button>
   </div>
 
   <div class="install-steps" id="stepsIOS" style="display:none;">
@@ -4492,7 +4608,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
       </div>
       <div class="install-text">
         <div class="install-num">Passo 1</div>
-        <p>Abra o link do Arquivo Vivo no <strong>Safari</strong> (no iPhone, a instalação só funciona pelo Safari) e toque no ícone de <strong>Compartilhar</strong> (o quadrado com a seta para cima), na barra de baixo.</p>
+        <p id="iosPasso1">Abra o link do Arquivo Vivo no <strong>Safari</strong> e toque no ícone de <strong>Compartilhar</strong> (o quadrado com a seta para cima). Se ele não aparecer na barra, toque antes em <strong>···</strong>.</p>
       </div>
     </div>
     <div class="install-step">
@@ -4513,7 +4629,33 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
         <p>Confirme tocando em <strong>"Adicionar"</strong> no canto superior direito. O ícone do Arquivo Vivo aparece na tela inicial.</p>
       </div>
     </div>
-    <div class="tool-disclaimer">No iPhone, a instalação é sempre manual: o sistema não permite que sites iniciem a instalação.</div>
+    <div class="tool-disclaimer" id="iosNota">No iPhone, a instalação é sempre manual: o sistema não permite que sites iniciem a instalação. Funciona pelo Safari e, a partir do iOS 16.4, também pelo Chrome.</div>
+  </div>
+
+  <div class="install-steps" id="stepsPC" style="display:none;">
+    <div class="install-step">
+      <div class="install-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--petrol)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+      <div class="install-text">
+        <div class="install-num">Passo 1</div>
+        <p>Abra o Arquivo Vivo no <strong>Chrome</strong> ou no <strong>Edge</strong>. No Mac, o Safari também instala.</p>
+      </div>
+    </div>
+    <div class="install-step">
+      <div class="install-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--petrol)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></div>
+      <div class="install-text">
+        <div class="install-num">Passo 2</div>
+        <p>No Chrome e no Edge, clique no ícone de <strong>instalar</strong> no lado direito da barra de endereço ou procure <strong>Instalar</strong> no menu do navegador. No Safari do Mac, use <strong>Arquivo › Adicionar ao Dock</strong>.</p>
+      </div>
+    </div>
+    <div class="install-step">
+      <div class="install-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--petrol)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <div class="install-text">
+        <div class="install-num">Passo 3</div>
+        <p>Confirme. O Arquivo Vivo abre numa janela própria e ganha um atalho como os outros programas.</p>
+      </div>
+    </div>
+    <button class="correct-btn install-agora" style="margin-top:8px;" hidden>Instalar agora</button>
+    <div class="tool-disclaimer">O Firefox não instala sites como aplicativo; nele, o jeito é salvar nos favoritos.</div>
   </div>
 
   <footer>Arquivo Vivo · Psicologia · por Thiago Monteiro</footer>
@@ -5430,8 +5572,8 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     <div class="eyebrow">Estudo</div>
     <div class="pg-tit"><span class="pg-tit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 2v8l2.5-1.8L14 10V2"/></svg></span><h1>Glossário e guias</h1></div>
     <p>Glossário das disciplinas, comparações entre conceitos, normas ABNT e guia de gráficos.</p>
-    <div class="extras-index"><button data-goto="glossario" aria-expanded="false">Glossário</button><button data-goto="comparacoes" aria-expanded="false">Comparações</button><button data-goto="abnt" aria-expanded="false">Normas ABNT</button><button data-goto="graficos" aria-expanded="false">Gráficos</button></div>
-    <p class="extras-hint" id="extrasHint">Escolha um item acima para abrir.</p>
+    <div class="extras-index" role="tablist"><button data-goto="glossario" aria-expanded="false">Glossário</button><button data-goto="comparacoes" aria-expanded="false">Comparações</button><button data-goto="abnt" aria-expanded="false">Normas ABNT</button><button data-goto="graficos" aria-expanded="false">Gráficos</button></div>
+    <p class="extras-hint" id="extrasHint" hidden>Escolha um item acima para abrir.</p>
   </header>
 
 
@@ -5465,7 +5607,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     </div>
 
     <details class="graveyard" open>
-      <summary><strong>Citação × referência</strong> a diferença e quando citar</summary>
+      <summary><span class="gs-t"><strong>Citação × referência</strong><small>A diferença e quando citar</small></span></summary>
       <div class="tool-card abnt-card">
         <div class="abnt-par">
           <div class="abnt-par-i">
@@ -5494,7 +5636,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     </details>
 
     <details class="graveyard" open>
-      <summary><strong>Citações</strong> como citar autores no texto</summary>
+      <summary><span class="gs-t"><strong>Citações</strong><small>Como citar autores no texto</small></span></summary>
       <div class="tool-card abnt-card">
         <div class="abnt-tip"><strong>Mudou em 2023:</strong> dentro dos parênteses, o sobrenome do autor agora vai com só a inicial maiúscula: <code>(Skinner, 1953)</code>, e não mais <code>(SKINNER, 1953)</code>. Siglas continuam em maiúsculas: <code>(OMS, 2020)</code>.</div>
 
@@ -5526,7 +5668,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     </details>
 
     <details class="graveyard" open>
-      <summary><strong>Referências</strong> gerador de referências</summary>
+      <summary><span class="gs-t"><strong>Referências</strong><small>Gerador de referências</small></span></summary>
       <div class="tool-card abnt-card">
         <div class="sub">Preencha os campos e copie a referência pronta para lista do final do trabalho. Na lista, as referências vão em ordem alfabética, alinhadas à esquerda e com espaçamento simples.</div>
         <div class="apx-tabs" id="refTipos">
@@ -5554,7 +5696,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     </div>
 
   <details class="graveyard" open>
-    <summary><strong>Como montar um gráfico</strong> no Excel ou no Google Planilhas (clique para abrir/fechar)</summary>
+    <summary><span class="gs-t"><strong>Como montar um gráfico</strong><small>No Excel ou no Google Planilhas</small></span></summary>
     <div class="tool-card" style="margin-top:12px;">
 
       <h3 class="apx-h" style="margin-top:0">1. Organize os dados em tabela</h3>
@@ -5620,7 +5762,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     </div>
     <div class="footer-col"><h4>Estudo</h4><button data-page="viewEstudar">Resumos</button><button data-page="viewFerramentas">Exercícios</button><button data-page="viewSimulados">Simulados</button><button data-page="viewErros">Revisão dos erros</button><button data-page="viewApoio">Glossário e guias</button><button data-page="viewVideos">Vídeos</button><button data-page="viewCursos">Cursos extras</button></div>
     <div class="footer-col"><h4>Turma</h4><a href="https://drive.google.com/drive/folders/1k7q1HG7-IuRG-rFXfoKoUe8qW39Oj5Og?hl=pt-br" target="_blank" rel="noopener noreferrer">Drive das disciplinas</a><button data-page="viewPrazos">Prazos e tarefas</button><button data-page="viewRegras">Regras das provas</button><button data-page="viewMural">Corredor da turma</button></div>
-    <div class="footer-col"><h4>Sobre</h4><button data-page="viewSobre">Sobre o site</button><button data-page="viewInstalar">Instale o app</button><button data-scroll="atualizacoes">Últimas atualizações</button><button data-apoio>Apoiar o Arquivo Vivo</button></div>
+    <div class="footer-col"><h4>Sobre</h4><button data-page="viewSobre">Sobre o site</button><button data-page="viewFeedback">Tem um feedback?</button><button data-page="viewInstalar">Instale o app</button><button data-scroll="atualizacoes">Últimas atualizações</button><button data-apoio>Apoiar o Arquivo Vivo</button></div>
     <div class="qr-block"><div id="qrcode"></div><span>Aponte a câmera para abrir no celular</span></div>
   </div>
   <div class="footer-bottom"><span>Arquivo Vivo · criado e mantido por <strong class="foot-autor">Thiago Monteiro</strong></span><span id="footDate"></span></div>
@@ -5713,6 +5855,8 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
+  {date: '2026-11-29', disc: 'Geral', desc: 'Nova página Tem um feedback?: mande sugestões, erros e elogios, até de forma anônima.', link: {url:'#feedback'}},
+  {date: '2026-11-29', disc: 'Geral', desc: 'Resumos divididos por tema, Revisão dos erros mostra onde você mais erra e os exercícios não repetem questões até você ver todas.', link: {url:'#resumos'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Simulados mostram o que você domina por assunto e têm o botão Revisar meus erros.', link: {url:'#modo-prova'}},
   {date: '2026-11-28', disc: 'Geral', desc: 'Discursivas e linguagem científica ganharam correção por conceitos, com dicas do que melhorar.', link: {url:'#exercicios'}},
   {date: '2026-11-27', disc: 'Geral', desc: 'Simulados no estilo da prova agora têm 40 questões por disciplina.', link: {url:'#modo-prova'}},
@@ -5770,24 +5914,66 @@ const DISC = {
 const STUDY = [
   {
     materia: 'Desenvolvimento Adulto e Idoso',
-    titulo: 'Velhice: aposentadoria, quadros clínicos e luto',
+    titulo: 'Aposentadoria',
     subtitulo: 'Conteúdo da N2',
-    desc: 'Uma aba por tema: aposentadoria, quadros neuropatológicos, quadros psicopatológicos e luto e morte, com "Teste-se" e quiz no fim de cada aba.',
-    link: '#resumo-idoso-n2'
+    desc: 'Aposentadoria e novos ciclos de vida, com "Teste-se" e quiz.',
+    link: '#resumo-idoso-n2', caps: [0], antes: '#resumo-idoso-n2'
+  },
+  {
+    materia: 'Desenvolvimento Adulto e Idoso',
+    titulo: 'Quadros clínicos na velhice',
+    subtitulo: 'Conteúdo da N2',
+    desc: 'Quadros neuropatológicos e quadros psicopatológicos, com "Teste-se" e quiz no fim de cada parte.',
+    link: '#resumo-idoso-n2~1', caps: [1, 2], antes: '#resumo-idoso-n2'
+  },
+  {
+    materia: 'Desenvolvimento Adulto e Idoso',
+    titulo: 'Luto e morte',
+    subtitulo: 'Conteúdo da N2',
+    desc: 'Enfrentamento do luto e da morte, com "Teste-se" e quiz.',
+    link: '#resumo-idoso-n2~3', caps: [3], antes: '#resumo-idoso-n2'
   },
   {
     materia: 'Psicologia Experimental',
-    titulo: 'Ciência, pesquisa e seleção pelas consequências',
-    subtitulo: 'Aulas 1, 2 e 4 e análise do comportamento',
-    desc: 'Intuição × método científico, conceitos em pesquisa (básica × aplicada, VI e VD, hipótese), os três níveis de seleção de Skinner e análise do comportamento (contingência, reforçamento, reforçadores e operações motivadoras), com "Teste-se" e quiz no fim de cada aba.',
-    link: '#resumo-experimental'
+    titulo: 'Ciência e pesquisa',
+    subtitulo: 'Aulas 1 e 2',
+    desc: 'Intuição × método científico e conceitos em pesquisa (básica × aplicada, VI e VD, hipótese), com "Teste-se" e quiz no fim de cada parte.',
+    link: '#resumo-experimental', caps: [0, 1], antes: '#resumo-experimental'
+  },
+  {
+    materia: 'Psicologia Experimental',
+    titulo: 'Seleção pelas consequências e análise do comportamento',
+    subtitulo: 'Aula 4 e análise do comportamento',
+    desc: 'Os três níveis de seleção de Skinner e análise do comportamento (contingência, reforçamento, reforçadores e operações motivadoras), com "Teste-se" e quiz no fim de cada parte.',
+    link: '#resumo-experimental~2', caps: [2, 3], antes: '#resumo-experimental'
   },
   {
     materia: 'Neuroanatomia',
-    titulo: 'Neuroanatomia: revisão, medula, SNA e nervos cranianos',
-    subtitulo: 'Quatro aulas num só resumo',
-    desc: 'Revisão (organização do sistema nervoso, neurônio e sinapses), medula (organização, nervos espinhais, vias e meninges), SNA (simpático × parassimpático) e os 12 pares de nervos cranianos, com "Teste-se" e quiz no fim de cada aba.',
-    link: '#resumo-medula-sna'
+    titulo: 'Sistema nervoso e sinapses',
+    subtitulo: 'Revisão',
+    desc: 'Organização do sistema nervoso, neurônio e sinapses, com "Teste-se" e quiz.',
+    link: '#resumo-medula-sna', caps: [0], antes: '#resumo-medula-sna'
+  },
+  {
+    materia: 'Neuroanatomia',
+    titulo: 'Medula espinhal e SNA',
+    subtitulo: 'Duas aulas',
+    desc: 'Medula (organização, nervos espinhais, vias e meninges) e SNA (simpático × parassimpático), com "Teste-se" e quiz no fim de cada parte.',
+    link: '#resumo-medula-sna~1', caps: [1, 2], antes: '#resumo-medula-sna'
+  },
+  {
+    materia: 'Neuroanatomia',
+    titulo: 'Nervos cranianos',
+    subtitulo: 'Os 12 pares',
+    desc: 'Os 12 pares de nervos cranianos, com "Teste-se" e quiz.',
+    link: '#resumo-medula-sna~3', caps: [3], antes: '#resumo-medula-sna'
+  },
+  {
+    materia: 'Neuroanatomia',
+    titulo: 'Do sintoma à estrutura',
+    subtitulo: 'Casos clínicos',
+    desc: 'Casos clínicos comentados que ligam o sintoma à estrutura lesionada.',
+    link: '#resumo-medula-sna~4', caps: [4], antes: '#resumo-medula-sna'
   },
   {
     materia: 'Psicologia da Aprendizagem',
@@ -5812,10 +5998,17 @@ const STUDY = [
   },
   {
     materia: 'Bases Biológicas',
-    titulo: 'Embriologia e estrutura do DNA',
-    subtitulo: 'Três temas num só resumo',
-    desc: 'Uma aba para o desenvolvimento embrionário (da fertilização à 2ª semana), outra para a estrutura do DNA e outra para a tradução, com "Teste-se" e quiz no fim de cada aba.',
-    link: '#resumo-embriologia'
+    titulo: 'Embriologia',
+    subtitulo: 'Da fertilização à 2ª semana',
+    desc: 'Desenvolvimento embrionário da fertilização à 2ª semana, com "Teste-se" e quiz.',
+    link: '#resumo-embriologia', caps: [0], antes: '#resumo-embriologia'
+  },
+  {
+    materia: 'Bases Biológicas',
+    titulo: 'DNA e tradução',
+    subtitulo: 'Dois temas',
+    desc: 'Estrutura do DNA e tradução, do RNA à proteína, com "Teste-se" e quiz no fim de cada parte.',
+    link: '#resumo-embriologia~1', caps: [1, 2], antes: '#resumo-embriologia'
   },
   {
     materia: 'Neuroanatomia',
@@ -17272,20 +17465,30 @@ function renderCourses(items){
     el.innerHTML = '<div class="empty">Nenhum curso adicionado ainda.</div>';
     return;
   }
-  el.innerHTML = items.map(c => `
+  // plataforma tirada do próprio link; carga horária, gratuidade e certificado tirados da nota (nada é presumido)
+  const plataforma = l => /lumina\.ufrgs\.br/.test(l) ? 'Lumina · UFRGS' : /fiocruz\.br/.test(l) ? 'Campus Virtual Fiocruz' : '';
+  const selos = c => { const n = (c.nota || '').toLowerCase(), h = n.match(/(\d+)\s*horas?/), out = [];
+    if(h) out.push(h[1] + ' horas'); if(/gratuit/.test(n)) out.push('Gratuito'); if(/certificado/.test(n)) out.push('Certificado'); return out; };
+  el.innerHTML = items.map(c => { const pl = plataforma(c.link), ss = selos(c); return `
     <a class="course" href="${c.link}" target="_blank" rel="noopener" data-search="${c.nome.toLowerCase()}">
       <div class="course-info">
+        ${pl ? `<div class="course-pl">${pl}</div>` : ''}
         <div class="nome">${c.nome}${newBadge(c.added)}</div>
-        ${c.nota ? `<div class="nota">${c.nota}</div>` : ''}
+        ${ss.length ? `<div class="course-selos">${ss.map(x => `<span>${x}</span>`).join('')}</div>` : (c.nota ? `<div class="nota">${c.nota}</div>` : '')}
       </div>
-      <span class="course-go">Acessar →</span>
-    </a>
-  `).join('');
+      <span class="course-go">Acessar ↗</span>
+    </a>`; }).join('') + '<p class="course-aviso">Os cursos abrem no site de cada instituição. Inscrição, prazos e certificado são de responsabilidade delas.</p>';
 }
 renderCourses(COURSES);
 
 
 
+// id do resumo num link "#resumo-id" ou "#resumo-id~capítulo"
+function resumoId(link){ const m = String(link || '').match(/^#resumo-([\w-]+?)(?:~\d+)?$/); return m ? m[1] : null; }
+// quem marcou o resumo inteiro como estudado antes da divisão por temas continua com todos os temas marcados
+(function(){ try{ if(localStorage.getItem('av-temas-mig')) return; const p = progLoad();
+  STUDY.forEach(x => { if(x.antes && p.study[x.antes] && !p.study[x.link]) p.study[x.link] = p.study[x.antes]; });
+  progSave(p); localStorage.setItem('av-temas-mig', '1'); }catch(e){} })();
 function renderStudy(){
   const el = document.getElementById('studyList');
   const meus = STUDY.filter(s => { const d = discOf(s.materia); return !d || discDoMeuSem(d.n); });
@@ -17299,8 +17502,9 @@ function renderStudy(){
 }
 function studyCardHTML(s){
   const done = progStudyDone(s.link);
-  const rid = s.link.startsWith('#resumo-') ? s.link.slice(8) : null, caps = rid && RESUMOS[rid] ? RESUMOS[rid].caps : [];
-  const temas = caps.length > 1 ? `<div class="study-temas">${caps.map((c, i) => `<button class="study-tema" data-resumo-cap="${rid}|${i}">${c.aba || c.titulo}</button>`).join('')}</div>` : '';
+  const rid = resumoId(s.link), todas = rid && RESUMOS[rid] ? RESUMOS[rid].caps : [];
+  const idx = (s.caps || todas.map((_, i) => i)).filter(i => todas[i]);
+  const temas = idx.length > 1 ? `<div class="study-temas">${idx.map(i => `<button class="study-tema" data-resumo-cap="${rid}|${i}">${todas[i].aba || todas[i].titulo}</button>`).join('')}</div>` : '';
   return `<div class="study-card${done ? ' done' : ''}">
     <div class="study-info">
       <div class="study-title">${s.titulo}</div>
@@ -17364,11 +17568,11 @@ if(document.body.classList.contains('dark')){
 
 // ===== Navegação entre páginas (com endereço próprio: index.html#viewPrazos etc.) =====
 // endereços amigáveis para compartilhar (os antigos #viewX continuam funcionando)
-const PAGE_SLUG = {viewAdmin:'admin', viewPrazos:'prazos', viewCursos:'cursos', viewFerramentas:'exercicios', viewVideos:'videos', viewSimulados:'modo-prova', viewApoio:'glossario-e-guias', viewEstudar:'resumos', viewSobre:'sobre', viewInstalar:'instalar', viewErros:'revisao-dos-erros', viewHoje:'minha-area', viewMural:'mural', viewRegras:'regras-das-provas'};
+const PAGE_SLUG = {viewAdmin:'admin', viewPrazos:'prazos', viewCursos:'cursos', viewFerramentas:'exercicios', viewVideos:'videos', viewSimulados:'modo-prova', viewApoio:'glossario-e-guias', viewEstudar:'resumos', viewSobre:'sobre', viewInstalar:'instalar', viewErros:'revisao-dos-erros', viewHoje:'minha-area', viewMural:'mural', viewRegras:'regras-das-provas', viewFeedback:'feedback'};
 const SLUG_PAGE = Object.fromEntries(Object.entries(PAGE_SLUG).map(([k, v])=>[v, k]));
 SLUG_PAGE['simulados'] = 'viewSimulados';
 SLUG_PAGE['hoje'] = 'viewHoje';
-const ALL_PAGES = ['top', 'viewAdmin', 'viewDisc', 'viewResumo', 'viewPrazos', 'viewCursos', 'viewFerramentas', 'viewVideos', 'viewSimulados', 'viewApoio', 'viewEstudar', 'viewSobre', 'viewInstalar', 'viewErros', 'viewHoje', 'viewMural', 'viewRegras'];
+const ALL_PAGES = ['top', 'viewAdmin', 'viewDisc', 'viewResumo', 'viewPrazos', 'viewCursos', 'viewFerramentas', 'viewVideos', 'viewSimulados', 'viewApoio', 'viewEstudar', 'viewSobre', 'viewInstalar', 'viewErros', 'viewHoje', 'viewMural', 'viewRegras', 'viewFeedback'];
 let currentPage = 'top';
 
 function closeMenus(){
@@ -17437,7 +17641,7 @@ document.addEventListener('click', e=>{
 document.querySelectorAll('[data-scroll]').forEach(btn=>{
   btn.addEventListener('click', ()=> scrollToSection(btn.dataset.scroll));
 });
-['backFromCursos','backFromPrazos','backFromFerramentas','backFromVideos','backFromSimulados','backFromEstudar','backFromSobre','backFromInstalar','backFromApoio','backFromDisc','backFromErros'].forEach(bid=>{
+['backFromCursos','backFromPrazos','backFromFerramentas','backFromVideos','backFromSimulados','backFromEstudar','backFromSobre','backFromInstalar','backFromApoio','backFromDisc','backFromErros','backFromFeedback'].forEach(bid=>{
   const el = document.getElementById(bid);
   if(el){ el.textContent = '← Voltar ao início'; el.addEventListener('click', ()=> switchPage('top')); }
 });
@@ -18051,7 +18255,7 @@ let varAtual = null;
 
 function varSortear(){
   let novo;
-  do{ novo = VAR_CENARIOS[Math.floor(Math.random()*VAR_CENARIOS.length)]; } while(novo === varAtual && VAR_CENARIOS.length > 1);
+  novo = avSorteio('var', VAR_CENARIOS, varAtual);
   varAtual = novo;
   document.getElementById('varCenarioTexto').textContent = varAtual.texto;
 
@@ -18321,7 +18525,7 @@ let montarAtual = null;
 
 function montarSortear(){
   let novo;
-  do{ novo = MONTAR_CENARIOS[Math.floor(Math.random()*MONTAR_CENARIOS.length)]; } while(novo === montarAtual && MONTAR_CENARIOS.length > 1);
+  novo = avSorteio('montar', MONTAR_CENARIOS, montarAtual);
   montarAtual = novo;
   document.getElementById('montarPerguntaTexto').textContent = montarAtual.pergunta;
 
@@ -18396,7 +18600,7 @@ function rpRender(){
 }
 function rpSortear(){
   let novo;
-  do{ novo = RP_CENARIOS[Math.floor(Math.random()*RP_CENARIOS.length)]; } while(novo === rpAtual && RP_CENARIOS.length > 1);
+  novo = avSorteio('rp', RP_CENARIOS, rpAtual);
   rpAtual = novo;
   document.getElementById('rpSituacaoTexto').textContent = rpAtual.situacao;
   rpRender();
@@ -18442,7 +18646,7 @@ function pdRender(){
 }
 function pdSortear(){
   let novo;
-  do{ novo = PD_CENARIOS[Math.floor(Math.random()*PD_CENARIOS.length)]; } while(novo === pdAtual && PD_CENARIOS.length > 1);
+  novo = avSorteio('pd', PD_CENARIOS, pdAtual);
   pdAtual = novo;
   document.getElementById('pdSituacaoTexto').textContent = pdAtual.situacao;
   pdRender();
@@ -18488,7 +18692,7 @@ function peRender(){
 }
 function peSortear(){
   let novo;
-  do{ novo = PE_CENARIOS[Math.floor(Math.random()*PE_CENARIOS.length)]; } while(novo === peAtual && PE_CENARIOS.length > 1);
+  novo = avSorteio('pe', PE_CENARIOS, peAtual);
   peAtual = novo;
   document.getElementById('peSituacaoTexto').textContent = peAtual.situacao;
   peRender();
@@ -18536,7 +18740,7 @@ function tdRender(){
 }
 function tdSortear(){
   let novo;
-  do{ novo = TD_CENARIOS[Math.floor(Math.random()*TD_CENARIOS.length)]; } while(novo === tdAtual && TD_CENARIOS.length > 1);
+  novo = avSorteio('td', TD_CENARIOS, tdAtual);
   tdAtual = novo;
   document.getElementById('tdSituacaoTexto').textContent = tdAtual.situacao;
   tdRender();
@@ -18582,7 +18786,7 @@ function ntRender(){
 }
 function ntSortear(){
   let novo;
-  do{ novo = NT_CENARIOS[Math.floor(Math.random()*NT_CENARIOS.length)]; } while(novo === ntAtual && NT_CENARIOS.length > 1);
+  novo = avSorteio('nt', NT_CENARIOS, ntAtual);
   ntAtual = novo;
   document.getElementById('ntSituacaoTexto').textContent = ntAtual.situacao;
   ntRender();
@@ -18637,7 +18841,7 @@ function snRender(){
 }
 function snSortear(){
   let novo;
-  do{ novo = SN_CENARIOS[Math.floor(Math.random()*SN_CENARIOS.length)]; } while(novo === snAtual && SN_CENARIOS.length > 1);
+  novo = avSorteio('sn', SN_CENARIOS, snAtual);
   snAtual = novo;
   document.getElementById('snSituacaoTexto').textContent = snAtual.situacao;
   snRender();
@@ -18683,7 +18887,7 @@ function mmRender(){
 }
 function mmSortear(){
   let novo;
-  do{ novo = MM_CENARIOS[Math.floor(Math.random()*MM_CENARIOS.length)]; } while(novo === mmAtual && MM_CENARIOS.length > 1);
+  novo = avSorteio('mm', MM_CENARIOS, mmAtual);
   mmAtual = novo;
   document.getElementById('mmSituacaoTexto').textContent = mmAtual.situacao;
   mmRender();
@@ -18781,7 +18985,7 @@ const ES_CENARIOS = [
 let esAtual = null;
 function esSortear(){
   let novo;
-  do{ novo = ES_CENARIOS[Math.floor(Math.random()*ES_CENARIOS.length)]; } while(novo === esAtual && ES_CENARIOS.length > 1);
+  novo = avSorteio('es', ES_CENARIOS, esAtual);
   esAtual = novo;
   document.getElementById('esSituacaoTexto').textContent = esAtual.situacao;
   const outras = ES_ESTRUTURAS.filter(x=>x !== esAtual.correta).sort(()=>Math.random()-0.5).slice(0, 3);
@@ -18809,6 +19013,27 @@ document.getElementById('esCorrigirBtn').addEventListener('click', ()=>{
 esSortear();
 
 
+// ===== Sorteio sem repetição nos exercícios =====
+// passa por todas as situações antes de repetir alguma, e mostra "Questão X de N" ao lado do botão de sortear
+function avSorteio(chave, lista, atual){
+  const S = avSorteio.sacos || (avSorteio.sacos = {});
+  let s = S[chave];
+  if(!s || s.n !== lista.length) s = S[chave] = {n:lista.length, fila:[], vistas:0, voltas:0};
+  if(!s.fila.length){
+    if(s.vistas) s.voltas++;
+    s.fila = embaralhar(lista.map((_, i) => i)); s.vistas = 0;
+    if(atual && lista[s.fila[0]] === atual && s.fila.length > 1) s.fila.push(s.fila.shift());
+  }
+  s.vistas++;
+  const novo = lista[s.fila.shift()];
+  const btn = document.getElementById(chave + 'ShuffleBtn');
+  if(btn && lista.length > 1){
+    let c = btn.parentNode.querySelector('.sorteio-cont[data-k="' + chave + '"]');
+    if(!c){ c = document.createElement('span'); c.className = 'sorteio-cont'; c.dataset.k = chave; c.setAttribute('aria-live', 'polite'); btn.insertAdjacentElement('afterend', c); }
+    c.textContent = `Questão ${s.vistas} de ${s.n}` + (s.vistas === s.n ? ' · você passou por todas' + (s.voltas ? ' de novo' : '') : '');
+  }
+  return novo;
+}
 // ===== Fábricas reutilizáveis de exercício (classificar e ordenar) =====
 function embaralhar(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 // cfg: {pre, cenarios:[{situacao, correta, explicacao}], opcoes (fixas) ou pool (sorteia 3 + a correta)}
@@ -18817,7 +19042,7 @@ function criarClassificador(cfg){
   const $ = id => document.getElementById(cfg.pre + id);
   function sortear(){
     let novo;
-    do{ novo = cfg.cenarios[Math.floor(Math.random()*cfg.cenarios.length)]; } while(novo === atual && cfg.cenarios.length > 1);
+    novo = avSorteio(cfg.pre, cfg.cenarios, atual);
     atual = novo;
     $('SituacaoTexto').textContent = atual.situacao;
     const ops = atual.ops ? embaralhar(atual.ops.slice()) : cfg.opcoes ? cfg.opcoes : embaralhar([atual.correta, ...embaralhar(cfg.pool.filter(x=>x!==atual.correta)).slice(0,3)]);
@@ -20277,7 +20502,7 @@ function llRender(){
 }
 function llSortear(){
   let novo;
-  do{ novo = LL_CENARIOS[Math.floor(Math.random()*LL_CENARIOS.length)]; } while(novo === llAtual && LL_CENARIOS.length > 1);
+  novo = avSorteio('ll', LL_CENARIOS, llAtual);
   llAtual = novo;
   document.getElementById('llSituacaoTexto').textContent = llAtual.situacao;
   llRender();
@@ -20327,7 +20552,7 @@ function feRender(){
 }
 function feSortear(){
   let novo;
-  do{ novo = FE_CENARIOS[Math.floor(Math.random()*FE_CENARIOS.length)]; } while(novo === feAtual && FE_CENARIOS.length > 1);
+  novo = avSorteio('fe', FE_CENARIOS, feAtual);
   feAtual = novo;
   document.getElementById('feSituacaoTexto').textContent = feAtual.situacao;
   feRender();
@@ -20409,7 +20634,10 @@ let deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', (e)=>{
   e.preventDefault();
   deferredInstallPrompt = e;
+  // o botão só aparece quando o navegador realmente oferece a instalação
+  document.querySelectorAll('.install-agora').forEach(b => { b.hidden = false; });
 });
+window.addEventListener('appinstalled', ()=>{ deferredInstallPrompt = null; document.querySelectorAll('.install-agora').forEach(b => { b.hidden = true; }); const j = document.getElementById('installJa'); if(j) j.hidden = false; });
 
 async function tentarInstalar(){
   if(deferredInstallPrompt){
@@ -20418,9 +20646,8 @@ async function tentarInstalar(){
     deferredInstallPrompt = null;
     return;
   }
-  alert('Se o botão de instalação automática não abrir, segue o passo a passo acima mesmo: funciona igual.');
 }
-document.getElementById('installNowBtn').addEventListener('click', tentarInstalar);
+document.querySelectorAll('.install-agora').forEach(b => b.addEventListener('click', tentarInstalar));
 
 // Abas Android / iPhone na página Como Instalar
 document.querySelectorAll('.install-tab').forEach(tab=>{
@@ -20429,12 +20656,21 @@ document.querySelectorAll('.install-tab').forEach(tab=>{
     tab.classList.add('active');
     document.getElementById('stepsAndroid').style.display = tab.dataset.os === 'android' ? 'flex' : 'none';
     document.getElementById('stepsIOS').style.display = tab.dataset.os === 'ios' ? 'flex' : 'none';
+    document.getElementById('stepsPC').style.display = tab.dataset.os === 'pc' ? 'flex' : 'none';
   });
 });
-// Detecta automaticamente iPhone/iPad e já abre na aba certa
-if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
-  document.querySelector('.install-tab[data-os="ios"]')?.click();
-}
+// Detecta o aparelho e o navegador e já abre na aba certa, com o passo certo
+(function(){
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /android/i.test(ua);
+  const p1 = document.getElementById('iosPasso1');
+  if(ios && /CriOS/.test(ua) && p1) p1.innerHTML = 'No <strong>Chrome</strong>, toque no ícone de <strong>Compartilhar</strong> (o quadrado com a seta para cima), no lado direito da barra de endereço.';
+  else if(ios && /FxiOS|EdgiOS/.test(ua) && p1) p1.innerHTML = 'Toque no ícone de <strong>Compartilhar</strong> do navegador. Se a opção do passo 2 não aparecer, abra o link no <strong>Safari</strong> ou no <strong>Chrome</strong>.';
+  document.querySelector(`.install-tab[data-os="${ios ? 'ios' : android ? 'android' : 'pc'}"]`)?.click();
+  const inst = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  const j = document.getElementById('installJa'); if(j) j.hidden = !inst;
+})();
 
 // --- Placar "Arquivo Vivo em números" ---
 // recalcula sozinho: conta os exercícios e as questões de todos os simulados (o 1º semestre entra quando o arquivo dele carrega)
@@ -20559,21 +20795,51 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
   render();
 })();
 
-// ===== Extras: cada item só abre quando clicado (um de cada vez) =====
+
+// ===== Tem um feedback? =====
+(function(){
+  const f = document.getElementById('fbForm'); if(!f) return;
+  const erro = document.getElementById('fbErro'), ok = document.getElementById('fbOk'), cont = document.getElementById('fbCont'), cc = document.getElementById('fbContatoCampo');
+  const TIPOS = {sugestao:'sugestão', problema:'problema', dificuldade:'dificuldade', elogio:'elogio', ideia:'ideia', outro:'outro'};
+  const mostrarErro = t => { erro.textContent = t; erro.hidden = !t; };
+  f.addEventListener('input', () => { cont.textContent = f.texto.value.length.toLocaleString('pt-BR'); });
+  f.addEventListener('change', () => { cc.hidden = f.modo.value !== 'ident'; mostrarErro(''); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const tipo = f.tipo.value, texto = f.texto.value.trim(), anon = f.modo.value !== 'ident';
+    if(!tipo) return mostrarErro('Escolha sobre o que é o feedback.');
+    if(texto.length < 5) return mostrarErro('Escreva a mensagem antes de enviar.');
+    if(!window.avEnviarFeedback) return mostrarErro('Entre na sua conta para enviar.');
+    const bt = f.querySelector('.fb-enviar'); bt.disabled = true; bt.textContent = 'Enviando…'; mostrarErro('');
+    try{
+      await window.avEnviarFeedback({tipo, texto, anon, contato: anon ? '' : f.contato.value.trim()});
+      f.hidden = true; ok.hidden = false;
+      document.getElementById('fbOkTxt').textContent = anon ? 'Sua mensagem chegou ao Thiago sem o seu nome.' : 'Sua mensagem chegou ao Thiago com o seu nome' + (f.contato.value.trim() ? ' e o contato que você deixou.' : '.');
+      ok.scrollIntoView({behavior:'smooth', block:'center'});
+    }catch(err){
+      // o texto continua no campo para tentar de novo
+      mostrarErro('Não deu para enviar agora. Confira a internet e tente de novo; o seu texto continua aqui.');
+    }finally{ bt.disabled = false; bt.textContent = 'Enviar feedback'; }
+  });
+  document.getElementById('fbOutro').addEventListener('click', () => { f.reset(); cont.textContent = '0'; cc.hidden = true; ok.hidden = true; f.hidden = false; });
+  window.avFeedbackTipos = TIPOS;
+})();
+
+// ===== Extras: abas (sempre uma aberta; a página já abre no Glossário) =====
 document.querySelectorAll('.extras-index [data-goto]').forEach(b=>{
+  b.setAttribute('role', 'tab');
   b.addEventListener('click', ()=>{
-    const alvo = b.dataset.goto;
-    const jaAberto = b.classList.contains('on');
     document.querySelectorAll('.extras-index [data-goto]').forEach(x=>{
-      const abrir = !jaAberto && x === b;
+      const abrir = x === b;
       x.classList.toggle('on', abrir);
-      x.setAttribute('aria-expanded', String(abrir));
+      x.setAttribute('aria-selected', String(abrir)); x.removeAttribute('aria-expanded');
       const sec = document.getElementById(x.dataset.goto);
       if(sec) sec.hidden = !abrir;
     });
-    document.getElementById('extrasHint').hidden = !jaAberto;
+    document.getElementById('extrasHint').hidden = true;
   });
 });
+document.querySelector('.extras-index [data-goto="glossario"]')?.click();
 
 // ===== Extras: Glossário =====
 
@@ -20947,7 +21213,11 @@ function provasProximas(dias, todas){
     .sort((a,b)=> a.dias - b.dias);
 }
 function modoProvaCard(p){
-  const titulo = p.discs.length === 1 && discOf(p.materia) ? `${p.tarefa} de ${p.discs[0].name}` : p.tarefa;
+  // título curto: a disciplina; o tipo de prova numa linha; a condição entre parênteses vira nota
+  const uma = p.discs.length === 1 && discOf(p.materia);
+  const m = String(p.tarefa).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/);
+  const tipo = (m ? (m[1] + (m[3] ? ' ' + m[3] : '')) : p.tarefa).trim(), cond = m ? m[2].trim() : '';
+  const titulo = uma ? p.discs[0].name : p.tarefa;
   const recursos = p.discs.map(d=>{
     const c = conteudoDisc(d);
     const feitos = c.resumos.filter(r=>progStudyDone(r.link)).length;
@@ -20957,7 +21227,7 @@ function modoProvaCard(p){
     if(c.videos.length) bits.push(`${c.videos.length} vídeo${c.videos.length>1?'s':''}`);
     if(c.termos.length) bits.push(`${c.termos.length} termos`);
     return `<button class="mp-disc" data-open-disc="${d.n}">
-      <span class="mp-disc-name">${d.name}</span>
+      <span class="mp-disc-name">${uma ? 'Material de revisão' : d.name}</span>
       <span class="mp-disc-bits">${bits.join(' · ') || 'Pasta do Drive'}</span>
       <span class="mp-disc-go">Estudar →</span>
     </button>${SIM_JOGO.filter(x=>x.disc === d.n).map(x=>{ const r = simRec(x.id); return `<button class="mp-sim" data-sim-abrir="${x.id}"><span class="mp-sim-t">Fazer o simulado <small>${simN(x)} questões${r ? ` · seu melhor: ${r.pct}%` : ''}</small></span><span class="mp-sim-go">Começar →</span></button>`; }).join('')}`;
@@ -20968,6 +21238,7 @@ function modoProvaCard(p){
       <span class="mp-when">${quandoTxt(p.dias)} · ${fmtDia(p.prazo)}</span>
     </div>
     <h3 class="mp-title">${escHTML(titulo)}</h3>
+    ${uma ? `<p class="mp-tipo">${escHTML(tipo)}${cond ? `<small>${escHTML(cond.charAt(0).toUpperCase() + cond.slice(1))}</small>` : ''}</p>` : ''}
     <div class="mp-discs">${recursos}</div>
   </div>`;
 }
@@ -21066,7 +21337,8 @@ function renderDiscPage(d){
   const secExh = temExh ? sec('dpExperimento', 'Trabalho N2', `entrega ${fmtDia(EXH.entrega)}`, exhHTML()) : '';
   const secGuia = temGuia ? sec('dpGuia', 'Relatório do projeto', '', montadorHTML() + exemplosHTML()) : '';
 
-  const dpCaps = r => r.link.startsWith('#resumo-') && RESUMOS[r.link.slice(8)] ? RESUMOS[r.link.slice(8)].caps : [];
+  const dpIdx = r => { const id = resumoId(r.link), cs = id && RESUMOS[id] ? RESUMOS[id].caps : []; return (r.caps || cs.map((_, i) => i)).filter(i => cs[i]); };
+  const dpCaps = r => { const id = resumoId(r.link); return dpIdx(r).map(i => Object.assign({}, RESUMOS[id].caps[i], {_i:i})); };
   const secResumos = c.resumos.length ? sec('dpResumos', 'Resumos', `${resumosFeitos}/${c.resumos.length} estudados`,
     `<div class="dp-tiles">${c.resumos.map(r=>{ const done = progStudyDone(r.link); const interno = r.link.startsWith('#'); return `
       <div class="dp-tile dp-resumo${done ? ' done' : ''}${dpCaps(r).length > 1 ? ' dp-resumo-largo' : ''}">
@@ -21075,7 +21347,7 @@ function renderDiscPage(d){
           ${dpCaps(r).length > 1 ? '' : `<div class="dp-tile-sub">${escHTML(r.subtitulo || 'Material de estudo')}${interno ? '' : ' ↗'}</div>`}
           ${interno ? '' : '<div class="nota-fora">abre em outro site</div>'}
         </a>
-        ${dpCaps(r).length > 1 ? `<div class="study-temas dp-temas">${dpCaps(r).map((c, i) => `<button class="study-tema" data-resumo-cap="${r.link.slice(8)}|${i}">${escHTML(c.aba || c.titulo)}</button>`).join('')}</div>` : ''}
+        ${dpCaps(r).length > 1 ? `<div class="study-temas dp-temas">${dpCaps(r).map((c, i) => `<button class="study-tema" data-resumo-cap="${resumoId(r.link)}|${c._i}">${escHTML(c.aba || c.titulo)}</button>`).join('')}</div>` : ''}
         <button class="dp-check" data-study-toggle="${r.link}" aria-pressed="${done}" title="${done ? 'Desmarcar' : 'Marcar como estudado'}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
       </div>`; }).join('')}</div>`) : '';
 
@@ -22239,6 +22511,8 @@ function errAvisoDisc(d){
   return `<button class="dp-continue er-aviso" data-erros-disc="${d.n}"><span class="dp-cont-lbl">Revisão dos erros</span><span class="dp-cont-t">${n} ${n === 1 ? 'questão errada' : 'questões erradas'} nesta disciplina</span><span class="dp-cont-go">Revisar →</span></button>`;
 }
 var errEstado = errEstado || {modo:'lista', disc:'todas'};
+// assunto de uma questão errada: o que vem depois do último " · " na origem (tema do simulado, nome do exercício ou parte do resumo)
+function errAssunto(x){ const p = String(x.origem || '').split(' · '); return (p.length > 1 ? p[p.length - 1] : p[0]).trim() || 'Outros'; }
 function renderErros(){
   const box = document.getElementById('errosBox'); if(!box) return;
   const todos = errLista('todas');
@@ -22250,14 +22524,25 @@ function renderErros(){
   }
   const discs = DISC_MEU().map(d=>({d, n: todos.filter(x=>x.disc === d.n).length})).filter(x=>x.n);
   if(errEstado.disc !== 'todas' && !discs.some(x=>x.d.n === errEstado.disc)) errEstado.disc = 'todas';
-  const lista = errLista(errEstado.disc);
+  const daDisc = errLista(errEstado.disc);
+  // assuntos com mais erros (dentro da disciplina escolhida)
+  const porAss = {}; daDisc.forEach(x => { const a = errAssunto(x); (porAss[a] = porAss[a] || {a, n:0, vezes:0}).n++; porAss[a].vezes += x.n || 1; });
+  const assuntos = Object.values(porAss).sort((p, q) => q.n - p.n || q.vezes - p.vezes);
+  if(errEstado.assunto && !porAss[errEstado.assunto]) errEstado.assunto = null;
+  const lista = errEstado.assunto ? daDisc.filter(x => errAssunto(x) === errEstado.assunto) : daDisc;
+  const topAss = assuntos.filter(x => x.n >= 2).slice(0, 5);
   box.innerHTML = `
     <div class="er-filtros">
       <button class="er-chip${errEstado.disc === 'todas' ? ' on' : ''}" data-er-disc="todas">Todas <span>${todos.length}</span></button>
       ${discs.map(x=>`<button class="er-chip${errEstado.disc === x.d.n ? ' on' : ''}" data-er-disc="${x.d.n}" data-d="${x.d.n}">${escHTML(x.d.name)} <span>${x.n}</span></button>`).join('')}
     </div>
+    ${topAss.length ? `<div class="er-ass">
+      <div class="er-ass-h"><strong>Onde você mais erra</strong><span>${errEstado.disc === 'todas' ? 'em todas as disciplinas' : 'nesta disciplina'}</span></div>
+      <div class="er-ass-l">${topAss.map(x => `<button class="er-ass-i${errEstado.assunto === x.a ? ' on' : ''}" data-er-assunto="${escHTML(x.a)}" aria-pressed="${errEstado.assunto === x.a}"><span>${escHTML(x.a)}</span><b>${x.n} ${x.n === 1 ? 'questão' : 'questões'}</b></button>`).join('')}</div>
+      ${errEstado.assunto ? '<button class="link-btn" data-er-assunto="">Ver todos os assuntos</button>' : '<p class="er-ass-dica">Toque num assunto para revisar só ele. Vale reler a parte do resumo antes de treinar de novo.</p>'}
+    </div>` : ''}
     <div class="er-topo">
-      <button class="btn btn-primary" data-er-treinar>Revisar ${lista.length} ${lista.length === 1 ? 'questão' : 'questões'}</button>
+      <button class="btn btn-primary" data-er-treinar>Revisar ${lista.length} ${lista.length === 1 ? 'questão' : 'questões'}${errEstado.assunto ? ' deste assunto' : ''}</button>
       <button class="link-btn" data-er-limpar>Limpar a lista</button>
     </div>
     <div class="er-lista">${lista.map(x=>{ const d = DISC_TODAS().find(z=>z.n === x.disc); return `
@@ -22265,12 +22550,13 @@ function renderErros(){
         <div class="er-meta">${d ? escHTML(d.name) + ' · ' : ''}${escHTML(x.origem)}</div>
         <div class="er-q">${x.q}</div>
         <div class="er-n">${x.n === 1 ? 'Errada 1 vez' : `Errada ${x.n} vezes`}</div>
+        <details class="er-resp"><summary>Ver resposta e explicação</summary><p><strong>Resposta certa:</strong> ${escHTML(x.c)}</p>${x.w ? `<p>${x.w}</p>` : ''}</details>
       </div>`; }).join('')}</div>`;
 }
 function renderErrosTreino(box){
   const f = errEstado;
   if(f.i >= f.fila.length){
-    const restam = errLista(f.disc).length;
+    const restam = errLista(f.disc).filter(x => !f.assunto || errAssunto(x) === f.assunto).length;
     box.innerHTML = `<div class="er-fim"><strong>${f.acertos} de ${f.fila.length} ${f.acertos === 1 ? 'acerto' : 'acertos'}.</strong>
       <p>${restam ? `${restam} ${restam === 1 ? 'questão continua' : 'questões continuam'} na lista.` : 'A lista está vazia.'}</p>
       <div class="er-acoes">${restam ? '<button class="btn btn-primary" data-er-treinar>Revisar de novo</button>' : ''}<button class="btn" data-er-voltar>Voltar à lista</button></div></div>`;
@@ -22288,13 +22574,15 @@ function renderErrosTreino(box){
 }
 document.getElementById('errosBox')?.addEventListener('click', e=>{
   const ch = e.target.closest('[data-er-disc]');
-  if(ch){ errEstado.disc = ch.dataset.erDisc; renderErros(); return; }
+  if(ch){ errEstado.disc = ch.dataset.erDisc; errEstado.assunto = null; renderErros(); return; }
+  const as = e.target.closest('[data-er-assunto]');
+  if(as){ errEstado.assunto = as.dataset.erAssunto && errEstado.assunto !== as.dataset.erAssunto ? as.dataset.erAssunto : null; renderErros(); return; }
   if(e.target.closest('[data-er-treinar]')){
-    const fila = errLista(errEstado.disc);
-    errEstado = {modo:'treino', disc:errEstado.disc, fila, i:0, acertos:0};
+    const fila = errLista(errEstado.disc).filter(x => !errEstado.assunto || errAssunto(x) === errEstado.assunto);
+    errEstado = {modo:'treino', disc:errEstado.disc, assunto:errEstado.assunto, fila, i:0, acertos:0};
     renderErros(); window.scrollTo({top:0, behavior:'instant'}); return;
   }
-  if(e.target.closest('[data-er-voltar]')){ errEstado = {modo:'lista', disc:errEstado.disc}; renderErros(); return; }
+  if(e.target.closest('[data-er-voltar]')){ errEstado = {modo:'lista', disc:errEstado.disc, assunto:errEstado.assunto}; renderErros(); return; }
   if(e.target.closest('[data-er-limpar]')){
     if(!confirm('Apagar a lista de questões erradas deste aparelho?')) return;
     errSave({}); renderErros(); return;
@@ -22347,7 +22635,10 @@ function cmpItem(c){ return `<details class="graveyard cmp-item"><summary>${escH
   barra.addEventListener('click', e=>{
     const b = e.target.closest('[data-letra]'); if(!b) return;
     const alvo = lista.querySelector(`.gl-item[data-letra="${b.dataset.letra}"]`);
-    if(alvo) lista.scrollTo({top: alvo.offsetTop - 4, behavior:'smooth'});
+    if(!alvo) return;
+    // no computador a lista rola por dentro; no celular ela segue a rolagem da página
+    if(lista.scrollHeight > lista.clientHeight + 4) lista.scrollTo({top: alvo.offsetTop - 4, behavior:'smooth'});
+    else window.scrollTo({top: alvo.getBoundingClientRect().top + scrollY - 90, behavior:'smooth'});
   });
   new MutationObserver(montar).observe(lista, {childList:true});
   montar();
@@ -22801,8 +23092,8 @@ window.addEventListener('pageshow', renderSeuEstudo);
 let resumoAtual = null, capResumo = 0;
 function irParaHash(h){
   const id = h.replace(/^#/, '');
-  const mr = id.match(/^resumo-([\w-]+)$/);
-  if(mr){ openResumo(mr[1]); return; }
+  const mr = id.match(/^resumo-([\w-]+?)(?:~(\d+))?$/);
+  if(mr){ openResumo(mr[1], mr[2] ? {cap:+mr[2]} : undefined); return; }
   const md = id.match(/^disc-(\d\d)$/);
   if(md){ openDisc(md[1]); return; }
   const mt = id.match(/^roteiro-([\w-]+)$/);
@@ -24874,6 +25165,17 @@ window.avApoioStatus = async () => {
   return {em, ate, conf, apoia: ate > Date.now(), pendente: em && !confirmado && !recusado && !removido ? em : 0, recusado: recusado ? em : 0, confirmado: confirmado ? conf : 0};
 };
 window.avAvisarApoio = async valor => { if(!usuario) throw new Error('sem conta'); const em = Date.now(); await set(ref(db, 'pedidos/' + usuario.uid + '/apoio'), {valor: String(valor), em}); return em; };
+// ----- Tem um feedback? (pasta feedback/ no banco; só o administrador lê) -----
+// no envio anônimo não vai nome, e-mail nem uid; o horário vai sempre
+window.avEnviarFeedback = async f => {
+  if(!usuario || !liberado) throw new Error('sem conta');
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const reg = {tipo: f.tipo, texto: f.texto, anon: !!f.anon, em: Date.now()};
+  if(!f.anon){ reg.uid = usuario.uid; reg.nome = (usuario.displayName || '').slice(0, 80); if(f.contato) reg.contato = f.contato.slice(0, 120); }
+  await set(ref(db, 'feedback/' + id), reg); return id;
+};
+window.avLerFeedback = async () => { if(!ehAdmin(usuario)) return null; return (await get(ref(db, 'feedback'))).val() || {}; };
+window.avApagarFeedback = async id => { if(!ehAdmin(usuario)) return; await remove(ref(db, 'feedback/' + id)); };
 window.avPendentes = () => dot.textContent || '';
 document.getElementById('contaBtn').addEventListener('click', ()=>{ if(usuario && liberado && typeof switchPage === 'function'){ switchPage('viewHoje'); window.scrollTo({top:0}); } else window.avAbrirConta(); });
 document.getElementById('contaFechar').addEventListener('click', ()=> fundo.hidden = true);
@@ -27162,14 +27464,15 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
 (function(){
   const EU = () => window.avEu && window.avEu(), B = () => window.avBanco, esc = t => escHTML(t == null ? '' : t);
   let aba = 'acessos', on = null, acs = null, onTimer = null, cont = null, fila = {}, aparelhos = null, pessoas = null, envio = {titulo:'', mensagem:'', link:'', publico:'todos', uids:{}}, msg = '';
-  const ABAS = [['online', 'On-line'], ['acessos', 'Acessos'], ['avisos', 'Avisos'], ['mural', 'Corredor'], ['turma', 'Turma'], ['banco', 'Questões']];
+  const ABAS = [['online', 'On-line'], ['acessos', 'Acessos'], ['avisos', 'Avisos'], ['mural', 'Corredor'], ['feedback', 'Feedback'], ['turma', 'Turma'], ['banco', 'Questões']];
   const ABA_IC = {
     online:'<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
     acessos:'<circle cx="9" cy="8" r="4"/><path d="M2 21c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/><path d="m16 11 2 2 4-4"/>',
     avisos:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
     mural:'<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.9A8.5 8.5 0 1 1 21 11.5Z"/>',
     turma:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-    banco:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'};
+    banco:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    feedback:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
   function abasHTML(){
     const den = window.avMuralDenuncias ? window.avMuralDenuncias() : 0;
     const n = {online:on ? on.length : 0, acessos:cont ? (cont.aguardando || 0) + (cont.pix || 0) : 0, mural:den};
@@ -27294,8 +27597,19 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         <div class="adm-banco-lista">${b.map(x => `<div class="adm-banco-it"><div><b>${escHTML(x.nome)}</b><small>${x.n} objetivas · ${x.ds} discursivas</small></div><button class="conta-btn" data-adm-banco="${x.id}">Imprimir tudo</button></div>`).join('') || '<p class="hj-vazio">Nenhum banco encontrado.</p>'}</div></section>`;
       c.querySelectorAll('[data-adm-banco]').forEach(bt => bt.onclick = () => window.avImprimirBanco && window.avImprimirBanco(bt.dataset.admBanco));
     }
+    if(aba === 'feedback'){ c.innerHTML = '<section class="hj-card adm-fb" id="admFb"><p class="hj-vazio">Carregando o feedback recebido…</p></section>'; admFeedback(); }
     if(aba === 'turma'){ c.innerHTML = '<div id="admTurma"><section class="hj-card"><p class="hj-vazio">Carregando os números da turma…</p></section></div>';
       (async () => { const e = window.avLerTurma ? await window.avLerTurma() : null; const el = document.getElementById('admTurma'); if(el && window.avTurmaHTML) el.innerHTML = window.avTurmaHTML(e); })(); }
+  }
+  async function admFeedback(){
+    const el = document.getElementById('admFb'); if(!el) return;
+    let o = null; try{ o = window.avLerFeedback ? await window.avLerFeedback() : null; }catch(e){ o = 'erro'; }
+    if(o === 'erro' || o === null){ el.innerHTML = '<p class="hj-vazio">Não deu para ler o feedback. Se as regras novas do banco ainda não foram publicadas no console do Firebase, a leitura é recusada.</p>'; return; }
+    const T = window.avFeedbackTipos || {}, lista = Object.entries(o).sort((a, b) => (b[1].em || 0) - (a[1].em || 0));
+    el.innerHTML = `<h3>Feedback recebido <small>${lista.length}</small></h3>` + (lista.length ? lista.map(([id, f]) => `<article class="adm-fb-i">
+        <div class="adm-fb-m"><span class="adm-fb-t">${esc(T[f.tipo] || f.tipo)}</span><span>${new Date(f.em).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</span><span>${f.anon ? 'Anônimo' : esc(f.nome || 'Com nome')}${f.contato ? ' · ' + esc(f.contato) : ''}</span></div>
+        <p>${esc(f.texto)}</p><button class="link-btn" data-adm-fb-apagar="${esc(id)}">Apagar</button></article>`).join('') : '<p class="hj-vazio">Nenhum feedback ainda.</p>');
+    el.querySelectorAll('[data-adm-fb-apagar]').forEach(b => b.onclick = async () => { if(!confirm('Apagar este feedback de vez?')) return; try{ await window.avApagarFeedback(b.dataset.admFbApagar); }catch(e){} admFeedback(); });
   }
   function render(){
     const el = document.getElementById('adminPage'); if(!el) return;

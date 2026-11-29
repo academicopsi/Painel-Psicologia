@@ -133,6 +133,37 @@
           }
         }
       }
+    },
+    "feedback": {
+      ".read": "auth != null && auth.token.email === 'thiagodentalbeauty@gmail.com'",
+      "$id": {
+        ".write": "auth != null && ((!data.exists() && newData.exists() && (root.child('acesso/' + auth.uid).val() === true || auth.token.email === 'thiagodentalbeauty@gmail.com')) || auth.token.email === 'thiagodentalbeauty@gmail.com')",
+        ".validate": "newData.hasChildren(['tipo', 'texto', 'anon', 'em'])",
+        "tipo": {
+          ".validate": "newData.isString() && newData.val().matches(/^(sugestao|problema|dificuldade|elogio|ideia|outro)$/)"
+        },
+        "texto": {
+          ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 2000"
+        },
+        "anon": {
+          ".validate": "newData.isBoolean()"
+        },
+        "em": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 600000"
+        },
+        "uid": {
+          ".validate": "newData.parent().child('anon').val() === false && newData.val() === auth.uid"
+        },
+        "nome": {
+          ".validate": "newData.parent().child('anon').val() === false && newData.isString() && newData.val().length <= 80"
+        },
+        "contato": {
+          ".validate": "newData.parent().child('anon').val() === false && newData.isString() && newData.val().length <= 120"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
     }
   }
 }
