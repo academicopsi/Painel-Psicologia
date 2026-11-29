@@ -5895,6 +5895,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
+  {date: '2026-11-29', disc: 'Geral', desc: 'O domínio por assunto agora agrupa os temas com poucas questões, para que todos sejam classificados.', link: {url:'#modo-prova'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Nova página Tem um feedback?: mande sugestões, erros e elogios, até de forma anônima.', link: {url:'#feedback'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Resumos divididos por tema, Revisão dos erros mostra onde você mais erra e os exercícios não repetem questões até você ver todas.', link: {url:'#resumos'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Simulados mostram o que você domina por assunto e têm o botão Revisar meus erros.', link: {url:'#modo-prova'}},
@@ -6299,7 +6300,7 @@ const SIM_JOGO = [{
       "a hCG é produzida pelo epiblasto, que só se forma a partir do 3º mês de gestação.",
       "o teste só funciona depois que o saco vitelino secundário se forma, no 2º mês."],
    c:1, w:"Três dias depois da relação, se houve fertilização, o embrião ainda está na tuba ou chegando ao útero. A hCG depende do sinciciotrofoblasto, que só surge na implantação, e os testes a detectam por volta do fim da 2ª semana."},
-  {tema:"Clínica", p:"Uma mulher com histórico de infecção pélvica, que deixou cicatrizes e estreitamento nas tubas uterinas, tem risco aumentado de gravidez ectópica. A relação entre o histórico e o risco é que",
+  {tema:"Gravidez ectópica", p:"Uma mulher com histórico de infecção pélvica, que deixou cicatrizes e estreitamento nas tubas uterinas, tem risco aumentado de gravidez ectópica. A relação entre o histórico e o risco é que",
    o:["as cicatrizes impedem a ovulação, e o ovócito acaba sendo fertilizado no próprio ovário.",
       "o estreitamento atrasa o transporte do embrião, que pode se implantar na tuba.",
       "a infecção faz o sinciciotrofoblasto produzir menos hCG, o que impede a implantação.",
@@ -17358,7 +17359,7 @@ function renderFeed(items){
   }).join('');
 }
 
-const P1_VERSAO = '15';
+const P1_VERSAO = '16';
 function DISC_TODAS(){ return DISC[2].concat(DISC[1]); }
 // semestre do aluno (escolhido na Minha área): as listas do site mostram só as disciplinas dele
 function avSemestre(){ try{ return localStorage.getItem('av-semestre') === '1' ? '1' : '2'; }catch(e){ return '2'; } }
@@ -22102,6 +22103,34 @@ function domNivel(sim, k){
   if(ant && pct(ult) >= .9 && pct(ant) >= .9) return 'dominado';
   return pct(ult) >= .7 ? 'bom' : 'praticando';
 }
+// ---------- assunto: agrupa temas com poucas questões para classificar o domínio ----------
+// cada questão guarda o tema fino; para classificar, um tema com menos de 3 questões no simulado
+// entra no assunto da parte em que aparece. O mapa abaixo cobre temas que só existem no estilo prova.
+const SIM_ASSUNTO_MAPA = {
+  'bases-n2':{'Implantação e hCG':'Da clivagem à 2ª semana', 'Gravidez ectópica':'Da clivagem à 2ª semana', 'Implantação e contracepção':'Da clivagem à 2ª semana', 'Transcrição':'Transcrição e tradução', 'Tradução':'Transcrição e tradução', 'História do DNA':'Estrutura do DNA'},
+  'aprendizagem-n2':{'ZDP':'Vygotsky'},
+  'experimental-n2':{'Leis do reflexo':'Condicionamento respondente', 'Respondente e operante':'Respondente × operante', 'Experimento do pronome':'Reforçamento e operações motivadoras', 'Contingência tríplice':'Contiguidade e contingência', 'Reforçamento':'Reforçamento e operações motivadoras', 'Extinção e punição':'Extinção e superstição', 'Extinção':'Extinção e superstição', 'Behaviorismo radical':'Seleção pelas consequências'},
+  'idoso-n2':{'Pseudodemência':'Saúde mental e depressão', 'Cuidadores idosos':'Envelhecimento cognitivo', 'Cuidados paliativos':'Luto e morte', 'Cuidados no fim da vida':'Luto e morte'},
+  'neuro-n2':{'Vias da medula':'Medula', 'Somático × autônomo':'SNA', 'Parassimpático':'SNA', 'Linguagem':'Lobos e córtex', 'Neurônios e glia':'Neurônios e sinapses', 'Tronco encefálico':'Estruturas profundas'},
+  // nomes antigos (antes de separar temas repetidos em partes diferentes), para as respostas já guardadas
+  'p1-fenomenos-sim':{'Definição':'Memória'},
+  'p1-estatistica-sim':{'Decisão':'Pesquisa e decisão'},
+  'p1-desenvolvimento-sim':{'Características':'Piaget', 'Brincar':'Vygotsky', 'Estágios':'Piaget'},
+  'p1-filosofia-sim':{'Pré-socráticos':'Antiguidade', 'Política':'Política moderna e Contemporaneidade', 'Existencialismo':'Política moderna e Contemporaneidade', 'Pós-moderno':'Política moderna e Contemporaneidade'}
+};
+const simAssCache = {};
+function simAssuntos(sim){
+  if(!sim) return {};
+  if(simAssCache[sim.id] && simAssCache[sim.id].n === sim.questoes.length) return simAssCache[sim.id].m;
+  const cont = {}, parte = {}; let ini = 0;
+  sim.questoes.forEach(q => cont[q.tema] = (cont[q.tema] || 0) + 1);
+  (sim.partes || []).forEach(p => { if(p.sorteio) return; const qs = sim.questoes.slice(ini, ini + p.n); ini += p.n; if(p.k === 'prova' || p.k === 'extra') return; qs.forEach(q => { if(!parte[q.tema]) parte[q.tema] = p.t; }); });
+  const ov = SIM_ASSUNTO_MAPA[sim.id] || {}, m = {};
+  Object.keys(cont).forEach(t => { m[t] = ov[t] || (cont[t] >= 3 || !parte[t] ? t : parte[t]); });
+  simAssCache[sim.id] = {n:sim.questoes.length, m};
+  return m;
+}
+function simAssunto(sim, tema){ const m = simAssuntos(sim); return m[tema] || (sim && (SIM_ASSUNTO_MAPA[sim.id] || {})[tema]) || tema || 'Geral'; }
 function domTemas(sim){ return (sim.partes || []).filter(p => p.k !== 'prova' && !p.sorteio).map(p => ({p, nv:domNivel(sim, p.k)})); }
 function domFracos(sim){ return domTemas(sim).filter(x => x.nv === 'praticando').map(x => x.p); }
 window.avDominioDisc = n => { const out = {tot:0, dom:0, fracos:0, ini:0, sims:[]}; SIM_JOGO.filter(x => x.disc === n).forEach(sim => { const t = domTemas(sim); out.tot += t.length; out.ini += t.filter(x => x.nv).length; out.dom += t.filter(x => x.nv === 'dominado').length; const fr = t.filter(x => x.nv === 'praticando').length; out.fracos += fr; if(fr) out.sims.push(sim.id); }); return out; };
@@ -22442,7 +22471,7 @@ function simRender(){
     const porTema = {};
     // na revisão conta só a primeira resposta de cada questão
     const vistas = new Set(), base = e.resp.filter(x => vistas.has(x.i) ? false : vistas.add(x.i));
-    base.forEach(x=>{ const t = e.sim.questoes[x.i].tema; porTema[t] = porTema[t] || {a:0, n:0}; porTema[t].n++; if(x.certo) porTema[t].a++; });
+    base.forEach(x=>{ const t = simAssunto(e.sim, e.sim.questoes[x.i].tema); porTema[t] = porTema[t] || {a:0, n:0}; porTema[t].n++; if(x.certo) porTema[t].a++; });
     const erradas = new Set(e.resp.filter(x => !x.certo && !e.resp.some(y => y.i === x.i && y.certo)).map(x => x.i)).size;
     const msg = e.rev ? (e.rev.corrigidas === e.rev.total ? 'Tudo corrigido!' : 'Revisão feita.') : e.pct >= 85 ? 'Excelente!' : e.pct >= 70 ? 'Muito bem!' : e.pct >= 50 ? 'Bom começo.' : 'Vale revisar o conteúdo.';
     const dominioHTML = e.rev ? '' : simDominioHTML(porTema, e);
@@ -22579,7 +22608,7 @@ function errAvisoDisc(d){
 }
 var errEstado = errEstado || {modo:'lista', disc:'todas'};
 // assunto de uma questão errada: o que vem depois do último " · " na origem (tema do simulado, nome do exercício ou parte do resumo)
-function errAssunto(x){ const p = String(x.origem || '').split(' · '); return (p.length > 1 ? p[p.length - 1] : p[0]).trim() || 'Outros'; }
+function errAssunto(x){ if(x.tipo === 'simulado' && typeof simAssunto === 'function'){ const sm = SIM_JOGO.find(z => z.id === x.ref); const t = String(x.origem || '').split(' · ').pop().trim(); if(sm && t) return simAssunto(sm, t); } const p = String(x.origem || '').split(' · '); return (p.length > 1 ? p[p.length - 1] : p[0]).trim() || 'Outros'; }
 function renderErros(){
   const box = document.getElementById('errosBox'); if(!box) return;
   const todos = errLista('todas');
@@ -25475,7 +25504,9 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     let h = EB('Área do apoiador') + `<h2>Seu desempenho</h2><p class="conta-sub">Seus acertos nos simulados, com os assuntos separados pelo quanto você já domina cada um.</p>`;
     if(!tot.n) return h + `<div class="de-vazio">Ainda não há respostas registradas. Faça um simulado (pode ser só uma parte) e volte aqui: cada questão respondida entra na conta do tema dela.</div>`;
     const temas = [];
-    ids.forEach(id => Object.entries(o.sims[id]).forEach(([tema, t]) => temas.push({id, tema, a:t.a, n:t.n, pc:Math.round(t.a / t.n * 100)})));
+    ids.forEach(id => { const sm = SIM_JOGO.find(x => x.id === id), ag = {};
+      Object.entries(o.sims[id]).forEach(([tema, t]) => { const k = sm ? simAssunto(sm, tema) : tema; const g = ag[k] = ag[k] || {a:0, n:0}; g.a += t.a; g.n += t.n; });
+      Object.entries(ag).forEach(([tema, t]) => temas.push({id, tema, a:t.a, n:t.n, pc:Math.round(t.a / t.n * 100)})); });
     const fracos = temas.filter(t => t.n >= 3).sort((a, b) => a.pc - b.pc).slice(0, 3).filter(t => t.pc < 80);
     h += `<div class="de-resumo"><div><b>${Math.round(tot.a / tot.n * 100)}%</b><span>de acertos no geral</span></div><div><b>${tot.n}</b><span>questões respondidas</span></div><div><b>${(o.hist || []).length}</b><span>simulados concluídos</span></div></div>`;
     if(fracos.length) h += `<div class="de-foco"><b>Revise primeiro</b><ol>${fracos.map(t => { const s = SIM_JOGO.find(x => x.id === t.id); return `<li>${escHTML(t.tema)} <small>(${t.pc}% · ${s ? escHTML(nomeDisc(s.disc)) : ''})</small></li>`; }).join('')}</ol></div>`;
