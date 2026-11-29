@@ -847,6 +847,11 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .study-tema::after{content:'→'; margin-left:auto; padding-left:8px; color:var(--petrol); flex:none;}
   @media (hover:hover){ .study-tema:hover{color:var(--petrol);} }
   .study-tema:active{color:var(--petrol);}
+  a.study-tema{text-decoration:none;}
+  .study-ext .study-tema::after{content:'↗';}
+  .study-ext .study-tema > span{flex:1; min-width:0;}
+  .study-ext .study-tema b{display:block; font-weight:600;}
+  .study-ext .study-tema small{display:block; font-size:13px; font-weight:400; color:var(--ink-soft); margin-top:2px;}
   .study-card .study-subtitle{font-size:13px; font-weight:600; color:var(--petrol); margin-top:3px;}
   .study-card .study-desc{font-size:14.5px; line-height:1.55; color:var(--ink-soft); margin-top:7px; max-width:68ch;}
   .study-card .study-go{
@@ -5920,6 +5925,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
+  {date: '2026-11-29', disc: 'Bases Biológicas', desc: 'Embriologia dividida em dois resumos: 1ª semana e 2ª semana.', link: {url:'#resumo-embriologia'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Minha área reorganizada: Seu desempenho no Progresso e as configurações (modo escuro, Psiu, sair) direto na aba Conta.', link: {url:'#minha-area'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'O domínio por assunto agora junta temas com poucas questões e nomes diferentes do mesmo assunto, para classificar mais rápido.', link: {url:'#modo-prova'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Nova página Tem um feedback?: mande sugestões, erros e elogios, até de forma anônima.', link: {url:'#feedback'}},
@@ -6065,38 +6071,37 @@ const STUDY = [
   },
   {
     materia: 'Bases Biológicas',
-    titulo: 'Embriologia',
-    subtitulo: 'Da fertilização à 2ª semana',
-    desc: 'Desenvolvimento embrionário da fertilização à 2ª semana, com "Teste-se" e quiz.',
+    titulo: 'Embriologia: 1ª semana',
+    subtitulo: 'Da fertilização à implantação',
+    desc: 'Fertilização, clivagem, mórula, blastocisto e o início da implantação, com "Teste-se" e quiz.',
     link: '#resumo-embriologia', caps: [0], antes: '#resumo-embriologia'
+  },
+  {
+    materia: 'Bases Biológicas',
+    titulo: 'Embriologia: 2ª semana',
+    subtitulo: 'O disco bilaminar e a clínica',
+    desc: 'Implantação completa e hCG, disco bilaminar, âmnio e saco vitelino, e a clínica (gravidez ectópica, FIV e DIU), com "Teste-se" e quiz.',
+    link: '#resumo-embriologia~1', caps: [1], antes: '#resumo-embriologia'
   },
   {
     materia: 'Bases Biológicas',
     titulo: 'DNA e tradução',
     subtitulo: 'Dois temas',
     desc: 'Estrutura do DNA e tradução, do RNA à proteína, com "Teste-se" e quiz no fim de cada parte.',
-    link: '#resumo-embriologia~1', caps: [1, 2], antes: '#resumo-embriologia'
+    link: '#resumo-embriologia~2', caps: [2, 3], antes: '#resumo-embriologia'
   },
   {
+    // materiais em outros sites ficam num card só, um link por linha
     materia: 'Neuroanatomia',
-    titulo: 'Telencéfalo & Diencéfalo',
-    subtitulo: 'Esquema, flashcards e simulado',
-    desc: 'Localização de estruturas no esquema, flashcards nos dois sentidos e simulado.',
-    link: 'https://resumoneuro.netlify.app/'
-  },
-  {
-    materia: 'Neuroanatomia',
-    titulo: 'Lobo occipital',
-    subtitulo: 'Funções visuais a partir de uma cena',
-    desc: 'Funções visuais do lobo occipital e o efeito da perda de cada uma, a partir de uma mesma cena.',
-    link: 'https://trabalhoneuro.netlify.app/'
-  },
-  {
-    materia: 'Neuroanatomia',
-    titulo: 'Revisão interativa de Neuroanatomia',
-    subtitulo: 'Os principais conteúdos, de forma rápida',
-    desc: 'Revisão interativa dos principais conteúdos de Neuroanatomia.',
-    link: 'https://neuroanatomia.netlify.app/'
+    titulo: 'Materiais interativos em outros sites',
+    subtitulo: 'Revisão, telencéfalo e diencéfalo, lobo occipital',
+    desc: 'Revisão interativa dos principais conteúdos, esquema com flashcards e simulado de telencéfalo e diencéfalo, e as funções visuais do lobo occipital.',
+    link: 'https://neuroanatomia.netlify.app/',
+    externos: [
+      {t:'Revisão interativa de Neuroanatomia', d:'Os principais conteúdos, de forma rápida', l:'https://neuroanatomia.netlify.app/'},
+      {t:'Telencéfalo e diencéfalo', d:'Esquema, flashcards e simulado', l:'https://resumoneuro.netlify.app/'},
+      {t:'Lobo occipital', d:'Funções visuais a partir de uma cena', l:'https://trabalhoneuro.netlify.app/'}
+    ]
   }
 ];
 
@@ -11246,13 +11251,13 @@ const RESUMOS = {
     "disc": "01",
     "eyebrow": "Bases Biológicas",
     "titulo": "Embriologia e estrutura do DNA",
-    "lead": "Desenvolvimento embrionário (da fertilização à 2ª semana), estrutura do DNA e tradução. Cada aba termina com perguntas de revisão (\"Teste-se\") e quiz.",
+    "lead": "Desenvolvimento embrionário (1ª e 2ª semanas), estrutura do DNA e tradução. Cada aba termina com perguntas de revisão (\"Teste-se\") e quiz.",
     "fonte": "Embriologia: feito a partir dos slides de Bases Biológicas (os dias são aproximados). Estrutura do DNA: feito a partir dos slides e do quadro da aula, complementado com conteúdo padrão de biologia molecular (experimentos de Griffith, Avery e Hershey-Chase, medidas da hélice, níveis de compactação, cromatina e mutações). Tradução: feito a partir dos slides de Tradução da aula.",
     "caps": [
       {
         "id": "embrio",
-        "aba": "Embriologia",
-        "titulo": "Da fertilização à 2ª semana",
+        "aba": "1ª semana",
+        "titulo": "Da fertilização à implantação",
         "intro": null,
         "etapas": [
           {
@@ -11371,7 +11376,61 @@ const RESUMOS = {
             ],
             "q": "Como o blastocisto se nutre no fim da 1ª semana?",
             "a": "Dos tecidos maternos erodidos do endométrio."
+          }
+        ],
+        "quiz": [
+          {
+            "p": "A primeira divisão do zigoto é uma…",
+            "o": [
+              "Mitose",
+              "Meiose I",
+              "Meiose II",
+              "Compactação"
+            ],
+            "c": 0,
+            "w": "Depois da ruptura das membranas dos pronúcleos, o zigoto se divide por mitose: duas células com 46 cromossomos cada."
           },
+          {
+            "p": "A mórula chega ao útero por volta do…",
+            "o": [
+              "1º dia",
+              "4º dia",
+              "10º dia",
+              "14º dia"
+            ],
+            "c": 1,
+            "w": "Por volta do 4º dia a mórula entra no útero e logo se transforma em blastocisto."
+          },
+          {
+            "p": "A zona pelúcida tem como função…",
+            "o": [
+              "Formar a placenta",
+              "Impedir a polispermia",
+              "Produzir hCG",
+              "Formar o âmnio"
+            ],
+            "c": 1,
+            "w": "Após a reação cortical, a zona pelúcida impede a entrada de outros espermatozoides."
+          },
+          {
+            "p": "A atração dos espermatozoides pelos sinais da coroa radiada se chama…",
+            "o": [
+              "Capacitação",
+              "Quimiotaxia",
+              "Compactação",
+              "Clivagem"
+            ],
+            "c": 1,
+            "w": "Quimiotaxia: a coroa radiada libera sinais químicos que atraem os espermatozoides."
+          }
+        ]
+      },
+      {
+        "id": "embrio2",
+        "aba": "2ª semana",
+        "titulo": "O disco bilaminar e a clínica",
+        "intro": null,
+        "etapas": [
           {
             "fase": "2ª semana · o disco bilaminar",
             "when": "2ª semana",
@@ -11513,28 +11572,6 @@ const RESUMOS = {
         ],
         "quiz": [
           {
-            "p": "A primeira divisão do zigoto é uma…",
-            "o": [
-              "Mitose",
-              "Meiose I",
-              "Meiose II",
-              "Compactação"
-            ],
-            "c": 0,
-            "w": "Depois da ruptura das membranas dos pronúcleos, o zigoto se divide por mitose: duas células com 46 cromossomos cada."
-          },
-          {
-            "p": "A mórula chega ao útero por volta do…",
-            "o": [
-              "1º dia",
-              "4º dia",
-              "10º dia",
-              "14º dia"
-            ],
-            "c": 1,
-            "w": "Por volta do 4º dia a mórula entra no útero e logo se transforma em blastocisto."
-          },
-          {
             "p": "Qual estrutura produz a hCG?",
             "o": [
               "Citotrofoblasto",
@@ -11544,17 +11581,6 @@ const RESUMOS = {
             ],
             "c": 2,
             "w": "O sinciciotrofoblasto produz a hCG, detectada nos testes de gravidez no fim da 2ª semana."
-          },
-          {
-            "p": "A zona pelúcida tem como função…",
-            "o": [
-              "Formar a placenta",
-              "Impedir a polispermia",
-              "Produzir hCG",
-              "Formar o âmnio"
-            ],
-            "c": 1,
-            "w": "Após a reação cortical, a zona pelúcida impede a entrada de outros espermatozoides."
           },
           {
             "p": "O disco embrionário bilaminar é formado por…",
@@ -11577,17 +11603,6 @@ const RESUMOS = {
             ],
             "c": 0,
             "w": "Entre 95% e 98% das gestações ectópicas acontecem na tuba uterina, sobretudo na ampola e no istmo."
-          },
-          {
-            "p": "A atração dos espermatozoides pelos sinais da coroa radiada se chama…",
-            "o": [
-              "Capacitação",
-              "Quimiotaxia",
-              "Compactação",
-              "Clivagem"
-            ],
-            "c": 1,
-            "w": "Quimiotaxia: a coroa radiada libera sinais químicos que atraem os espermatozoides."
           },
           {
             "p": "A maioria das gestações ectópicas acontece…",
@@ -17555,7 +17570,10 @@ function resumoId(link){ const m = String(link || '').match(/^#resumo-([\w-]+?)(
 // quem marcou o resumo inteiro como estudado antes da divisão por temas continua com todos os temas marcados
 // cada tema é migrado uma vez só (o 1º semestre chega depois, quando o arquivo dele carrega)
 function migrarTemas(){ try{
-  const p = progLoad(); let feitos = []; try{ feitos = JSON.parse(localStorage.getItem('av-temas-mig2')) || []; }catch(_){}
+  const p = progLoad();
+  // embriologia dividida: o card "DNA e tradução" passou de ~1 para ~2, e o ~1 agora é a 2ª semana
+  if(!localStorage.getItem('av-embrio-split')){ const dna = p.study['#resumo-embriologia~1']; delete p.study['#resumo-embriologia~1']; if(dna) p.study['#resumo-embriologia~2'] = dna;
+    let fx = []; try{ fx = JSON.parse(localStorage.getItem('av-temas-mig2')) || []; }catch(_){} localStorage.setItem('av-temas-mig2', JSON.stringify(fx.filter(l => l !== '#resumo-embriologia~1').concat('#resumo-embriologia~2'))); progSave(p); localStorage.setItem('av-embrio-split', '1'); } let feitos = []; try{ feitos = JSON.parse(localStorage.getItem('av-temas-mig2')) || []; }catch(_){}
   if(localStorage.getItem('av-temas-mig')){ STUDY.forEach(x => { if(x.antes && !x.antes.includes('-p1-') && !feitos.includes(x.link)) feitos.push(x.link); }); localStorage.removeItem('av-temas-mig'); }
   let mudou = false;
   STUDY.forEach(x => { if(!x.antes || feitos.includes(x.link)) return; if(p.study[x.antes] && !p.study[x.link]){ p.study[x.link] = p.study[x.antes]; mudou = true; } feitos.push(x.link); });
@@ -17577,6 +17595,16 @@ function studyCardHTML(s){
   const done = progStudyDone(s.link);
   const rid = resumoId(s.link), todas = rid && RESUMOS[rid] ? RESUMOS[rid].caps : [];
   const idx = (s.caps || todas.map((_, i) => i)).filter(i => todas[i]);
+  if(s.externos) return `<div class="study-card${done ? ' done' : ''}">
+    <div class="study-info">
+      <div class="study-title">${s.titulo}</div>
+      <div class="study-temas study-ext">${s.externos.map(x => `<a class="study-tema" href="${x.l}" target="_blank" rel="noopener"><span><b>${escHTML(x.t)}</b><small>${escHTML(x.d)}</small></span></a>`).join('')}</div>
+      <div class="nota-fora">Abrem em outro site</div>
+    </div>
+    <div class="study-actions">
+      <button class="study-done" data-study-toggle="${s.link}" aria-pressed="${done}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
+    </div>
+  </div>`;
   const temas = idx.length > 1 ? `<div class="study-temas">${idx.map(i => `<button class="study-tema" data-resumo-cap="${rid}|${i}">${todas[i].aba || todas[i].titulo}</button>`).join('')}</div>` : '';
   return `<div class="study-card${done ? ' done' : ''}">
     <div class="study-info">
@@ -21434,7 +21462,14 @@ function renderDiscPage(d){
   const dpIdx = r => { const id = resumoId(r.link), cs = id && RESUMOS[id] ? RESUMOS[id].caps : []; return (r.caps || cs.map((_, i) => i)).filter(i => cs[i]); };
   const dpCaps = r => { const id = resumoId(r.link); return dpIdx(r).map(i => Object.assign({}, RESUMOS[id].caps[i], {_i:i})); };
   const secResumos = c.resumos.length ? sec('dpResumos', 'Resumos', `${resumosFeitos}/${c.resumos.length} estudados`,
-    `<div class="dp-tiles">${c.resumos.map(r=>{ const done = progStudyDone(r.link); const interno = r.link.startsWith('#'); return `
+    `<div class="dp-tiles">${c.resumos.map(r=>{ const done = progStudyDone(r.link); const interno = r.link.startsWith('#');
+      if(r.externos) return `
+      <div class="dp-tile dp-resumo dp-resumo-largo${done ? ' done' : ''}">
+        <div class="dp-tile-link"><div class="dp-tile-title">${escHTML(r.titulo)}</div><div class="nota-fora">abrem em outro site</div></div>
+        <div class="study-temas dp-temas study-ext">${r.externos.map(x => `<a class="study-tema" href="${x.l}" target="_blank" rel="noopener"><span><b>${escHTML(x.t)}</b><small>${escHTML(x.d)}</small></span></a>`).join('')}</div>
+        <button class="dp-check" data-study-toggle="${r.link}" aria-pressed="${done}" title="${done ? 'Desmarcar' : 'Marcar como estudado'}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
+      </div>`;
+      return `
       <div class="dp-tile dp-resumo${done ? ' done' : ''}${dpCaps(r).length > 1 ? ' dp-resumo-largo' : ''}">
         <a class="dp-tile-link" href="${r.link}"${interno ? '' : ' target="_blank" rel="noopener"'}>
           <div class="dp-tile-title">${escHTML(r.titulo)}</div>
@@ -23245,6 +23280,10 @@ function irParaHash(h){
 function ultimoLer(){ try{ return JSON.parse(localStorage.getItem('av-ultimo')) || {}; }catch(e){ return {}; } }
 function ultimoSalvar(disc, item){ if(!disc) return; const u = ultimoLer(); u[disc] = Object.assign({}, item, {t:Date.now()}); try{ localStorage.setItem('av-ultimo', JSON.stringify(u)); }catch(e){} }
 function rsEstado(id){ try{ return JSON.parse(localStorage.getItem('av-resumo-' + id)) || {}; }catch(e){ return {}; } }
+// a aba "Embriologia" virou duas (1ª e 2ª semana): as etapas 9 em diante passam para a aba nova
+(function(){ try{ const st = rsEstado('embriologia'), e = st.embrio; if(!e || st.embrio2) return; const novo = {}; let mexeu = false;
+  Object.keys(e).forEach(k => { if(+k >= 9){ novo[+k - 9] = e[k]; delete e[k]; mexeu = true; } });
+  if(mexeu){ st.embrio2 = novo; localStorage.setItem('av-resumo-embriologia', JSON.stringify(st)); } }catch(_){} })();
 function rsSalvar(id, st){ try{ localStorage.setItem('av-resumo-' + id, JSON.stringify(st)); }catch(e){} }
 
 function openResumo(id, opts){
@@ -23268,7 +23307,7 @@ document.getElementById('backFromResumo').addEventListener('click', ()=>{
 // ----- "Praticar este tema": do fim de cada parte do resumo para o treino por tema do simulado -----
 // [simulado, partes do simulado que cobrem a mesma matéria]
 const RS_TREINO = {
-  'embriologia:0':['bases-n2', ['fert', 'semanas']], 'embriologia:1':['bases-n2', ['dna', 'calc']], 'embriologia:2':['bases-n2', ['traducao']],
+  'embriologia:0':['bases-n2', ['fert']], 'embriologia:1':['bases-n2', ['semanas']], 'embriologia:2':['bases-n2', ['dna', 'calc']], 'embriologia:3':['bases-n2', ['traducao']],
   'piaget:0':['aprendizagem-n2', ['piaget']], 'aprendizagem-4-6:0':['aprendizagem-n2', ['vygotsky']], 'aprendizagem-4-6:1':['aprendizagem-n2', ['freire']], 'aprendizagem-4-6:2':['aprendizagem-n2', ['dislexia', 'dislexia-tipos']],
   'aprendizagem-7-9:0':['aprendizagem-n2', ['discalculia']], 'aprendizagem-7-9:1':['aprendizagem-n2', ['tdah']], 'aprendizagem-7-9:2':['aprendizagem-n2', ['tea']],
   'experimental:2':['experimental-n2', ['selecao', 'respondente', 'casos']], 'experimental:3':['experimental-n2', ['operante', 'reforcadores']],
@@ -24231,7 +24270,7 @@ document.addEventListener('click', e=>{
     if(!/\b(embriao|embrionario|embriologia|zigoto|fertilizacao|fecundacao|gestacao|blastocisto|morula|implantacao|clivagem|concepcao)\b/.test(q)) return null;
     const md = q.match(/\b(?:dia|no dia|dias?)\s*(\d+)|(\d+)\s*(?:o|º)?\s*dias?\b/), ms = q.match(/(\d)\s*(?:a|ª)?\s*semana|semana\s*(\d)/);
     if(!md && !ms) return null;
-    const etapas = RESUMOS.embriologia.caps[0].etapas;
+    const etapas = RESUMOS.embriologia.caps.filter(c => /^embrio/.test(c.id)).flatMap(c => c.etapas);
     const botoes = [{label:'Abrir o resumo', l:{resumo:'embriologia', cap:0}}, {label:'Linha do tempo', l:{page:'viewFerramentas', target:'tool-do-zigoto-ao-disco-bilaminar-linha-do-tempo'}}];
     const resumoPonto = e => (e.pontos && e.pontos[0]) ? e.pontos[0] : '';
     if(ms && !md){
@@ -26958,7 +26997,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   'Descreveu o blastocisto: cavidade blastocística, trofoblasto (placenta) e embrioblasto (embrião).',
   'Explicou a implantação: citotrofoblasto e sinciciotrofoblasto, enzimas, invasão do endométrio e produção de hCG.'],
  modelo:'A fertilização acontece em geral na ampola da tuba uterina e forma o zigoto, uma célula totipotente com cromossomos da mãe e do pai. Começa então a clivagem: divisões mitóticas repetidas que aumentam o número de células, os blastômeros, que ficam menores a cada divisão, sem que o tamanho total aumente, ainda dentro da zona pelúcida. Com oito células ocorre a compactação, e a mórula, com 12 a 32 blastômeros, já tem células internas, o embrioblasto, e uma camada externa, o trofoblasto. No útero, o fluido forma a cavidade blastocística, e surge o blastocisto: o trofoblasto dará origem à placenta, e o embrioblasto, ao embrião. O blastocisto se fixa ao endométrio, e o trofoblasto se divide em citotrofoblasto, interno, e sinciciotrofoblasto, externo e multinucleado, que produz enzimas, invade o endométrio e fabrica a hCG, detectada pelos testes de gravidez no fim da segunda semana.'},
-{id:'bb-emb-2', disc:'01', rid:'embriologia', cap:'embrio', tipo:'caso', tema:'Gravidez ectópica e FIV',
+{id:'bb-emb-2', disc:'01', rid:'embriologia', cap:'embrio2', tipo:'caso', tema:'Gravidez ectópica e FIV',
  caso:'Uma mulher com as tubas uterinas parcialmente obstruídas descobre que está grávida e sente dor abdominal. O médico investiga se a gestação está no lugar certo.',
  q:'Explique onde a implantação costuma ocorrer, o que é a gravidez ectópica e por que a obstrução das tubas aumenta esse risco. Cite também uma técnica que poderia ajudar esse casal numa próxima gestação.',
  crit:['Indicou o local habitual: parte superior do corpo do útero, um pouco mais na parede posterior.',
