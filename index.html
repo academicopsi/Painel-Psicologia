@@ -826,13 +826,18 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .sim-mais > summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; color:#fff; font-size:14.5px; font-weight:600; padding:2px 0 4px; opacity:.9;}
   .sim-mais > summary::after{content:'›'; font-size:20px; line-height:1; transition:transform .2s;}
   .sim-mais[open] > summary::after{transform:rotate(90deg);}
-  .sim-lista{margin-top:8px; border-top:1px solid rgba(255,255,255,.14);}
-  .sim-li{display:flex; align-items:baseline; justify-content:space-between; gap:12px; width:100%; padding:11px 2px; background:none; border:0; border-bottom:1px solid rgba(255,255,255,.12); color:#fff; font:inherit; font-size:15px; text-align:left; cursor:pointer;}
-  .sim-li:hover{background:rgba(255,255,255,.05);}
-  .sim-li small{flex:none; font-family:var(--mono); font-size:12.5px; opacity:.6;}
-  .sim-li .nv{font-style:normal; font-size:11px; margin-left:6px; vertical-align:1px;}
-  .sim-li-prova b{color:#E9C46A; font-weight:400;} .sim-li-prova em{font-style:normal; font-size:11px; font-weight:700; color:#1F3B37; background:#E9C46A; border-radius:999px; padding:1px 7px; margin-left:6px; vertical-align:1px;}
-  .sim-li:last-child{border-bottom:0;}
+  .sim-lista{margin-top:6px;}
+  .sim-li{display:flex; align-items:center; gap:12px; width:100%; margin-top:6px; padding:10px 12px 10px 14px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:10px; color:#fff; font:inherit; text-align:left; cursor:pointer; transition:background .15s, border-color .15s;}
+  .sim-li:hover, .sim-li:focus-visible{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.3);}
+  .sim-li:active{transform:scale(.99);}
+  .sim-li::after{content:'›'; flex:none; margin-left:auto; font-size:22px; line-height:1; opacity:.7;}
+  .sli-tx{flex:1; min-width:0;}
+  .sli-tx b{display:block; font-size:15px; font-weight:600; line-height:1.3;}
+  .sli-tx small{display:flex; flex-wrap:wrap; align-items:center; gap:2px 10px; margin-top:3px; font-size:12.5px; opacity:.72;}
+  .sli-tx .nv{font-style:normal; font-size:12px; font-weight:600; opacity:1;}
+  .sim-li .nv-praticando{color:#F4B183;} .sim-li .nv-bom{color:#9FDCCB;} .sim-li .nv-dominado{color:#F2C95B;}
+  .sli-estrela{color:#E9C46A;}
+  .sim-li-prova{border-color:rgba(233,196,106,.45);}
   .sim-tp-tudo{width:100%; margin-top:8px;}
   .sim-tp-rot{display:block; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; margin-bottom:10px;}
   .sim-tp-grade{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;}
@@ -22261,9 +22266,9 @@ function simHTMLCard(sim){
     </div>
     <details class="sim-mais"><summary>Escolher um tema</summary>`; })()}
       <div class="sim-lista">
-        <button class="sim-li" data-sim-abrir="${sim.id}" data-sim-parte-ini="tudo"><span>Simulado completo</span><small>${simN(sim)}</small></button>
-        ${sim.partes.filter(p => p.k !== 'prova' && !p.sorteio).map(p => `<button class="sim-li" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><span>${escHTML(p.t)}${(nv => nv ? ` <i class="nv nv-${nv}">${NIVEL_TX[nv]}</i>` : '')(domNivel(sim, p.k))}</span><small>${p.n}</small></button>`).join('')}
-        ${sim.partes.filter(p => p.k === 'prova').map(p => `<button class="sim-li sim-li-prova" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><span><b aria-hidden="true">★</b> Estilo prova <em>apoiador</em></span><small>${p.n}</small></button>`).join('')}
+        <button class="sim-li" data-sim-abrir="${sim.id}" data-sim-parte-ini="tudo"><span class="sli-tx"><b>Simulado completo</b><small>${simN(sim)} questões de todos os temas</small></span></button>
+        ${sim.partes.filter(p => p.k !== 'prova' && !p.sorteio).map(p => `<button class="sim-li" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><span class="sli-tx"><b>${escHTML(p.t)}</b><small>${p.n} questões${(nv => nv ? `<i class="nv nv-${nv}">${NIVEL_TX[nv]}</i>` : '')(domNivel(sim, p.k))}</small></span></button>`).join('')}
+        ${sim.partes.filter(p => p.k === 'prova').map(p => `<button class="sim-li sim-li-prova" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><span class="sli-tx"><b><span class="sli-estrela" aria-hidden="true">★</span> Estilo prova</b><small>${p.n} questões · para apoiadores</small></span></button>`).join('')}
       </div>
     </details>
   </div>`;
