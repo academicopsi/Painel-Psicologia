@@ -823,9 +823,15 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   #dpResumos .dp-tiles{grid-template-columns:1fr;}
   .sim-card-partes{margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.16);}
   .sim-mais, #discPage .dp-section .sim-card details.sim-mais{margin-top:10px; background:transparent !important; border:0 !important; padding:0 !important; box-shadow:none !important;}
-  .sim-mais > summary{list-style:none; cursor:pointer; text-align:center; font-size:14px; font-weight:600; color:#fff; opacity:.85; padding:8px 0;}
+  .sim-mais > summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; color:#fff; padding:12px 16px; border:1px solid rgba(255,255,255,.35); border-radius:10px;}
+  .sim-mais .sm-tx{flex:1; min-width:0;} .sim-mais .sm-tx b{display:block; font-size:15px; font-weight:600;}
+  .sim-mais .sm-tx small{display:block; font-size:12.5px; opacity:.75; margin-top:2px;}
+  .sim-card .sim-go{display:flex; align-items:baseline; justify-content:space-between !important; gap:10px; padding-left:16px; padding-right:16px;}
+  .sim-card .sim-go small{font-size:13px; font-weight:500; opacity:.7;}
+  .sim-rapida-foco{margin:8px 2px 4px; font-size:13px; line-height:1.45; color:#fff; opacity:.85;}
+  .sim-rapida-foco b{font-weight:600;}
   .sim-mais > summary::-webkit-details-marker{display:none;}
-  .sim-mais > summary::after{content:'›'; display:inline-block; margin-left:6px; transition:transform .2s;}
+  .sim-mais > summary::after{content:'›'; flex:none; font-size:22px; line-height:1; transition:transform .2s;}
   .sim-mais[open] > summary::after{transform:rotate(90deg);}
   .sim-tp-tudo{width:100%; margin-top:8px;}
   .sim-tp-rot{display:block; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; margin-bottom:10px;}
@@ -5931,7 +5937,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
-  {date: '2026-11-30', disc: 'Geral', desc: 'Simulado mais simples: "Começar" abre uma rodada de 15 questões, com mais dos temas em que você erra no simulado e no Teste-se. Os temas ficam em "Escolher tema ou fazer tudo".', link: {url:'#disciplinas'}},
+  {date: '2026-11-30', disc: 'Geral', desc: 'Simulado mais simples: a rodada rápida tem 15 questões e mostra em quais temas vai focar (o que você mais erra no simulado e no Teste-se). Os temas ficam em "Ou escolha um tema".', link: {url:'#disciplinas'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Resumos organizados por tema: cada card mostra o tema e, dentro dele, os resumos numerados.', link: {url:'#resumos'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Minha área reorganizada: Seu desempenho no Progresso e as configurações (modo escuro, Psiu, sair) direto na aba Conta.', link: {url:'#minha-area'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'O domínio por assunto agora junta temas com poucas questões e nomes diferentes do mesmo assunto, para classificar mais rápido.', link: {url:'#modo-prova'}},
@@ -22247,10 +22253,13 @@ function simHTMLCard(sim){
   return `<div class="sim-card">
     <div class="sim-card-top"><span class="sim-tag">Simulado</span><span class="sim-n">${simN(sim)} questões</span></div>
     <div class="sim-card-t">${escHTML(sim.titulo)}</div>
-    <div class="sim-card-d">Uma rodada de ${Math.min(15, simN(sim))} questões misturando os temas${simDificeis(sim).length ? ', com mais dos que você costuma errar' : ''}.</div>
     ${r ? `<div class="sim-card-rec">Seu melhor: <b>${r.pct}%</b> · ${r.pontos.toLocaleString('pt-BR')} pontos</div>` : ''}
-    <button class="btn btn-primary sim-go" data-sim-abrir="${sim.id}" data-sim-parte-ini="rapido" data-sim-ja>Começar</button>
-    <details class="sim-mais"><summary>Escolher tema ou fazer tudo</summary>
+    ${(() => { const dif = simDificeis(sim).slice(0, 3).map(k => (sim.partes.find(p => p.k === k) || {}).t).filter(Boolean); const nT = sim.partes.filter(p => p.k !== 'prova' && !p.sorteio).length;
+      return `<div class="sim-rapida">
+      <button class="btn btn-primary sim-go" data-sim-abrir="${sim.id}" data-sim-parte-ini="rapido" data-sim-ja><span>Começar rodada rápida</span><small>${Math.min(15, simN(sim))} questões</small></button>
+      <p class="sim-rapida-foco">${dif.length ? `<b>Foco no que você mais erra:</b> ${dif.map(escHTML).join(', ')}.` : 'Sorteadas entre todos os temas. Conforme você treina, a rodada passa a focar no que você mais erra.'}</p>
+    </div>
+    <details class="sim-mais"><summary><span class="sm-tx"><b>Ou escolha um tema</b><small>${nT} temas, o simulado completo e o estilo prova</small></span></summary>`; })()}
     <button class="sim-tp sim-tp-tudo" data-sim-abrir="${sim.id}" data-sim-parte-ini="tudo"><b>Simulado completo</b><small>${simN(sim)} questões de todos os temas</small></button>
     ${(sim.partes || []).length ? `<div class="sim-card-partes"><span class="sim-tp-rot">Por tema</span>
       <div class="sim-tp-grade">${sim.partes.filter(p => p.k !== 'prova').map(p => `<button class="sim-tp" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><b>${escHTML(p.t)}</b><small>${p.n} questões${(nv => nv ? ` · <span class="nv nv-${nv}">${NIVEL_TX[nv]}</span>` : '')(domNivel(sim, p.k))}</small><i aria-hidden="true">›</i></button>`).join('')}</div>
