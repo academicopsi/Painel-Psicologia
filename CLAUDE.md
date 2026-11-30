@@ -32,7 +32,10 @@ Erros (✗) precisam ser corrigidos. Avisos (!) pedem leitura humana.
 
 ## N1 e N2 (a partir do 3º semestre)
 - Todo conteúdo novo (resumo, parte de simulado, exercício, discursiva) é marcado com a prova a que pertence: N1, N2 ou as duas.
-- Cada disciplina tem questões de simulado das duas provas, para que a separação seja igual em todas. Sem isso, não se mostra N1/N2 em nenhuma.
+- Cada disciplina tem dois simulados distintos, e um não é menor que o outro:
+  - **Estilo prova:** 40 questões por prova (40 da N1 e 40 da N2), no formato da prova.
+  - **Geral:** organizado por tema, sem limite de questões. "Geral" quer dizer que não segue o formato da prova, não que vale menos.
+- Cada disciplina tem questões das duas provas, para que a separação seja igual em todas. Sem isso, não se mostra N1/N2 em nenhuma.
 - O simulado abre por "Começar" (rodada curta pelo que a pessoa mais erra); escolher tema fica recolhido. Não acrescentar botões ao card.
 
 ## Resumos (cards)
