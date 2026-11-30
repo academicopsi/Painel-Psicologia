@@ -822,6 +822,12 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .dp-temas{padding:0 14px 10px; margin-top:-4px;}
   #dpResumos .dp-tiles{grid-template-columns:1fr;}
   .sim-card-partes{margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.16);}
+  .sim-mais, #discPage .dp-section .sim-card details.sim-mais{margin-top:10px; background:transparent !important; border:0 !important; padding:0 !important; box-shadow:none !important;}
+  .sim-mais > summary{list-style:none; cursor:pointer; text-align:center; font-size:14px; font-weight:600; color:#fff; opacity:.85; padding:8px 0;}
+  .sim-mais > summary::-webkit-details-marker{display:none;}
+  .sim-mais > summary::after{content:'›'; display:inline-block; margin-left:6px; transition:transform .2s;}
+  .sim-mais[open] > summary::after{transform:rotate(90deg);}
+  .sim-tp-tudo{width:100%; margin-top:8px;}
   .sim-tp-rot{display:block; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; margin-bottom:10px;}
   .sim-tp-grade{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;}
   @media (min-width:700px){ .sim-tp-grade{grid-template-columns:repeat(3, minmax(0, 1fr));} }
@@ -5925,6 +5931,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
+  {date: '2026-11-30', disc: 'Geral', desc: 'Simulado mais simples: "Começar" abre uma rodada de 15 questões, com mais dos temas em que você erra no simulado e no Teste-se. Os temas ficam em "Escolher tema ou fazer tudo".', link: {url:'#disciplinas'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Resumos organizados por tema: cada card mostra o tema e, dentro dele, os resumos numerados.', link: {url:'#resumos'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Minha área reorganizada: Seu desempenho no Progresso e as configurações (modo escuro, Psiu, sair) direto na aba Conta.', link: {url:'#minha-area'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'O domínio por assunto agora junta temas com poucas questões e nomes diferentes do mesmo assunto, para classificar mais rápido.', link: {url:'#modo-prova'}},
@@ -22189,6 +22196,14 @@ function simAssuntos(sim){
 function simAssunto(sim, tema){ const m = simAssuntos(sim); return m[tema] || (sim && (SIM_ASSUNTO_MAPA[sim.id] || {})[tema]) || tema || 'Geral'; }
 function domTemas(sim){ return (sim.partes || []).filter(p => p.k !== 'prova' && !p.sorteio).map(p => ({p, nv:domNivel(sim, p.k)})); }
 function domFracos(sim){ return domTemas(sim).filter(x => x.nv === 'praticando').map(x => x.p); }
+// partes em que a pessoa mais erra: as fracas no simulado e as ligadas a erros no "Teste-se" dos resumos
+function simDificeis(sim){
+  const sc = {};
+  domFracos(sim).forEach(p => { sc[p.k] = (sc[p.k] || 0) + 3; });
+  try{ Object.entries(RS_TREINO).forEach(([k, v]) => { if(v[0] !== sim.id) return; const [rid, ci] = k.split(':'); const cap = RESUMOS[rid] && RESUMOS[rid].caps[+ci]; if(!cap) return;
+    const erros = Object.values(rsEstado(rid)[cap.id] || {}).filter(x => x === 'no').length; if(erros) v[1].forEach(pk => { sc[pk] = (sc[pk] || 0) + Math.min(3, erros); }); }); }catch(_){}
+  return Object.keys(sc).sort((a, b) => sc[b] - sc[a]);
+}
 window.avDominioDisc = n => { const out = {tot:0, dom:0, fracos:0, ini:0, sims:[]}; SIM_JOGO.filter(x => x.disc === n).forEach(sim => { const t = domTemas(sim); out.tot += t.length; out.ini += t.filter(x => x.nv).length; out.dom += t.filter(x => x.nv === 'dominado').length; const fr = t.filter(x => x.nv === 'praticando').length; out.fracos += fr; if(fr) out.sims.push(sim.id); }); return out; };
 function simRec(id){ try{ return JSON.parse(localStorage.getItem('av-simulado-' + id)) || null; }catch(e){ return null; } }
 function simRecSalvar(id, o){ try{ localStorage.setItem('av-simulado-' + id, JSON.stringify(o)); }catch(e){} }
@@ -22199,7 +22214,7 @@ var simPushou = false;
 // a parte "Estilo prova" fica fora do "Tudo": é um treino à parte, para não alongar o simulado
 function simN(sim){ const p = (sim.partes || []).find(x => x.k === 'prova'); return sim.questoes.length - (p ? p.n : 0); }
 function simTemas(sim){
-  const out = [{k:'tudo', t:'Tudo', n:simN(sim)}];
+  const out = [{k:'rapido', t:'Rodada rápida', n:Math.min(15, simN(sim))}, {k:'tudo', t:'Tudo', n:simN(sim)}];
   const fr = domFracos(sim); if(fr.length) out.push({k:'fracos', t:'Temas para reforçar', n:Math.min(15, fr.reduce((s, p) => s + p.n, 0))});
   (sim.partes || []).forEach(p=> out.push({k:p.k, t:p.t, n:p.n}));
   return out;
@@ -22216,6 +22231,13 @@ function simIndices(sim, parte){
     return out;
   }
   if(faixas[parte]) return faixas[parte];
+  // rodada rápida: 15 questões misturando os temas; até metade vem dos temas em que a pessoa mais erra (simulado e Teste-se)
+  if(parte === 'rapido'){
+    const n = Math.min(15, simN(sim)), dif = simDificeis(sim).slice(0, 3);
+    const doFraco = embaralhar(dif.flatMap(k => faixas[k] || [])).slice(0, Math.round(n / 2)), ja = new Set(doFraco);
+    const resto = embaralhar(sim.questoes.map((_, i) => i).slice(0, simN(sim)).filter(i => !ja.has(i))).slice(0, n - doFraco.length);
+    return embaralhar(doFraco.concat(resto));
+  }
   if(parte === 'fracos'){ const fr = domFracos(sim); if(fr.length) return embaralhar(fr.flatMap(p => faixas[p.k] || [])).slice(0, 15); }
   return sim.questoes.map((_, i)=>i).slice(0, simN(sim));
 }
@@ -22225,12 +22247,15 @@ function simHTMLCard(sim){
   return `<div class="sim-card">
     <div class="sim-card-top"><span class="sim-tag">Simulado</span><span class="sim-n">${simN(sim)} questões</span></div>
     <div class="sim-card-t">${escHTML(sim.titulo)}</div>
-    <div class="sim-card-d">${escHTML(sim.desc)}</div>
+    <div class="sim-card-d">Uma rodada de ${Math.min(15, simN(sim))} questões misturando os temas${simDificeis(sim).length ? ', com mais dos que você costuma errar' : ''}.</div>
     ${r ? `<div class="sim-card-rec">Seu melhor: <b>${r.pct}%</b> · ${r.pontos.toLocaleString('pt-BR')} pontos</div>` : ''}
-    <button class="btn btn-primary sim-go" data-sim-abrir="${sim.id}">Começar simulado completo</button>
-    ${(sim.partes || []).length ? `<div class="sim-card-partes"><span class="sim-tp-rot">Ou treine por tema</span>
+    <button class="btn btn-primary sim-go" data-sim-abrir="${sim.id}" data-sim-parte-ini="rapido" data-sim-ja>Começar</button>
+    <details class="sim-mais"><summary>Escolher tema ou fazer tudo</summary>
+    <button class="sim-tp sim-tp-tudo" data-sim-abrir="${sim.id}" data-sim-parte-ini="tudo"><b>Simulado completo</b><small>${simN(sim)} questões de todos os temas</small></button>
+    ${(sim.partes || []).length ? `<div class="sim-card-partes"><span class="sim-tp-rot">Por tema</span>
       <div class="sim-tp-grade">${sim.partes.filter(p => p.k !== 'prova').map(p => `<button class="sim-tp" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><b>${escHTML(p.t)}</b><small>${p.n} questões${(nv => nv ? ` · <span class="nv nv-${nv}">${NIVEL_TX[nv]}</span>` : '')(domNivel(sim, p.k))}</small><i aria-hidden="true">›</i></button>`).join('')}</div>
       ${sim.partes.filter(p => p.k === 'prova').map(p => `<button class="sim-tp sim-tp-prova" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><span class="sim-tp-selo" aria-hidden="true">★</span><span class="sim-tp-tx"><b>Estilo prova <em>apoiador</em></b><small>${p.n} questões no raciocínio usado pelos professores</small></span><i aria-hidden="true">›</i></button>`).join('')}</div>` : ''}
+    </details>
   </div>`;
 }
 
@@ -22249,8 +22274,9 @@ function simAbrir(id, opts){
   const sim = SIM_JOGO.find(s=>s.id === id); if(!sim) return;
   opts = opts || {};
   if(opts.push && location.hash !== '#simulado-' + id){ history.pushState({sim:id}, '', '#simulado-' + id); simPushou = true; }
-  simEst = {sim, tela:'inicio', parte: opts.parte || (opts.push ? 'tudo' : (simEst && simEst.sim.id === id && simEst.parte) || 'tudo'), comTempo: simEst && simEst.sim.id === id ? simEst.comTempo : true};
+  simEst = {sim, tela:'inicio', parte: opts.parte || (opts.push ? 'tudo' : (simEst && simEst.sim.id === id && simEst.parte) || 'tudo'), comTempo: (() => { try{ return localStorage.getItem('av-sim-tempo') === '1'; }catch(_){ return false; } })()};
   const ov = simOverlay(); ov.hidden = false; document.documentElement.classList.add('sim-aberto');
+  if(opts.ja){ simComecar(simIndices(sim, simEst.parte)); return; }
   simRender();
 }
 function simFechar(){
@@ -22590,7 +22616,7 @@ function simClique(ev){
   if(t.closest('[data-sim-sair]')){ simSair(); return; }
   if(t.closest('[data-sim-papel]')){ const disc = e.sim.disc; simSair(); setTimeout(() => { if(window.avAbrirSimPDF) window.avAbrirSimPDF(disc); }, 250); return; }
   const pa = t.closest('[data-sim-parte]'); if(pa){ e.parte = pa.dataset.simParte; simRender(); return; }
-  const tp = t.closest('[data-sim-tempo]'); if(tp){ e.comTempo = tp.dataset.simTempo === '1'; simRender(); return; }
+  const tp = t.closest('[data-sim-tempo]'); if(tp){ e.comTempo = tp.dataset.simTempo === '1'; try{ localStorage.setItem('av-sim-tempo', e.comTempo ? '1' : '0'); }catch(_){} simRender(); return; }
   if(t.closest('[data-sim-apoio]')){ simSair(); setTimeout(() => { const b = document.createElement('button'); b.setAttribute('data-apoio', ''); b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); }, 250); return; }
   if(t.closest('[data-sim-start]')){ if(e.parte === 'prova' && !window.avApoiador){ simRender(); return; } simComecar(simIndices(e.sim, e.parte)); return; }
   const op = t.closest('[data-sim-op]'); if(op && !op.disabled){ simResponder(+op.dataset.simOp); return; }
@@ -22604,7 +22630,7 @@ function simClique(ev){
 }
 document.addEventListener('click', ev=>{
   const a = ev.target.closest('[data-sim-abrir]'); if(!a) return;
-  ev.preventDefault(); simAbrir(a.dataset.simAbrir, {push:true, parte:a.dataset.simParteIni});
+  ev.preventDefault(); simAbrir(a.dataset.simAbrir, {push:true, parte:a.dataset.simParteIni, ja:'simJa' in a.dataset});
 });
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-dom-reforcar]'); if(!b) return;

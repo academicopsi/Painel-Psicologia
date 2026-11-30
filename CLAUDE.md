@@ -30,6 +30,11 @@ Erros (✗) precisam ser corrigidos. Avisos (!) pedem leitura humana.
 - Resposta cientificamente errada não vira certa por conter as palavras esperadas. Erros conceituais conhecidos ficam na lista `ERROS` do AVA. Ao criar conteúdo de um tema novo, inclua ali os erros típicos desse tema, com a explicação do conceito. Com um erro detectado, nenhum critério aparece como presente.
 - No Conversor de linguagem científica, cada frase nova precisa do seu núcleo em `CONV_NUCLEO` (mesma ordem de `FRASES`), e a sugestão precisa manter toda a informação da frase original.
 
+## N1 e N2 (a partir do 3º semestre)
+- Todo conteúdo novo (resumo, parte de simulado, exercício, discursiva) é marcado com a prova a que pertence: N1, N2 ou as duas.
+- Cada disciplina tem questões de simulado das duas provas, para que a separação seja igual em todas. Sem isso, não se mostra N1/N2 em nenhuma.
+- O simulado abre por "Começar" (rodada curta pelo que a pessoa mais erra); escolher tema fica recolhido. Não acrescentar botões ao card.
+
 ## Resumos (cards)
 - Cada card é um tema: o tema vai no título, e os resumos daquele tema aparecem dentro dele, um por linha numerada (01, 02…), como em "DNA e tradução". Vale para todas as disciplinas, inclusive cards com um resumo só.
 - Os resumos de um tema podem vir de arquivos diferentes (`itens: [[id, aba], …]`); os nomes das linhas podem ser ajustados com `nomes`.
