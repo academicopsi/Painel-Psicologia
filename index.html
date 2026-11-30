@@ -1525,6 +1525,16 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .dp-bar{grid-column:1 / -1; height:6px; background:var(--paper-alt); border-radius:999px; overflow:hidden;}
   .dp-bar i{display:block; height:100%; background:var(--petrol); border-radius:999px;}
   .dp-section{margin:0 0 34px;}
+  .dp-outra{border:1px dashed var(--rule); border-radius:6px; margin:0 0 18px; background:transparent;}
+  .dp-outra > summary{list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:16px 18px 16px 44px; position:relative;}
+  .dp-outra > summary::-webkit-details-marker{display:none;}
+  .dp-outra > summary::before{content:'›'; position:absolute; left:20px; top:13px; font-size:22px; color:var(--ink-soft); transition:transform .2s;}
+  .dp-outra[open] > summary::before{transform:rotate(90deg);}
+  .dp-outra-t{font-family:var(--serif, Georgia, serif); font-size:18px; font-weight:600; color:var(--ink);}
+  .dp-outra-s{font-size:13px; color:var(--ink-soft);}
+  .dp-outra-corpo{padding:0 18px 18px;}
+  .dp-outra .dp-tiles-res{grid-template-columns:1fr;}
+  .dp-outra-corpo .dp-subh:first-child{margin-top:0;}
 
   .rt-box{background:var(--paper); border:1px solid var(--rule); border-radius:var(--radius); overflow:hidden; scroll-margin-top:calc(var(--nav-h) + 16px);}
   .rt-sum{display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 12px; list-style:none; cursor:pointer; padding:16px 18px;}
@@ -5925,6 +5935,7 @@ const TASKS = [
      {url:'https://...'}                   qualquer link externo
    --------------------------------------------------------------------- */
 const UPDATES = [
+  {date: '2026-11-30', disc: 'Geral', desc: 'Disciplinas separadas em N1 e N2: a página mostra a matéria da prova da vez, e a outra fica recolhida no fim. Neuro e Experimental ganharam simulado da N1 e da N2.', link: {url:'#disciplinas'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Resumos organizados por tema: cada card mostra o tema e, dentro dele, os resumos numerados.', link: {url:'#resumos'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'Minha área reorganizada: Seu desempenho no Progresso e as configurações (modo escuro, Psiu, sair) direto na aba Conta.', link: {url:'#minha-area'}},
   {date: '2026-11-29', disc: 'Geral', desc: 'O domínio por assunto agora junta temas com poucas questões e nomes diferentes do mesmo assunto, para classificar mais rápido.', link: {url:'#modo-prova'}},
@@ -7202,7 +7213,7 @@ SIM_JOGO.push({
 SIM_JOGO.push({
   id: 'experimental-n2',
   disc: '04',
-  titulo: 'Simulado N2: seleção pelas consequências e condicionamento respondente',
+  titulo: 'Simulado de Psicologia Experimental: respondente, operante e reforçamento',
   desc: 'Seleção pelas consequências, condicionamento respondente, operante e reforçamento, reforçadores, operações motivadoras, extinção e superstição. Escolha um tema ou faça tudo.',
   partes: [{k:'selecao', t:'Seleção pelas consequências', n:15}, {k:'respondente', t:'Condicionamento respondente', n:14}, {k:'casos', t:'Respondente: casos', n:8}, {k:'operante', t:'Operante e reforçamento', n:11}, {k:'reforcadores', t:'Reforçadores e operações motivadoras', n:10}, {k:'extincao', t:'Extinção e superstição', n:6}],
   questoes: [
@@ -8005,7 +8016,7 @@ SIM_JOGO.push({
 SIM_JOGO.push({
   id: 'neuro-n2',
   disc: '02',
-  titulo: 'Simulado N2: medula, SNA, nervos cranianos e encéfalo',
+  titulo: 'Simulado de Neuroanatomia: medula, SNA, nervos cranianos e encéfalo',
   desc: 'Medula e meninges, sistema nervoso autônomo, nervos cranianos, organização do sistema nervoso e sinapses, lobos e estruturas do encéfalo, e casos clínicos comentados. Escolha um tema ou faça tudo.',
   partes: [{k:'medula', t:'Medula: estrutura', n:8}, {k:'vias', t:'Vias da medula e meninges', n:8}, {k:'sna', t:'SNA: funções e respostas', n:10}, {k:'sna-anat', t:'SNA: anatomia', n:7}, {k:'nervos1', t:'Nervos cranianos I a VI', n:11}, {k:'nervos2', t:'Nervos cranianos VII a XII', n:7}, {k:'org', t:'Organização do sistema nervoso', n:7}, {k:'sinapses', t:'Neurônios e sinapses', n:8}, {k:'cortex', t:'Lobos e córtex', n:13}, {k:'profundas', t:'Estruturas profundas', n:14}, {k:'casos', t:'Casos clínicos', n:14}],
   questoes: [
@@ -21384,6 +21395,38 @@ function renderModoProva(){
     <div class="mp-grid">${ps.slice(0,4).map(modoProvaCard).join('')}</div>`;
 }
 
+// ---------- N1 e N2 ----------
+// No 2º semestre, o que não está marcado aqui é matéria da N2. 'ambas' aparece nas duas.
+const PROVA_DE = {
+  resumo: {'#resumo-experimental':'N1', 'https://neuroanatomia.netlify.app/':'N1', '#resumo-medula-sna~4':'ambas'},
+  resumoItens: {'#resumo-experimental~2':['N1', 'N2']},
+  sim: {'experimental-n2':{selecao:'N1', respondente:'N1', casos:'N1'}, 'neuro-n2':{cortex:'N1', profundas:'N1', casos:'ambas'}},
+  tool: {'Mitose ou Meiose?':'N1', 'Classifique a Gametogênese':'N1', 'Reforço ou Punição?':'N1', 'Identifique o Paradigma':'N1',
+    'Conversor para Linguagem Científica':'N1', 'Monte o Experimento':'N1', 'Ordene o Método Científico':'N1', 'Básica ou Aplicada?':'N1', 'Qual Nível de Seleção?':'N1',
+    'Qual Conceito da Análise do Comportamento?':'ambas', 'Mapa do Cérebro':'N1', 'Qual Estrutura? (Funções do Encéfalo)':'N1', 'Localize a Lesão':'ambas',
+    'Padrão Esperado ou Sinal de Atenção?':'N1', 'Qual Estágio Psicossocial? (Erikson)':'N1', 'Qual Teoria do Envelhecimento?':'N1', 'Cinco Estágios Diante da Morte (Kübler-Ross)':'N1',
+    'Citação × referência':'ambas', 'Citações':'ambas', 'Referências':'ambas', 'Como montar um gráfico':'ambas'}
+};
+const discSem2 = n => DISC[2] && DISC[2].some(x => x.n === n);
+// a prova "da vez": a N1 até o dia dela; depois, a N2
+function provaAtual(d){
+  if(!discSem2(d.n)) return null;
+  const n1 = tarefasDaDisc(d).find(t => /^Prova N1$/i.test(t.tarefa));
+  return n1 && diasAte(n1.prazo) >= 0 ? 'N1' : 'N2';
+}
+const provaTool = t => { const m = PROVA_DE.tool; if(m[t.titulo]) return m[t.titulo]; const k = Object.keys(m).find(x => t.titulo.startsWith(x)); return k ? m[k] : 'N2'; };
+const provaParte = (sim, k) => k === 'prova' ? 'ambas' : ((PROVA_DE.sim[sim.id] || {})[k] || 'N2');
+const provaCabe = (p, alvo) => p === 'ambas' || p === alvo;
+// itens de um card de resumo que são de uma prova (null: o card não tem itens dessa prova)
+function resumoDaProva(r, alvo){
+  const pi = PROVA_DE.resumoItens[r.link];
+  if(pi){ const its = studyItens(r).filter((_, i) => provaCabe(pi[i] || 'N2', alvo)); return its.length ? its : null; }
+  return provaCabe(PROVA_DE.resumo[r.link] || 'N2', alvo) ? true : null;
+}
+const simTemProva = (sim, alvo) => (sim.partes || []).some(p => p.k !== 'prova' && !p.sorteio && provaCabe(provaParte(sim, p.k), alvo));
+const simNProva = (sim, alvo) => (sim.partes || []).filter(p => p.k !== 'prova' && !p.sorteio && provaCabe(provaParte(sim, p.k), alvo)).reduce((n, p) => n + p.n, 0);
+const simDividido = sim => discSem2(sim.disc) && simTemProva(sim, 'N1') && simNProva(sim, 'N1') < simN(sim);
+
 // ---------- Página da disciplina ----------
 function continuarHTML(d){
   const u = ultimoLer()[d.n]; if(!u) return '';
@@ -21403,6 +21446,16 @@ function renderDiscPage(d){
   const el = document.getElementById('discPage');
   el.dataset.d = d.n;
   const prova = provasProximas(7, true).find(p => p.discs.some(x=>x.n===d.n));
+  // N1 e N2: a página mostra a matéria da prova da vez; a outra fica recolhida no fim
+  const alvo = provaAtual(d), outra = alvo === 'N1' ? 'N2' : 'N1';
+  let outroRes = [], outroEx = [];
+  if(alvo){
+    const r0 = c.resumos, e0 = c.exercicios;
+    c.resumos = r0.filter(r => resumoDaProva(r, alvo));
+    outroRes = r0.filter(r => resumoDaProva(r, outra) && (PROVA_DE.resumoItens[r.link] || (PROVA_DE.resumo[r.link] || 'N2') === outra));
+    c.exercicios = e0.filter(t => provaCabe(provaTool(t), alvo));
+    outroEx = e0.filter(t => provaTool(t) === outra);
+  }
   const resumosFeitos = c.resumos.filter(r=>progStudyDone(r.link)).length;
   const exFeitos = c.exercicios.filter(t=>progTool(t.id).t > 0).length;
   const mesCurto = iso => new Date(iso+'T00:00:00').toLocaleDateString('pt-BR', {month:'short'}).replace('.', '');
@@ -21435,6 +21488,29 @@ function renderDiscPage(d){
     ${corpo}
   </section>`;
 
+  const exTile = t => { const p = progTool(t.id); return `
+      <button class="dp-tile dp-ex${p.t ? ' done' : ''}" data-tool-go="${t.id}">
+        <span class="tool-tipo ${t.tipo}">${t.tipo === 'quiz' ? 'Quiz' : 'Interativo'}</span>
+        <div class="dp-tile-title">${escHTML(t.titulo)}</div>
+        <div class="dp-tile-sub">${p.t ? `✓ ${p.a} ${p.a===1?'acerto':'acertos'} em ${p.t}` : 'Praticar →'}</div>
+      </button>`; };
+  const resumoTile = (r, its) => { const done = progStudyDone(r.link); const interno = r.link.startsWith('#'); its = its || studyItens(r);
+      if(r.externos) return `
+      <div class="dp-tile dp-resumo dp-resumo-largo${done ? ' done' : ''}">
+        <div class="dp-tile-link"><div class="dp-tile-title">${escHTML(r.titulo)}</div><div class="nota-fora">abrem em outro site</div></div>
+        <div class="study-temas dp-temas study-ext">${r.externos.map(x => `<a class="study-tema" href="${x.l}" target="_blank" rel="noopener"><span><b>${escHTML(x.t)}</b><small>${escHTML(x.d)}</small></span></a>`).join('')}</div>
+        <button class="dp-check" data-study-toggle="${r.link}" aria-pressed="${done}" title="${done ? 'Desmarcar' : 'Marcar como estudado'}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
+      </div>`;
+      return `
+      <div class="dp-tile dp-resumo${done ? ' done' : ''}${its.length ? ' dp-resumo-largo' : ''}">
+        <a class="dp-tile-link" href="${r.link}"${interno ? '' : ' target="_blank" rel="noopener"'}>
+          <div class="dp-tile-title">${escHTML(r.titulo)}</div>
+          ${its.length ? '' : `<div class="dp-tile-sub">${escHTML(r.subtitulo || 'Material de estudo')}${interno ? '' : ' ↗'}</div>`}
+          ${interno ? '' : '<div class="nota-fora">abre em outro site</div>'}
+        </a>
+        ${its.length ? `<div class="study-temas dp-temas">${its.map(x => `<button class="study-tema" data-resumo-cap="${x.r}|${x.i}">${escHTML(x.t)}</button>`).join('')}</div>` : ''}
+        <button class="dp-check" data-study-toggle="${r.link}" aria-pressed="${done}" title="${done ? 'Desmarcar' : 'Marcar como estudado'}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
+      </div>`; };
   const secPrazos = c.prazos.length ? sec('dpPrazos', 'Próximos prazos', `<span class="dp-sec-links"><button class="link-btn" data-ics="${d.n}">Adicionar à agenda</button><button class="link-btn" data-page-go="viewPrazos" data-target-go="calendario">Ver no calendário</button></span>`,
     `<div class="dp-tiles dp-tiles-prazo">${c.prazos.map(t=>{ const dd = diasAte(t.prazo); return `
       <div class="dp-tile dp-prazo${dd<=3?' urgente':''}">
@@ -21448,7 +21524,18 @@ function renderDiscPage(d){
   const secRoteiro = roteiros.length ? sec('dpRoteiro', 'Estudo dirigido', `${rtFeitas(roteiros[0])}/${roteiros[0].questoes.length} questões conferidas`,
     roteiros.map(roteiroHTML).join('')) : '';
 
-  const secSim = simulados.length ? sec('dpSimulado', 'Simulado', '', simulados.map(simHTMLCard).join('')) : '';
+  const simAqui = alvo ? simulados.filter(x => !simDividido(x) || simTemProva(x, alvo)) : simulados;
+  const simOutra = alvo ? simulados.filter(x => simDividido(x) && simTemProva(x, outra)) : [];
+  const secSim = simAqui.length ? sec('dpSimulado', 'Simulado', '', simAqui.map(x => simHTMLCard(x, alvo)).join('')) : '';
+  const nOutroSim = simOutra.reduce((n, x) => n + simNProva(x, outra), 0);
+  const secOutra = (outroRes.length || outroEx.length || simOutra.length) ? `<details class="dp-outra" id="dpOutra">
+    <summary><span class="dp-outra-t">Matéria da ${outra}</span><span class="dp-outra-s">${[outroRes.length ? `${outroRes.length} ${outroRes.length === 1 ? 'resumo' : 'resumos'}` : '', outroEx.length ? `${outroEx.length} ${outroEx.length === 1 ? 'exercício' : 'exercícios'}` : '', nOutroSim ? `${nOutroSim} questões de simulado` : ''].filter(Boolean).join(' · ')}</span></summary>
+    <div class="dp-outra-corpo">
+      ${outroRes.length ? `<h3 class="dp-subh">Resumos</h3><div class="dp-tiles dp-tiles-res">${outroRes.map(r => resumoTile(r, Array.isArray(resumoDaProva(r, outra)) ? resumoDaProva(r, outra) : null)).join('')}</div>` : ''}
+      ${outroEx.length ? `<h3 class="dp-subh">Exercícios</h3><div class="dp-tiles">${outroEx.map(exTile).join('')}</div>` : ''}
+      ${simOutra.length ? `<h3 class="dp-subh">Simulado</h3>${simOutra.map(x => simHTMLCard(x, outra, true)).join('')}` : ''}
+    </div>
+  </details>` : '';
   const nDs = window.avDiscursivaContar ? window.avDiscursivaContar(d.n) : 0;
   const secDs = nDs ? sec('dpDiscursiva', 'Treino de discursiva', `${nDs} perguntas`, `<button class="dp-continue ds-cta" data-ds-disc="${d.n}"><span class="dp-cont-lbl">Treino sorteado</span><span class="dp-cont-t">Integradoras e estudos de caso, corrigidos por critérios</span><span class="dp-cont-go">Começar →</span></button><button class="ds-mais" data-ds-menu="${d.n}">Escolher uma pergunta específica</button>`) : '';
 
@@ -21456,32 +21543,11 @@ function renderDiscPage(d){
   const secGuia = temGuia ? sec('dpGuia', 'Relatório do projeto', '', montadorHTML() + exemplosHTML()) : '';
 
   const secResumos = c.resumos.length ? sec('dpResumos', 'Resumos', `${resumosFeitos}/${c.resumos.length} estudados`,
-    `<div class="dp-tiles">${c.resumos.map(r=>{ const done = progStudyDone(r.link); const interno = r.link.startsWith('#');
-      if(r.externos) return `
-      <div class="dp-tile dp-resumo dp-resumo-largo${done ? ' done' : ''}">
-        <div class="dp-tile-link"><div class="dp-tile-title">${escHTML(r.titulo)}</div><div class="nota-fora">abrem em outro site</div></div>
-        <div class="study-temas dp-temas study-ext">${r.externos.map(x => `<a class="study-tema" href="${x.l}" target="_blank" rel="noopener"><span><b>${escHTML(x.t)}</b><small>${escHTML(x.d)}</small></span></a>`).join('')}</div>
-        <button class="dp-check" data-study-toggle="${r.link}" aria-pressed="${done}" title="${done ? 'Desmarcar' : 'Marcar como estudado'}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
-      </div>`;
-      return `
-      <div class="dp-tile dp-resumo${done ? ' done' : ''}${studyItens(r).length ? ' dp-resumo-largo' : ''}">
-        <a class="dp-tile-link" href="${r.link}"${interno ? '' : ' target="_blank" rel="noopener"'}>
-          <div class="dp-tile-title">${escHTML(r.titulo)}</div>
-          ${studyItens(r).length ? '' : `<div class="dp-tile-sub">${escHTML(r.subtitulo || 'Material de estudo')}${interno ? '' : ' ↗'}</div>`}
-          ${interno ? '' : '<div class="nota-fora">abre em outro site</div>'}
-        </a>
-        ${studyItens(r).length ? `<div class="study-temas dp-temas">${studyItens(r).map(x => `<button class="study-tema" data-resumo-cap="${x.r}|${x.i}">${escHTML(x.t)}</button>`).join('')}</div>` : ''}
-        <button class="dp-check" data-study-toggle="${r.link}" aria-pressed="${done}" title="${done ? 'Desmarcar' : 'Marcar como estudado'}">${done ? '✓ Estudado' : 'Marcar como estudado'}</button>
-      </div>`; }).join('')}</div>`) : '';
+    `<div class="dp-tiles">${c.resumos.map(r => resumoTile(r, alvo && Array.isArray(resumoDaProva(r, alvo)) ? resumoDaProva(r, alvo) : null)).join('')}</div>`) : '';
 
   const secEx = c.exercicios.length ? sec('dpPratica', 'Exercícios', `${exFeitos}/${c.exercicios.length} praticados`,
     ['quiz','interativo'].map(tp=>{ const lista = c.exercicios.filter(t=> tp === 'quiz' ? t.tipo === 'quiz' : t.tipo !== 'quiz'); if(!lista.length) return ''; return `<h3 class="dp-subh">${tp === 'quiz' ? 'Quizzes <span>perguntas rápidas</span>' : 'Interativos <span>mapas, cortes e painéis para explorar</span>'}</h3>
-    <div class="dp-tiles">${lista.map(t=>{ const p = progTool(t.id); return `
-      <button class="dp-tile dp-ex${p.t ? ' done' : ''}" data-tool-go="${t.id}">
-        <span class="tool-tipo ${t.tipo}">${t.tipo === 'quiz' ? 'Quiz' : 'Interativo'}</span>
-        <div class="dp-tile-title">${escHTML(t.titulo)}</div>
-        <div class="dp-tile-sub">${p.t ? `✓ ${p.a} ${p.a===1?'acerto':'acertos'} em ${p.t}` : 'Praticar →'}</div>
-      </button>`; }).join('')}</div>`; }).join('')) : '';
+    <div class="dp-tiles">${lista.map(exTile).join('')}</div>`; }).join('')) : '';
 
   const secVid = c.videos.length ? sec('dpVideos', 'Vídeos', c.videos.length,
     `<div class="dp-videos">${c.videos.map(v=>`<div class="dp-video"><div class="video-frame">${videoLiteHTML(v)}</div><div class="dp-row-title">${escHTML(v.titulo)}</div><a class="yt-fora" href="https://www.youtube.com/watch?v=${v.youtubeId}" target="_blank" rel="noopener">Abrir no YouTube ↗</a></div>`).join('')}</div>`) : '';
@@ -21515,7 +21581,7 @@ function renderDiscPage(d){
     </header>
     ${continuarHTML(d)}
     ${errAvisoDisc(d)}
-    ${secResumos}${(()=>{ const x = (window.avP1Secoes || {})[d.n]; return x ? sec('dpLab', x.titulo, x.meta || '', x.html()) : ''; })()}${secEx}${secSim}${secDs}${secRoteiro}${secExh}${secGuia}${secVid}${secGl}
+    ${secResumos}${(()=>{ const x = (window.avP1Secoes || {})[d.n]; return x ? sec('dpLab', x.titulo, x.meta || '', x.html()) : ''; })()}${secEx}${secSim}${secDs}${secOutra}${secRoteiro}${secExh}${secGuia}${secVid}${secGl}
     ${!(window.avP1Secoes || {})[d.n] && !temGuia && !temExh && !c.prazos.length && !c.resumos.length && !c.exercicios.length && !c.videos.length && !c.termos.length ? '<p class="dp-note">Por enquanto, esta disciplina só tem a pasta do Drive.</p>' : ''}
   `;
 }
@@ -22200,6 +22266,7 @@ var simPushou = false;
 function simN(sim){ const p = (sim.partes || []).find(x => x.k === 'prova'); return sim.questoes.length - (p ? p.n : 0); }
 function simTemas(sim){
   const out = [{k:'tudo', t:'Tudo', n:simN(sim)}];
+  if(simDividido(sim)) ['N2', 'N1'].forEach(a => out.push({k:a.toLowerCase(), t:'Matéria da ' + a, n:simNProva(sim, a)}));
   const fr = domFracos(sim); if(fr.length) out.push({k:'fracos', t:'Temas para reforçar', n:Math.min(15, fr.reduce((s, p) => s + p.n, 0))});
   (sim.partes || []).forEach(p=> out.push({k:p.k, t:p.t, n:p.n}));
   return out;
@@ -22216,12 +22283,25 @@ function simIndices(sim, parte){
     return out;
   }
   if(faixas[parte]) return faixas[parte];
+  if(parte === 'n1' || parte === 'n2'){ const alvo = parte.toUpperCase(); return (sim.partes || []).filter(p => p.k !== 'prova' && !p.sorteio && provaCabe(provaParte(sim, p.k), alvo)).flatMap(p => faixas[p.k] || []); }
   if(parte === 'fracos'){ const fr = domFracos(sim); if(fr.length) return embaralhar(fr.flatMap(p => faixas[p.k] || [])).slice(0, 15); }
   return sim.questoes.map((_, i)=>i).slice(0, simN(sim));
 }
 
-function simHTMLCard(sim){
+function simHTMLCard(sim, alvo, semProva){
   const r = simRec(sim.id);
+  if(alvo && simDividido(sim)){
+    const partes = sim.partes.filter(p => p.k !== 'prova' && !p.sorteio && provaCabe(provaParte(sim, p.k), alvo));
+    return `<div class="sim-card">
+    <div class="sim-card-top"><span class="sim-tag">Simulado da ${alvo}</span><span class="sim-n">${simNProva(sim, alvo)} questões</span></div>
+    <div class="sim-card-t">${escHTML(sim.titulo)}</div>
+    ${r ? `<div class="sim-card-rec">Seu melhor: <b>${r.pct}%</b> · ${r.pontos.toLocaleString('pt-BR')} pontos</div>` : ''}
+    <button class="btn btn-primary sim-go" data-sim-abrir="${sim.id}" data-sim-parte-ini="${alvo.toLowerCase()}">Começar simulado da ${alvo}</button>
+    <div class="sim-card-partes"><span class="sim-tp-rot">Ou treine por tema</span>
+      <div class="sim-tp-grade">${partes.map(p => `<button class="sim-tp" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><b>${escHTML(p.t)}</b><small>${p.n} questões${(nv => nv ? ` · <span class="nv nv-${nv}">${NIVEL_TX[nv]}</span>` : '')(domNivel(sim, p.k))}</small></button>`).join('')}</div>
+      ${sim.partes.filter(p => p.k === 'prova' && !semProva).map(p => `<button class="sim-tp sim-tp-prova" data-sim-abrir="${sim.id}" data-sim-parte-ini="${p.k}"><span class="sim-tp-selo" aria-hidden="true">★</span><span class="sim-tp-tx"><b>Estilo prova <em>apoiador</em></b><small>${p.n} questões no raciocínio usado pelos professores</small></span><i aria-hidden="true">›</i></button>`).join('')}
+    </div>`;
+  }
   return `<div class="sim-card">
     <div class="sim-card-top"><span class="sim-tag">Simulado</span><span class="sim-n">${simN(sim)} questões</span></div>
     <div class="sim-card-t">${escHTML(sim.titulo)}</div>
