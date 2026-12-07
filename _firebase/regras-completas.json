@@ -137,6 +137,9 @@
           "fim": {
             ".validate": "newData.isNumber() && newData.val() <= now"
           },
+          "d": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
           "$outro": {
             ".validate": false
           }
