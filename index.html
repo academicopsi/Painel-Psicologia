@@ -26844,7 +26844,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   window.avAbrirNotas = () => { maAba = 'notas'; switchPage('viewHoje'); setTimeout(() => { const c = document.getElementById('ntCard'); if(c) c.scrollIntoView({behavior:'smooth', block:'start'}); }, 250); };
   // sino do cabeçalho: Minha área já na aba Conta, rolando até Notificações
   window.avAbrirNotificacoes = () => { maAba = 'conta'; switchPage('viewHoje'); setTimeout(() => { const c = document.querySelector('.ma-push'); if(c) c.scrollIntoView({behavior:'smooth', block:'start'}); }, 250); };
-  document.addEventListener('click', e => { if(e.target.closest('#pushSinoBtn')){ e.preventDefault(); window.avAbrirNotificacoes(); } });
+  document.addEventListener('click', e => { if(e.target.closest('#pushSinoBtn')){ e.preventDefault(); if(!(window.avPushConviteMostrar && window.avPushConviteMostrar())) window.avAbrirNotificacoes(); } });
   document.addEventListener('click', e => { if(e.target.closest('[data-rg-calc]')){ e.preventDefault(); window.avAbrirNotas(); } });
   // itens do menu "Sua conta": abrem a Minha área já na aba certa
   document.addEventListener('click', e => {
@@ -28252,6 +28252,15 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     }
   }
   function mostrar(){ variante(false); fundo.hidden = false; }
+  // toque no sino: abre o convite na hora, mesmo dentro do intervalo de 20 dias
+  // (a regra de 20 dias vale para aparecer sozinho; pedir para ver é escolha do usuário)
+  window.avPushConviteMostrar = () => {
+    if(!fundo.hidden) return false;
+    if([...document.querySelectorAll('.conta-fundo')].some(x => x !== fundo && !x.hidden)) return false;
+    const st = window.avPushEstado && window.avPushEstado();
+    if(!st || !st.suporte || st.ativo) return false;
+    mostrar(); return true;
+  };
   async function fechar(acao){
     fundo.hidden = true; fechado = true;
     if(acao && window.avPushConviteSalvar){ try{ await window.avPushConviteSalvar(acao); }catch(_){} }
