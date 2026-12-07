@@ -2066,7 +2066,6 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
     #top{padding-top:16px;}
     .hero{gap:12px; padding-bottom:28px;}
     .hero-text{background:var(--petrol-dark); color:#fff; border-radius:6px; padding:24px 20px 18px; position:relative; overflow:hidden;}
-    .hero-text::after{content:""; position:absolute; right:-70px; top:-70px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.10), transparent 70%); pointer-events:none;}
     body.dark .hero-text{background:#183634;}
     .hero h1{color:#fff; font-size:30px; margin:0 0 10px;}
     .hero h1 .hl{color:#CFE3C9;}
@@ -3502,31 +3501,24 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   /* tópico aberto */
   .mu-post-x{font-size:16px; line-height:1.65; overflow-wrap:anywhere;}
   .mu-post-x a, .mu-r-x a, .mu-card-x a, .mu-melhor-x a, .mu-den-txt a{color:var(--petrol-dark); text-decoration:underline; overflow-wrap:anywhere;}
-  .vit{margin-bottom:16px; padding:12px 14px 10px;}
-  .vit-cab{display:flex; align-items:flex-start; gap:10px; margin-bottom:8px;}
-  .vit .drive-badge{width:36px; height:36px;}
-  .vit .drive-badge svg{width:18px; height:18px;}
-  .vit-linha{display:flex; align-items:center; gap:8px;}
-  .vit-linha .vit-eb{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .vit-linha .vit-novo{margin-top:0;}
-  .vit-linha .vit-todos{padding:0;}
-  .vit-cab > div{flex:1; min-width:0;}
-  .vit-eb{display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}
-  .vit-cab h2{font-family:var(--serif); font-size:19px; line-height:1.2; margin:1px 0 0;}
-  .vit-novo{flex:none; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:linear-gradient(160deg, #C98F45, #A8702F); border-radius:999px; padding:2px 8px; margin-top:4px;}
+  .vit{margin-bottom:16px;}
+  .vit .drive-head{align-items:center;}
+  .vit-eb-row{display:flex; align-items:center; gap:8px;}
+  .vit-novo{flex:none; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:linear-gradient(160deg, #C98F45, #A8702F); border-radius:999px; padding:2px 8px;}
   .vit-todos{flex:none; font:inherit; font-size:13px; font-weight:600; color:var(--petrol-dark); background:none; border:0; padding:6px 0; cursor:pointer;}
   .vit-todos:hover{text-decoration:underline;}
   .vit-lista{display:flex; flex-direction:column;}
-  .vit-item{display:flex; align-items:flex-start; gap:10px; width:100%; font:inherit; text-align:left; color:var(--ink); -webkit-appearance:none; appearance:none; background:none; border:0; border-top:1px solid var(--rule); padding:9px 2px; cursor:pointer;}
+  .vit-item{display:flex; align-items:center; gap:10px; width:100%; font:inherit; text-align:left; color:var(--ink); -webkit-appearance:none; appearance:none; background:none; border:0; border-top:1px solid var(--rule); padding:9px 2px; cursor:pointer;}
   .vit-item:first-child{border-top:0; padding-top:2px;}
-  .vit-dot{flex:none; width:9px; height:9px; margin-top:6px; border-radius:50%; background:var(--c, var(--petrol));}
-  .vit-tx{flex:1; min-width:0;}
-  .vit-tx b{display:block; font-family:var(--serif, Georgia, serif); font-size:16px; font-weight:600; line-height:1.35; color:var(--ink); overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
-  .vit-tx a{color:var(--ink); text-decoration:none;}
-  .vit-tx small{display:block; margin-top:2px; font-size:12.5px; color:var(--ink-soft);}
+  .vit-corpo{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .vit-rot{display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--petrol);}
+  .vit-dot{flex:none; width:9px; height:9px; border-radius:50%; background:var(--c, var(--petrol));}
+  .vit-corpo b{display:block; font-family:var(--serif, Georgia, serif); font-size:16px; font-weight:600; line-height:1.35; color:var(--ink); overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
+  .vit-corpo small{display:block; margin-top:2px; font-size:12.5px; color:var(--ink-soft);}
   .vit-go{flex:none; font-size:18px; color:var(--ink-faint); line-height:1.2;}
   .vit-vazio{margin:2px 0 12px; font-size:14px; line-height:1.55; color:var(--ink-soft);}
-  .vit .card-drive{width:100%; margin-top:10px;}
+  .vit .card-drive{width:auto; margin-top:16px;}
+  .vit .mu-esqueleto i{height:72px; border-radius:8px;}
   .mu-vistas{margin-top:18px;}
   .mu-vistas-l{list-style:none; margin:0; padding:0;}
   .mu-vistas-l li{display:flex; align-items:center; gap:10px; padding:9px 2px; border-top:1px solid var(--rule);}
@@ -4448,7 +4440,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   </section>
 
   <section class="modo-prova" id="modoProva" hidden aria-label="Rumo à prova"></section>
-  <div id="vitrineCorredor"></div>
+  <div id="vitrineCorredor"><section class="drive-block vit"><div class="section-title"><div class="drive-head"><span class="drive-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div class="st-text"><div class="vit-eb-row"><span class="num">Corredor da turma</span></div><h2>No corredor agora</h2></div></div><button class="vit-todos" data-vit-lista>Ver todos <span aria-hidden="true">→</span></button></div><div class="mu-esqueleto"><i></i><i></i><i></i></div></section></div>
 
   
 
@@ -27946,17 +27938,27 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   const _sp = window.switchPage;
   if(typeof _sp === 'function'){ window.switchPage = switchPage = function(id, o){ const r = _sp.apply(this, arguments); document.getElementById('muralBtn')?.classList.toggle('on', id === 'viewMural'); if(id === 'viewMural'){ if(!window.avMuralDestino && vista !== 'lista'){ vista = 'lista'; aba = 'topicos'; } marcarVisto(); if(estado === 'pronto') carregar(); else { estado = 'nada'; render(); } } if(id === 'top' && window.avRenderVitrine) window.avRenderVitrine(); return r; }; }
   // ---------- vitrine do corredor na página inicial ----------
+  const VIT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+  const VIT_DISCS = (() => { try{ return [...(DISC[1] || []), ...(DISC[2] || [])].map(d => d.name); }catch(_){ return []; } })();
+  function vitCabHTML(novos, total){
+    return `<div class="section-title"><div class="drive-head"><span class="drive-badge">${VIT_SVG}</span><div class="st-text"><div class="vit-eb-row"><span class="num">Corredor da turma</span>${novos ? `<span class="vit-novo">${novos} ${novos === 1 ? 'novo' : 'novos'}</span>` : ''}</div><h2>No corredor agora${total == null ? '' : `<span class="count">(${total})</span>`}</h2></div></div><button class="vit-todos" data-vit-lista>Ver todos <span aria-hidden="true">→</span></button></div>`;
+  }
+  function vitRotulo(p){
+    const t = titulo(p), m = t.match(/\s[—–-]\s*([^—–-]+)$/);
+    if(m){ const d = VIT_DISCS.find(n => n.toLowerCase() === m[1].trim().toLowerCase()); if(d) return {rot: d, tit: t.slice(0, m.index).trim()}; }
+    return {rot: catDe(p.cat)[1], tit: t};
+  }
   function vitrineHTML(){
-    const eu = EU(); if(!eu || !eu.liberado) return '';
-    if(estado !== 'pronto'){ if(estado === 'nada') carregar(); return `<section class="hj-card vit"><div class="vit-cab"><span class="drive-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><div class="vit-linha"><span class="vit-eb">Corredor da turma</span></div><h2>No corredor agora</h2></div></div><div class="mu-esqueleto"><i></i><i></i><i></i></div></section>`; }
+    const eu = EU(); if(eu && !eu.liberado) return '';
+    if(estado !== 'pronto'){ if(estado === 'nada' && eu) carregar(); return `<section class="drive-block vit">${vitCabHTML(0, null)}<div class="mu-esqueleto"><i></i><i></i><i></i></div></section>`; }
     const bloqueado = !!C.bloq[eu.uid];
     const todos = Object.entries(C.posts).filter(([, p]) => p && p.texto).sort((a, b) => ultimaEm(b[0], b[1]) - ultimaEm(a[0], a[1]));
     let visto = 0; try{ visto = +(localStorage.getItem(VISTO) || 0); }catch(_){}
     const novos = todos.filter(([id, p]) => ultimaEm(id, p) > visto).length;
-    const cab = `<div class="vit-cab"><span class="drive-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><div class="vit-linha"><span class="vit-eb">Corredor da turma</span>${novos ? `<span class="vit-novo">${novos} ${novos === 1 ? 'novo' : 'novos'}</span>` : ''}<button class="vit-todos" data-vit-lista>Ver todos <span aria-hidden="true">→</span></button></div><h2>No corredor agora</h2></div></div>`;
+    const cab = vitCabHTML(novos, todos.length);
     const novoBtn = bloqueado ? '' : '<button class="card-drive" data-vit-novo>Abrir um tópico</button>';
-    if(!todos.length) return `<section class="hj-card vit">${cab}<p class="vit-vazio">O corredor está esperando o primeiro tópico. Uma dúvida da prova, um material que ajudou ou um aviso.</p>${novoBtn}</section>`;
-    return `<section class="hj-card vit">${cab}<div class="vit-lista">${todos.slice(0, 3).map(([id, p]) => { const r = respostas(id).length, c = catDe(p.cat); return `<button class="vit-item" data-vit-ver="${id}"><span class="vit-dot" style="--c:${c[2]}"></span><span class="vit-tx"><b>${esc(titulo(p))}</b><small>${esc(nomeDe(p.uid, p.nome))} · ${quando(ultimaEm(id, p))} · ${r ? r + (r === 1 ? ' resposta' : ' respostas') : 'sem resposta ainda'}</small></span><span class="vit-go" aria-hidden="true">›</span></button>`; }).join('')}</div>${novoBtn}</section>`;
+    if(!todos.length) return `<section class="drive-block vit">${cab}<p class="vit-vazio">O corredor está esperando o primeiro tópico. Uma dúvida da prova, um material que ajudou ou um aviso.</p>${novoBtn}</section>`;
+    return `<section class="drive-block vit">${cab}<div class="vit-lista">${todos.slice(0, 3).map(([id, p]) => { const r = respostas(id).length, c = catDe(p.cat), v = vitRotulo(p); return `<button class="vit-item" data-vit-ver="${id}"><span class="vit-corpo"><span class="vit-rot"><span class="vit-dot" style="--c:${c[2]}"></span>${esc(v.rot)}</span><b>${esc(v.tit)}</b><small>${esc(nomeDe(p.uid, p.nome))} · ${quando(ultimaEm(id, p))} · ${r ? r + (r === 1 ? ' resposta' : ' respostas') : 'sem resposta ainda'}</small></span><span class="vit-go" aria-hidden="true">›</span></button>`; }).join('')}</div>${novoBtn}</section>`;
   }
   window.avRenderVitrine = () => { const el = document.getElementById('vitrineCorredor'); if(el) el.innerHTML = vitrineHTML(); };
   window.avMuralIr = v => {
