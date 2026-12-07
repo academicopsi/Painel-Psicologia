@@ -3589,22 +3589,6 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .mu-cat input:checked + span i{background:#fff;}
   .mu-cat input:focus-visible + span{outline:2px solid var(--c); outline-offset:2px;}
   .mu-form-pe{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px;}
-  .mu-anx{margin:12px 0 0;} .mu-anx img{display:block; width:100%; max-width:560px; border-radius:12px; border:1px solid var(--rule);}
-  .mu-anx figcaption{display:flex; align-items:center; gap:6px; margin-top:6px; font-size:12.5px; color:var(--ink-faint); overflow-wrap:anywhere;}
-  .mu-anx figcaption svg, .mu-anx-pdf svg{width:15px; height:15px; flex:none;}
-  .mu-anx-pdf{display:flex; align-items:center; gap:10px; margin:12px 0 0; padding:12px 14px; border:1px solid var(--rule); border-radius:12px; background:var(--paper-alt); color:var(--ink); text-decoration:none;}
-  .mu-anx-pdf span{display:flex; flex-direction:column; min-width:0;} .mu-anx-pdf b{overflow-wrap:anywhere;} .mu-anx-pdf small{color:var(--ink-faint);}
-  .mu-card-anx{display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; color:var(--ink-faint);} .mu-card-anx svg{width:13px; height:13px;}
-  .mu-anx-form{border-top:1px solid var(--rule); padding-top:12px; margin-top:4px;}
-  .mu-anx-btn{display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:13.5px; font-weight:600; color:var(--petrol); background:var(--petrol-soft); border:1px solid var(--petrol-line); border-radius:999px; padding:7px 12px; cursor:pointer;}
-  .mu-anx-btn svg{width:15px; height:15px;}
-  .mu-anx-info{display:block; margin-top:8px; font-size:12.5px; color:var(--ink-faint);}
-  .mu-anx-prev{display:flex; align-items:center; gap:10px; margin-top:10px; padding:8px; border:1px solid var(--rule); border-radius:12px; background:var(--paper-alt);}
-  .mu-anx-prev img{width:56px; height:56px; object-fit:cover; border-radius:8px; flex:none;}
-  .mu-anx-prev span{flex:1; min-width:0; font-size:13px; overflow-wrap:anywhere;} .mu-anx-prev small{display:block; color:var(--ink-faint);}
-  .mu-anx-remover{flex:none; font:inherit; font-size:12.5px; font-weight:600; color:var(--danger); background:none; border:0; cursor:pointer; padding:6px;}
-  .mu-barra-anx label{flex:none; width:38px; height:38px; border-radius:50%; border:1px solid var(--rule); background:var(--paper-alt); color:var(--ink-soft); display:grid; place-items:center; cursor:pointer;}
-  .mu-barra-anx label svg{width:18px; height:18px;}
   .mu-form-pe > span{display:flex; gap:8px;}
   .mu-form-pe small{font-size:12px; color:var(--ink-faint);}
   /* membros */
@@ -24921,7 +24905,6 @@ document.addEventListener('click', e=>{
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, checkActionCode, applyActionCode, signOut, updateProfile, GoogleAuthProvider, signInWithPopup, signInWithRedirect } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getDatabase, ref, get as _get, set as _set_db, remove as _remove, goOnline, goOffline } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-import { getStorage, ref as refStorage, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyDnLjcbrhVNQmSTcgY4jhyul3kUNs8v1lo",
@@ -24934,10 +24917,6 @@ const app = initializeApp({
 });
 const auth = getAuth(app); auth.languageCode = 'pt-BR';
 const db = getDatabase(app);
-const storage = getStorage(app);
-// anexos do corredor (só o administrador envia): o arquivo vai para o Storage e só o link fica no banco
-window.avAnexoEnviar = async (caminho, arquivo) => { const r = refStorage(storage, caminho); await uploadBytes(r, arquivo, {contentType: arquivo.type || undefined}); return await getDownloadURL(r); };
-window.avAnexoApagar = async url => { if(!url) return; try{ await deleteObject(refStorage(storage, url)); }catch(e){} };
 // Apoio vale 30 dias por Pix confirmado. Quem já era apoiador (valor antigo "true") conta 30 dias a partir de 20/11/2026.
 const APOIO_DIAS = 30, APOIO_LEGADO = new Date('2026-12-20T23:59:59-03:00').getTime(), APOIO_LEGADO_CONF = new Date('2026-11-20T23:59:59-03:00').getTime();
 function apoioAte(v){ if(v === true || v === 'true' || v === 1) return APOIO_LEGADO; return (v && typeof v === 'object' && +v.ate) || 0; }
@@ -27229,10 +27208,9 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
 // ===== Corredor da turma: comunidade com tópicos, respostas, curtidas, membros e perfis (só contas liberadas; tudo com nome) =====
 (function(){
   const LIM_TIT = 100, LIM_POST = 2000, LIM_COM = 1000;
-  const LIM_ANX = 10 * 1024 * 1024, ANX_TIPOS = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
   const CATS = [['duvidas','Dúvidas','#2F6F9F'], ['provas','Provas e trabalhos','#A3472F'], ['materiais','Materiais','#1F7A6E'], ['avisos','Avisos','#B7791F'], ['conversa','Conversa','#6B4E9B'], ['opiniao','Elogios e críticas','#8A6A2F']];
   const catDe = id => CATS.find(c => c[0] === id) || CATS[4];
-  let C = {posts:{}, curt:{}, com:{}, perfis:{}, bloq:{}, den:{}, fix:{}}, estado = 'nada', vista = 'lista', aba = 'topicos', reacAberto = null, notifVisto = 0, editando = null, editPid = null, filtro = 'todos', ordem = 'recentes', menuAberto = null, erro = '', rascunho = {titulo:'', cat:'', texto:''}, resposta = '', anexoNovo = null, anexoResp = null;
+  let C = {posts:{}, curt:{}, com:{}, perfis:{}, bloq:{}, den:{}, fix:{}}, estado = 'nada', vista = 'lista', aba = 'topicos', reacAberto = null, notifVisto = 0, editando = null, editPid = null, filtro = 'todos', ordem = 'recentes', menuAberto = null, erro = '', rascunho = {titulo:'', cat:'', texto:''}, resposta = '';
   const EU = () => window.avEu && window.avEu();
   // ---------- modo de teste (só para o administrador): tudo fica neste aparelho, nada vai para o Firebase ----------
   const TK = 'muTeste', TDB = 'muTesteDb';
@@ -27276,12 +27254,6 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     return iguais.length && n.length > 1 ? pr + n[n.length - 1].replace(/[^A-Za-zÀ-ÿ]/g, '') : pr; };
   const marcados = (t, autor) => Object.keys(C.perfis).filter(u => u !== autor && new RegExp('@' + apelido(u) + '(?![A-Za-zÀ-ÿ])').test(t || ''));
   const texto = (t, men) => esc(t).replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>').replace(/(^|[\s(>])@([A-Za-zÀ-ÿ]{2,})/g, (m, a, n) => { const u = (men || []).find(x => apelido(x) === n); return a + (u ? `<button class="mu-mencao" data-mu-perfil="${esc(u)}">@${n}</button>` : `<span class="mu-mencao">@${n}</span>`); });
-  const tamTxt = b => b < 1024 ? b + ' B' : b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
-  const validarAnx = f => { if(!f) return 'Escolha um arquivo.'; const okTipo = ANX_TIPOS.includes(f.type) || /\.(jpe?g|png|webp|pdf)$/i.test(f.name || ''); if(!okTipo) return 'Só imagem (JPG, PNG ou WebP) ou PDF.'; if(f.size > LIM_ANX) return 'O arquivo pode ter no máximo 10 MB.'; return ''; };
-  const anexoHTML = a => { if(!a || !a.url) return ''; const img = (a.tipo || '').indexOf('image/') === 0; return img ? `<figure class="mu-anx"><a href="${esc(a.url)}" target="_blank" rel="noopener"><img src="${esc(a.url)}" alt="${esc(a.nome || 'Anexo')}" loading="lazy"></a><figcaption>${ic('clipe')} ${esc(a.nome || 'Imagem')} · ${tamTxt(a.tam || 0)}</figcaption></figure>` : `<a class="mu-anx-pdf" href="${esc(a.url)}" target="_blank" rel="noopener">${ic('clipe')}<span><b>${esc(a.nome || 'Arquivo')}</b><small>PDF · ${tamTxt(a.tam || 0)} · Abrir</small></span></a>`; };
-  const anexoPrev = (a, alvo) => { if(!a) return ''; const tipo = a.file ? a.file.type : a.tipo || ''; const img = tipo.indexOf('image/') === 0; const tam = a.file ? a.file.size : a.tam || 0; const rot = tipo === 'application/pdf' ? 'PDF' : 'Imagem'; return `<div class="mu-anx-prev">${img ? `<img src="${esc(a.url)}" alt="">` : ''}<span><b>${esc(a.nome)}</b><small>${rot} · ${tamTxt(tam)}</small></span><button type="button" class="mu-anx-remover" data-mu-anx-remover="${alvo}">Remover</button></div>`; };
-  const enviarAnx = async (pasta, arq) => { if(!window.avAnexoEnviar) throw new Error('anexo indisponível'); const nome = Date.now().toString(36) + '-' + (arq.name || 'anexo').replace(/[^A-Za-z0-9._-]+/g, '_').slice(0, 80); const url = await window.avAnexoEnviar('mural/' + pasta + '/' + nome, arq); return {nome: (arq.name || 'anexo').slice(0, 120), tipo: arq.type || (/\.pdf$/i.test(arq.name || '') ? 'application/pdf' : 'image/jpeg'), tam: arq.size, url}; };
-  const apagarAnx = a => { if(a && a.url && window.avAnexoApagar) window.avAnexoApagar(a.url); };
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const quando = ts => { const d = (Date.now() - ts) / 1000; if(d < 60) return 'agora'; if(d < 3600) return Math.floor(d / 60) + ' min'; if(d < 86400) return Math.floor(d / 3600) + ' h'; if(d < 172800) return 'ontem'; if(d < 604800) return Math.floor(d / 86400) + ' dias'; return new Date(ts).toLocaleDateString('pt-BR', {day:'2-digit', month:'short'}).replace('.', ''); };
   const perfil = (uid, fb) => C.perfis[uid] || {nome: fb || 'Colega'};
@@ -27339,8 +27311,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     resp:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/>',
     sino:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
-    arroba:'<circle cx="12" cy="12" r="4" fill="none"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" fill="none"/>',
-    clipe:'<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>'
+    arroba:'<circle cx="12" cy="12" r="4" fill="none"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" fill="none"/>'
   };
   const ic = (k, f) => `<svg viewBox="0 0 24 24" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
   const tag = id => { const c = catDe(id); return `<span class="mu-tag" style="--c:${c[2]}">${esc(c[1])}</span>`; };
@@ -27468,7 +27439,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     const resumo = (p.texto || '').length > 200 ? p.texto.slice(0, 197).trim() + '…' : p.texto;
     const quem = [...new Set(r.map(([, c]) => c.uid))].filter(u => u !== p.uid).slice(-3);
     return `<article class="mu-card${C.fix[id] ? ' fixo' : ''}" data-mu-ver="${id}" tabindex="0" style="--c:${catDe(p.cat)[2]}">
-      <div class="mu-card-top">${C.fix[id] ? `<span class="mu-fixo">${ic('pino')} Fixado</span>` : ''}${tag(p.cat)}${melhorDe(id) ? `<span class="mu-resolvida">${ic('certo')} Resolvida</span>` : ''}${p.anx ? `<span class="mu-card-anx">${ic('clipe')} Anexo</span>` : ''}${novo ? '<span class="mu-novo-b">Novo</span>' : ''}<span class="mu-card-quando">${quando(ultimaEm(id, p))}</span></div>
+      <div class="mu-card-top">${C.fix[id] ? `<span class="mu-fixo">${ic('pino')} Fixado</span>` : ''}${tag(p.cat)}${melhorDe(id) ? `<span class="mu-resolvida">${ic('certo')} Resolvida</span>` : ''}${novo ? '<span class="mu-novo-b">Novo</span>' : ''}<span class="mu-card-quando">${quando(ultimaEm(id, p))}</span></div>
       <h3 class="mu-card-t">${esc(titulo(p))}</h3>
       <p class="mu-card-x">${texto(resumo, p.men)}</p>
       <footer class="mu-card-pe">
@@ -27501,7 +27472,6 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         <header class="mu-autor-l">${avatar(eu.uid, eu.nome)}<div><b class="mu-nome">${esc(eu.nome)}</b><small>${ed ? 'Editando o seu tópico' : 'Publicando no Corredor da turma'}</small></div></header>
         <input class="mu-form-t" id="muTit" name="titulo" maxlength="${LIM_TIT}" placeholder="Título do tópico" value="${esc(rascunho.titulo)}" autocomplete="off" required aria-label="Título">
         <textarea class="mu-form-x" id="muTxt" name="texto" maxlength="${LIM_POST}" rows="6" placeholder="Escreva o que quer perguntar ou compartilhar com a turma… use @ para marcar colegas" required aria-label="Mensagem">${esc(rascunho.texto)}</textarea>
-        ${eu.admin && !emTeste() ? `<div class="mu-anx-form"><label class="mu-anx-btn">${ic('clipe')} Anexar imagem ou PDF<input type="file" data-mu-anx="topo" accept="image/jpeg,image/png,image/webp,application/pdf" hidden></label><span class="mu-anx-info">Só o administrador pode anexar. Imagem ou PDF, até 10 MB, um arquivo por tópico.</span>${anexoPrev(anexoNovo && anexoNovo.remover ? null : (anexoNovo || (ed && ed.anx ? ed.anx : null)), 'topo')}</div>` : ''}
         <div class="mu-form-cats"><span>Categoria</span><div class="mu-cats">${CATS.map(c => `<label class="mu-cat" style="--c:${c[2]}"><input type="radio" name="cat" value="${c[0]}"${rascunho.cat === c[0] ? ' checked' : ''} required><span><i></i>${esc(c[1])}</span></label>`).join('')}</div></div>
         <footer class="mu-form-pe"><small data-mu-cont>${rascunho.texto.length}/${LIM_POST}</small><span>${ed ? `<button type="button" class="btn btn-ghost" data-mu-ver="${editPid}">Cancelar</button><button class="btn btn-primary" type="submit">Salvar</button>` : '<button type="button" class="btn btn-ghost" data-mu-lista>Cancelar</button><button class="btn btn-primary" type="submit">Publicar</button>'}</span></footer>
       </form>`;
@@ -27518,7 +27488,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         <header class="mu-autor-l">${avatar(p.uid, p.nome, 'mu-av-l')}<div><button class="mu-nome" data-mu-perfil="${esc(p.uid)}">${esc(nomeDe(p.uid, p.nome))}</button>${selo(p.uid)}<small>${perfil(p.uid).sem ? perfil(p.uid).sem + 'º semestre · ' : ''}${quando(p.em)}</small></div>${maisBtn(id, p.uid, eu, true)}</header>
         <div class="mu-card-top">${tag(p.cat)}${mc ? `<span class="mu-resolvida">${ic('certo')} Resolvida</span>` : ''}</div>
         <h2 class="mu-post-t">${esc(titulo(p))}</h2>
-        <div class="mu-post-x">${texto(p.texto, p.men)}</div>${anexoHTML(p.anx)}${p.editado ? `<small class="mu-editado">Editado ${quando(p.editado)}</small>` : ''}
+        <div class="mu-post-x">${texto(p.texto, p.men)}</div>${p.editado ? `<small class="mu-editado">Editado ${quando(p.editado)}</small>` : ''}
         ${rs.length ? `<div class="mu-curt-l">${resumoReac(id, 'mu-reac-linha')}<button class="mu-link-quem" data-mu-quem="${id}">${esc(linhaReac)}</button></div>` : ''}
         <footer class="mu-post-pe">
           ${botaoReagir(id, eu, 'mu-acao-g')}
@@ -27532,11 +27502,11 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         ${r.map(([cid, c]) => { const alvo = id + '~' + cid;
           const ehMelhor = cid === mid, edit = editando === alvo;
           return `<div class="mu-r${ehMelhor ? ' mu-r-melhor' : ''}" id="mu-${id}-${cid}">${avatar(c.uid, c.nome)}<div class="mu-r-c">
-            <div class="mu-r-bolha"><div class="mu-r-cab"><button class="mu-nome" data-mu-perfil="${esc(c.uid)}">${esc(nomeDe(c.uid, c.nome))}</button>${selo(c.uid)}${c.uid === p.uid ? '<span class="mu-op">Autor</span>' : ''}${ehMelhor ? `<span class="mu-op mu-op-melhor">${ic('certo')} Melhor resposta</span>` : ''}</div>${edit ? `<form class="mu-r-edit" data-mu-salvar-com="${alvo}"><textarea name="t" maxlength="${LIM_COM}" rows="3" required>${esc(c.texto)}</textarea><span><button type="button" class="btn btn-ghost" data-mu-cancelar-ed>Cancelar</button><button class="btn btn-primary" type="submit">Salvar</button></span></form>` : `<div class="mu-r-x">${texto(c.texto, c.men)}</div>`}${anexoHTML(c.anx)}${resumoReac(alvo, 'mu-r-curt')}</div>
+            <div class="mu-r-bolha"><div class="mu-r-cab"><button class="mu-nome" data-mu-perfil="${esc(c.uid)}">${esc(nomeDe(c.uid, c.nome))}</button>${selo(c.uid)}${c.uid === p.uid ? '<span class="mu-op">Autor</span>' : ''}${ehMelhor ? `<span class="mu-op mu-op-melhor">${ic('certo')} Melhor resposta</span>` : ''}</div>${edit ? `<form class="mu-r-edit" data-mu-salvar-com="${alvo}"><textarea name="t" maxlength="${LIM_COM}" rows="3" required>${esc(c.texto)}</textarea><span><button type="button" class="btn btn-ghost" data-mu-cancelar-ed>Cancelar</button><button class="btn btn-primary" type="submit">Salvar</button></span></form>` : `<div class="mu-r-x">${texto(c.texto, c.men)}</div>`}${resumoReac(alvo, 'mu-r-curt')}</div>
             <div class="mu-r-acoes"><span>${quando(c.em)}${c.editado ? ' · editado' : ''}</span>${botaoReagir(alvo, eu, 'mu-r-btn', false)}${C.bloq[eu.uid] ? '' : `<button data-mu-citar="${esc(apelido(c.uid))}">Responder</button>`}${souAutor && c.uid !== eu.uid ? `<button class="mu-r-marcar${ehMelhor ? ' on' : ''}" data-mu-melhor="${alvo}">${ehMelhor ? 'Desmarcar' : 'Marcar melhor'}</button>` : ''}${maisBtn(alvo, c.uid, eu, false)}</div>
           </div></div>`; }).join('')}
       </section>
-      ${C.bloq[eu.uid] ? '' : `<form class="mu-barra-resp" data-mu-comentar="${id}">${avatar(eu.uid, eu.nome, 'mu-av-p')}<textarea name="t" rows="1" maxlength="${LIM_COM}" placeholder="Escreva uma resposta… use @ para marcar" aria-label="Resposta" required>${esc(resposta)}</textarea>${eu.admin && !emTeste() ? `<span class="mu-barra-anx"><label title="Anexar imagem ou PDF">${ic('clipe')}<input type="file" data-mu-anx="resp" accept="image/jpeg,image/png,image/webp,application/pdf" hidden></label></span>` : ''}<button type="submit" aria-label="Enviar resposta">${ic('enviar')}</button></form>${eu.admin && !emTeste() && anexoResp ? anexoPrev(anexoResp, 'resp') : ''}`}`;
+      ${C.bloq[eu.uid] ? '' : `<form class="mu-barra-resp" data-mu-comentar="${id}">${avatar(eu.uid, eu.nome, 'mu-av-p')}<textarea name="t" rows="1" maxlength="${LIM_COM}" placeholder="Escreva uma resposta… use @ para marcar" aria-label="Resposta" required>${esc(resposta)}</textarea><button type="submit" aria-label="Enviar resposta">${ic('enviar')}</button></form>`}`;
   }
   function membrosHTML(eu){
     const at = atividade(), lista = Object.keys(C.perfis).filter(u => C.perfis[u] && C.perfis[u].nome).sort((a, b) => ((at[b] || {}).ult || 0) - ((at[a] || {}).ult || 0) || nomeDe(a).localeCompare(nomeDe(b)));
@@ -27549,7 +27519,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     return `<section class="mu-den"><h3>Denúncias para analisar <span class="ma-badge ma-badge-red">${alvos.length}</span></h3>${alvos.map(([alvo, quem]) => {
       const [pid, cid] = alvo.split('~'), item = cid ? (C.com[pid] || {})[cid] : C.posts[pid], n = Object.keys(quem || {}).length;
       if(!item) return `<div class="mu-den-item"><p class="mu-den-txt">Conteúdo já apagado.</p><div class="mu-den-bts"><button data-mu-den-ok="${alvo}">Limpar</button></div></div>`;
-      return `<div class="mu-den-item"><small>${cid ? 'Resposta' : 'Tópico'} de <b>${esc(nomeDe(item.uid, item.nome))}</b>${C.posts[pid] ? ` em “${esc(titulo(C.posts[pid]))}”` : ''} · ${plural(n, 'denúncia', 'denúncias')}</small><p class="mu-den-txt">${texto(item.texto)}</p>${anexoHTML(item.anx)}
+      return `<div class="mu-den-item"><small>${cid ? 'Resposta' : 'Tópico'} de <b>${esc(nomeDe(item.uid, item.nome))}</b>${C.posts[pid] ? ` em “${esc(titulo(C.posts[pid]))}”` : ''} · ${plural(n, 'denúncia', 'denúncias')}</small><p class="mu-den-txt">${texto(item.texto)}</p>
         <div class="mu-den-bts"><button class="mu-perigo" data-mu-den-apagar="${alvo}">Apagar</button><button data-mu-den-ok="${alvo}">Manter</button><button class="mu-perigo" data-mu-bloquear="${esc(item.uid)}">Bloquear autor</button></div></div>`; }).join('')}</section>`;
   }
   function render(){
@@ -27587,7 +27557,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   window.avMuralDenuncias = () => Object.keys(C.den || {}).length;
   window.avMuralAtualizar = () => carregar();
   const cresce = t => { t.style.height = 'auto'; const h = t.scrollHeight + 2; t.style.height = Math.min(h, 160) + 'px'; t.style.overflowY = h > 160 ? 'auto' : 'hidden'; };
-  function abrir(v){ vista = v; menuAberto = null; reacAberto = null; anexoResp = null; try{ history.replaceState(history.state, '', v !== 'lista' && v !== 'novo' ? '#mural-' + v : '#mural'); }catch(_){} render(); const el = document.getElementById('viewMural'); if(el) window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70)}); }
+  function abrir(v){ vista = v; menuAberto = null; reacAberto = null; try{ history.replaceState(history.state, '', v !== 'lista' && v !== 'novo' ? '#mural-' + v : '#mural'); }catch(_){} render(); const el = document.getElementById('viewMural'); if(el) window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70)}); }
   function perfilAbrir(uid){
     const p = C.perfis[uid] || {}, f = document.getElementById('muPerfilFundo'), c = document.getElementById('muPerfilCorpo'); if(!f) return;
     const tops = Object.entries(C.posts).filter(([, x]) => x.uid === uid).sort((a, b) => b[1].em - a[1].em), a = atividade()[uid] || {t:0, r:0};
@@ -27617,12 +27587,6 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
       render(); window.scrollTo({top: Math.max(0, (document.getElementById('viewMural')?.offsetTop || 0) - 70), behavior:'smooth'});
     }
   }
-  document.addEventListener('change', e => {
-    const inp = e.target.closest('[data-mu-anx]'); if(!inp || !inp.files || !inp.files[0]) return;
-    const f = inp.files[0], err = validarAnx(f); if(err){ erro = err; render(); return; }
-    const obj = {file: f, nome: f.name, url: URL.createObjectURL(f)};
-    if(inp.dataset.muAnx === 'topo') anexoNovo = obj; else anexoResp = obj; render();
-  });
   document.addEventListener('submit', e => {
     const fe = e.target.closest('[data-mu-salvar-com]');
     if(fe){ e.preventDefault(); const eu = EU(), [pid, cid] = fe.dataset.muSalvarCom.split('~'), ant = (C.com[pid] || {})[cid], t = fe.t.value.trim(); if(!eu || !ant || !t) return;
@@ -27633,19 +27597,17 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     const eu = EU(); if(!eu) return;
     if(fp){ const t = fp.titulo.value.trim(), x = fp.texto.value.trim(), cat = (fp.querySelector('[name=cat]:checked') || {}).value;
       if(!t || !x || !cat) return;
-      const eid = fp.dataset.muEdita, guardAnx = anexoNovo; anexoNovo = null;
+      const eid = fp.dataset.muEdita;
       if(eid && C.posts[eid]){ const ant = C.posts[eid], nv = Object.assign({}, ant, {titulo: t.slice(0, LIM_TIT), cat, texto: x.slice(0, LIM_POST), editado: Date.now()}), mp = marcados(x, eu.uid);
         if(mp.length) nv.men = mp; else delete nv.men;
-        if(guardAnx && guardAnx.remover) delete nv.anx;
         C.posts[eid] = nv; editPid = null; rascunho = {titulo:'', cat:'', texto:''}; abrir(eid);
-        acao(async () => { if(guardAnx && guardAnx.file && !emTeste()){ nv.anx = await enviarAnx('topicos/' + eid, guardAnx.file); } await B().gravar('mural/posts/' + eid, nv); if(guardAnx && (guardAnx.file || guardAnx.remover) && ant.anx) apagarAnx(ant.anx); render(); }, () => { C.posts[eid] = ant; }); return; }
+        acao(() => B().gravar('mural/posts/' + eid, nv), () => { C.posts[eid] = ant; }); return; }
       const id = novoId(), p = {uid: eu.uid, nome: eu.nome.slice(0, 60), titulo: t.slice(0, LIM_TIT), cat, texto: x.slice(0, LIM_POST), em: Date.now()}, guard = rascunho, mp = marcados(x, eu.uid); if(mp.length) p.men = mp;
       C.posts[id] = p; rascunho = {titulo:'', cat:'', texto:''}; abrir(id);
-      acao(async () => { await salvarPerfil(); if(guardAnx && guardAnx.file && !emTeste()){ p.anx = await enviarAnx('topicos/' + id, guardAnx.file); } await B().gravar('mural/posts/' + id, p); render(); }, () => { if(p.anx) apagarAnx(p.anx); delete C.posts[id]; rascunho = guard; vista = 'novo'; }); }
+      acao(async () => { await salvarPerfil(); await B().gravar('mural/posts/' + id, p); }, () => { delete C.posts[id]; rascunho = guard; vista = 'novo'; }); }
     if(fc){ const pid = fc.dataset.muComentar, t = fc.t.value.trim(); if(!t) return; const cid = novoId(), c = {uid: eu.uid, nome: eu.nome.slice(0, 60), texto: t.slice(0, LIM_COM), em: Date.now()}, mc = marcados(t, eu.uid); if(mc.length) c.men = mc;
-      const guardAnx = anexoResp; anexoResp = null;
       (C.com[pid] = C.com[pid] || {})[cid] = c; resposta = ''; render(); document.getElementById('mu-' + pid + '-' + cid)?.scrollIntoView({block:'center', behavior:'smooth'});
-      acao(async () => { if(guardAnx && guardAnx.file && !emTeste()){ c.anx = await enviarAnx('respostas/' + pid + '/' + cid, guardAnx.file); } await B().gravar(`mural/comentarios/${pid}/${cid}`, c); render(); }, () => { if(c.anx) apagarAnx(c.anx); delete C.com[pid][cid]; resposta = t; }); }
+      acao(() => B().gravar(`mural/comentarios/${pid}/${cid}`, c), () => { delete C.com[pid][cid]; resposta = t; }); }
   });
   document.addEventListener('input', e => {
     const f = e.target.closest('[data-mu-publicar]');
@@ -27697,9 +27659,8 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     if(q('[data-mu-erro-ok]')){ erro = ''; render(); return; }
     if((b = q('[data-mu-teste]'))){ const a = b.dataset.muTeste, doPainel = !!q('#viewAdmin'); if(a === 'sair'){ modoTeste(false); } else { modoTeste(true, a === 'recomecar'); if(doPainel) switchPage('viewMural'); } return; }
     if(q('[data-mu-atualizar]')){ carregar(); return; }
-    if((b = q('[data-mu-anx-remover]'))){ const alvo = b.dataset.muAnxRemover; if(alvo === 'topo'){ if(editPid && C.posts[editPid] && C.posts[editPid].anx && !(anexoNovo && anexoNovo.file)) anexoNovo = {remover:true}; else anexoNovo = null; } else anexoResp = null; render(); return; }
-    if(q('[data-mu-novo]')){ if(editPid){ editPid = null; rascunho = {titulo:'', cat:'', texto:''}; } anexoNovo = null; abrir('novo'); document.getElementById('muTit')?.focus(); return; }
-    if(q('[data-mu-lista]')){ if(editPid){ editPid = null; rascunho = {titulo:'', cat:'', texto:''}; } anexoNovo = null; abrir('lista'); return; }
+    if(q('[data-mu-novo]')){ if(editPid){ editPid = null; rascunho = {titulo:'', cat:'', texto:''}; } abrir('novo'); document.getElementById('muTit')?.focus(); return; }
+    if(q('[data-mu-lista]')){ if(editPid){ editPid = null; rascunho = {titulo:'', cat:'', texto:''}; } abrir('lista'); return; }
     if((b = q('[data-mu-aba]'))){ aba = b.dataset.muAba; vista = 'lista'; if(aba === 'avisos'){ try{ notifVisto = +(localStorage.getItem(NOTIF) || 0); localStorage.setItem(NOTIF, String(Date.now())); }catch(_){} } render(); return; }
     if((b = q('[data-mu-filtro]'))){ filtro = filtro === b.dataset.muFiltro && b.closest('.mu-cat-l') ? 'todos' : b.dataset.muFiltro; aba = 'topicos'; render(); return; }
     if((b = q('[data-mu-ordem]'))){ ordem = b.dataset.muOrdem; render(); return; }
@@ -27726,19 +27687,18 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
       if(!confirm('Denunciar este conteúdo para a moderação? Quem escreveu não fica sabendo quem denunciou.')){ render(); return; }
       acao(async () => { await B().gravar(`mural/denuncias/${alvo}/${eu.uid}`, {em: Date.now()}); if(eu.admin) (C.den[alvo] = C.den[alvo] || {})[eu.uid] = {em: Date.now()}; erro = ''; render(); alert('Denúncia enviada. Obrigado por ajudar a manter o corredor um bom lugar.'); }); return; }
     if((b = q('[data-mu-apagar]'))){ const id = b.dataset.muApagar; menuAberto = null; if(!confirm('Apagar este tópico? As respostas somem junto e não dá para desfazer.')){ render(); return; }
-      const ant = C.posts[id], anxApagar = [ant.anx].concat(Object.values(C.com[id] || {}).map(c => c.anx)).filter(Boolean); delete C.posts[id]; vista = 'lista'; render();
-      acao(async () => { try{ await B().apagar('mural/comentarios/' + id); }catch(_){} await B().apagar('mural/posts/' + id); if(eu.admin){ try{ await B().apagar('mural/curtidas/' + id); await B().apagar('mural/denuncias/' + id); await B().apagar('mural/fixados/' + id); }catch(_){} } anxApagar.forEach(apagarAnx); }, () => { C.posts[id] = ant; }); return; }
+      const ant = C.posts[id]; delete C.posts[id]; vista = 'lista'; render();
+      acao(async () => { try{ await B().apagar('mural/comentarios/' + id); }catch(_){} await B().apagar('mural/posts/' + id); if(eu.admin){ try{ await B().apagar('mural/curtidas/' + id); await B().apagar('mural/denuncias/' + id); await B().apagar('mural/fixados/' + id); }catch(_){} } }, () => { C.posts[id] = ant; }); return; }
     if((b = q('[data-mu-apagar-com]'))){ const [pid, cid] = b.dataset.muApagarCom.split('~'); menuAberto = null; if(!confirm('Apagar esta resposta?')){ render(); return; }
-      const ant = (C.com[pid] || {})[cid]; if(C.com[pid]) delete C.com[pid][cid]; render(); acao(async () => { await B().apagar(`mural/comentarios/${pid}/${cid}`); apagarAnx(ant && ant.anx); if(eu.admin){ try{ await B().apagar(`mural/denuncias/${pid}~${cid}`); }catch(_){} } }, () => { if(ant) C.com[pid][cid] = ant; }); return; }
+      const ant = (C.com[pid] || {})[cid]; if(C.com[pid]) delete C.com[pid][cid]; render(); acao(async () => { await B().apagar(`mural/comentarios/${pid}/${cid}`); if(eu.admin){ try{ await B().apagar(`mural/denuncias/${pid}~${cid}`); }catch(_){} } }, () => { if(ant) C.com[pid][cid] = ant; }); return; }
     if((b = q('[data-mu-desbloquear]'))){ const uid = b.dataset.muDesbloquear; delete C.bloq[uid]; render(); acao(() => B().apagar('mural/bloqueados/' + uid), () => { C.bloq[uid] = true; }); return; }
     if((b = q('[data-mu-bloquear]'))){ const uid = b.dataset.muBloquear; menuAberto = null; if(!confirm('Bloquear esta pessoa no corredor? Ela continua usando o site, mas não cria tópicos, não responde e não curte.')){ render(); return; }
       C.bloq[uid] = true; render(); acao(() => B().gravar('mural/bloqueados/' + uid, true), () => { delete C.bloq[uid]; }); return; }
     if((b = q('[data-mu-den-apagar]'))){ const alvo = b.dataset.muDenApagar, [pid, cid] = alvo.split('~'); if(!confirm('Apagar este conteúdo?')) return;
-      const itemAnx = cid ? ((C.com[pid] || {})[cid] || {}).anx : (C.posts[pid] || {}).anx, anxExtras = cid ? [] : Object.values(C.com[pid] || {}).map(c => c.anx);
       if(cid){ if(C.com[pid]) delete C.com[pid][cid]; } else delete C.posts[pid]; delete C.den[alvo]; render();
-      acao(async () => { await B().apagar(cid ? `mural/comentarios/${pid}/${cid}` : 'mural/posts/' + pid); if(!cid){ try{ await B().apagar('mural/comentarios/' + pid); }catch(_){} } await B().apagar('mural/denuncias/' + alvo); apagarAnx(itemAnx); anxExtras.forEach(apagarAnx); }); return; }
+      acao(async () => { await B().apagar(cid ? `mural/comentarios/${pid}/${cid}` : 'mural/posts/' + pid); if(!cid){ try{ await B().apagar('mural/comentarios/' + pid); }catch(_){} } await B().apagar('mural/denuncias/' + alvo); }); return; }
     if((b = q('[data-mu-den-ok]'))){ const alvo = b.dataset.muDenOk; delete C.den[alvo]; render(); acao(() => B().apagar('mural/denuncias/' + alvo)); return; }
-    if((b = q('[data-mu-ver]'))){ if(editPid){ editPid = null; rascunho = {titulo:'', cat:'', texto:''}; } anexoNovo = null; editando = null; const alvo = b.dataset.muAlvo; abrir(b.dataset.muVer); if(alvo){ const el = document.getElementById('mu-' + b.dataset.muVer + '-' + alvo); if(el){ el.scrollIntoView({block:'center'}); el.classList.add('mu-destaque'); setTimeout(() => el.classList.remove('mu-destaque'), 2200); } } return; }
+    if((b = q('[data-mu-ver]'))){ if(editPid){ editPid = null; rascunho = {titulo:'', cat:'', texto:''}; } editando = null; const alvo = b.dataset.muAlvo; abrir(b.dataset.muVer); if(alvo){ const el = document.getElementById('mu-' + b.dataset.muVer + '-' + alvo); if(el){ el.scrollIntoView({block:'center'}); el.classList.add('mu-destaque'); setTimeout(() => el.classList.remove('mu-destaque'), 2200); } } return; }
   });
   // botão do corredor no cabeçalho: destaque na página e ponto quando há novidade de outras pessoas
   const VISTO = 'av-mural-visto';
