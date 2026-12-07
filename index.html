@@ -1516,7 +1516,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .video-lite:hover .vl-play{background:#c4302b; transform:scale(1.05);}
 
   /* modo prova */
-  .modo-prova{margin:0 0 28px;}
+  .modo-prova{margin:16px 0;}
   .modo-prova[hidden]{display:none;}
   .mp-intro{font-size:15px; color:var(--ink-soft); margin-bottom:12px; display:flex; align-items:baseline; justify-content:space-between; gap:12px;}
   .mp-intro{align-items:center;}
@@ -3502,16 +3502,22 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   /* tópico aberto */
   .mu-post-x{font-size:16px; line-height:1.65; overflow-wrap:anywhere;}
   .mu-post-x a, .mu-r-x a, .mu-card-x a, .mu-melhor-x a, .mu-den-txt a{color:var(--petrol-dark); text-decoration:underline; overflow-wrap:anywhere;}
-  .vit{margin-bottom:18px;}
+  .vit{margin-bottom:16px; padding:12px 14px 10px;}
   .vit-cab{display:flex; align-items:flex-start; gap:10px; margin-bottom:8px;}
+  .vit .drive-badge{width:36px; height:36px;}
+  .vit .drive-badge svg{width:18px; height:18px;}
+  .vit-linha{display:flex; align-items:center; gap:8px;}
+  .vit-linha .vit-eb{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .vit-linha .vit-novo{margin-top:0;}
+  .vit-linha .vit-todos{padding:0;}
   .vit-cab > div{flex:1; min-width:0;}
   .vit-eb{display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}
-  .vit-cab h2{font-family:var(--serif); font-size:21px; line-height:1.2; margin:2px 0 0;}
+  .vit-cab h2{font-family:var(--serif); font-size:19px; line-height:1.2; margin:1px 0 0;}
   .vit-novo{flex:none; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:linear-gradient(160deg, #C98F45, #A8702F); border-radius:999px; padding:2px 8px; margin-top:4px;}
   .vit-todos{flex:none; font:inherit; font-size:13px; font-weight:600; color:var(--petrol-dark); background:none; border:0; padding:6px 0; cursor:pointer;}
   .vit-todos:hover{text-decoration:underline;}
   .vit-lista{display:flex; flex-direction:column;}
-  .vit-item{display:flex; align-items:flex-start; gap:10px; width:100%; font:inherit; text-align:left; color:var(--ink); -webkit-appearance:none; appearance:none; background:none; border:0; border-top:1px solid var(--rule); padding:11px 2px; cursor:pointer;}
+  .vit-item{display:flex; align-items:flex-start; gap:10px; width:100%; font:inherit; text-align:left; color:var(--ink); -webkit-appearance:none; appearance:none; background:none; border:0; border-top:1px solid var(--rule); padding:9px 2px; cursor:pointer;}
   .vit-item:first-child{border-top:0; padding-top:2px;}
   .vit-dot{flex:none; width:9px; height:9px; margin-top:6px; border-radius:50%; background:var(--c, var(--petrol));}
   .vit-tx{flex:1; min-width:0;}
@@ -3521,6 +3527,14 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .vit-go{flex:none; font-size:18px; color:var(--ink-faint); line-height:1.2;}
   .vit-vazio{margin:2px 0 12px; font-size:14px; line-height:1.55; color:var(--ink-soft);}
   .vit .card-drive{width:100%; margin-top:10px;}
+  .mu-vistas{margin-top:18px;}
+  .mu-vistas-l{list-style:none; margin:0; padding:0;}
+  .mu-vistas-l li{display:flex; align-items:center; gap:10px; padding:9px 2px; border-top:1px solid var(--rule);}
+  .mu-vistas-l li:first-child{border-top:0; padding-top:2px;}
+  .mu-vistas-l b{flex:1; min-width:0; font-size:14.5px; font-weight:600; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .mu-vistas-l span{font-size:12.5px; color:var(--ink-soft); white-space:nowrap;}
+  #top .hero{padding-bottom:0;}
+  #top .drive-block{margin-top:16px;}
   .mu-curt-l{display:flex; align-items:center; gap:6px; margin:14px 0 0; font-size:13px; color:var(--ink-soft);}
   .mu-curt-l svg{width:15px; height:15px; color:#C0395A;}
   .mu-post-pe{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:12px -10px 0; padding-top:6px; border-top:1px solid var(--rule);}
@@ -27446,7 +27460,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   const B = () => emTeste() ? bancoTeste : window.avBanco;
   function modoTeste(liga, recomecar){
     try{ if(liga){ localStorage.setItem(TK, '1'); if(recomecar || !localStorage.getItem(TDB)) localStorage.setItem(TDB, JSON.stringify(semente(EU()))); } else { localStorage.removeItem(TK); localStorage.removeItem(TDB); } }catch(_){}
-    erro = ''; estado = 'nada'; vista = 'lista'; aba = 'topicos'; C = {posts:{}, curt:{}, com:{}, perfis:{}, bloq:{}, den:{}, fix:{}}; render();
+    erro = ''; estado = 'nada'; vista = 'lista'; aba = 'topicos'; C = {posts:{}, curt:{}, com:{}, perfis:{}, bloq:{}, den:{}, fix:{}, vis:{}}; render();
   }
   const esc = t => escHTML(t == null ? '' : t);
   const semAcento = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -27513,7 +27527,8 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     resp:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/>',
     sino:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
-    arroba:'<circle cx="12" cy="12" r="4" fill="none"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" fill="none"/>'
+    arroba:'<circle cx="12" cy="12" r="4" fill="none"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" fill="none"/>',
+    olho:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'
   };
   const ic = (k, f) => `<svg viewBox="0 0 24 24" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
   const tag = id => { const c = catDe(id); return `<span class="mu-tag" style="--c:${c[2]}">${esc(c[1])}</span>`; };
@@ -27542,8 +27557,8 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     const eu = EU(); if(!eu || !B()) return;
     estado = estado === 'pronto' ? 'atualizando' : 'carregando'; erro = ''; render();
     const [posts, curt, com, perfis, bloq, fix] = await Promise.all(['mural/posts', 'mural/curtidas', 'mural/comentarios', 'perfis', 'mural/bloqueados', 'mural/fixados'].map(p => B().ler(p).catch(() => null)));
-    C = {posts: posts || {}, curt: curt || {}, com: com || {}, perfis: perfis || {}, bloq: bloq || {}, fix: fix || {}, den: {}};
-    if(eu.admin){ try{ C.den = await B().ler('mural/denuncias') || {}; }catch(e){} }
+    C = {posts: posts || {}, curt: curt || {}, com: com || {}, perfis: perfis || {}, bloq: bloq || {}, fix: fix || {}, den: {}, vis: {}};
+    if(eu.admin){ try{ C.den = await B().ler('mural/denuncias') || {}; }catch(e){} try{ C.vis = await B().ler('mural/vistas') || {}; }catch(e){} }
     estado = 'pronto'; salvarPerfil();
     if(window.avMuralDestino){ if(C.posts[window.avMuralDestino]){ vista = window.avMuralDestino; aba = 'topicos'; } window.avMuralDestino = null; }
     if(vista !== 'lista' && vista !== 'novo' && !C.posts[vista]) vista = 'lista';
@@ -27639,6 +27654,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   }
   function cardHTML(id, p, eu){
     const r = respostas(id), novo = Date.now() - ultimaEm(id, p) < 86400000;
+    const nv = eu.admin ? Object.keys((C.vis || {})[id] || {}).length : 0;
     const resumo = (p.texto || '').length > 200 ? p.texto.slice(0, 197).trim() + '…' : p.texto;
     const quem = [...new Set(r.map(([, c]) => c.uid))].filter(u => u !== p.uid).slice(-3);
     return `<article class="mu-card${C.fix[id] ? ' fixo' : ''}" data-mu-ver="${id}" tabindex="0" style="--c:${catDe(p.cat)[2]}">
@@ -27647,7 +27663,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
       <p class="mu-card-x">${texto(resumo, p.men)}</p>
       <footer class="mu-card-pe">
         <span class="mu-card-autor">${avatar(p.uid, p.nome, 'mu-av-pp')}<b>${esc(nomeDe(p.uid, p.nome))}</b>${selo(p.uid)}</span>
-        <span class="mu-card-num">${resumoReac(id)}<span class="mu-stat">${quem.length ? `<span class="mu-pilha mu-pilha-p">${quem.map(u => avatar(u, nomeDe(u), 'mu-av-pp')).join('')}</span>` : ic('com')}${r.length}</span></span>
+        <span class="mu-card-num">${resumoReac(id)}<span class="mu-stat">${quem.length ? `<span class="mu-pilha mu-pilha-p">${quem.map(u => avatar(u, nomeDe(u), 'mu-av-pp')).join('')}</span>` : ic('com')}${r.length}</span>${nv ? `<span class="mu-stat">${ic('olho')}${nv}</span>` : ''}</span>
       </footer>
     </article>`;
   }
@@ -27679,6 +27695,11 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         <footer class="mu-form-pe"><small data-mu-cont>${rascunho.texto.length}/${LIM_POST}</small><span>${ed ? `<button type="button" class="btn btn-ghost" data-mu-ver="${editPid}">Cancelar</button><button class="btn btn-primary" type="submit">Salvar</button>` : '<button type="button" class="btn btn-ghost" data-mu-lista>Cancelar</button><button class="btn btn-primary" type="submit">Publicar</button>'}</span></footer>
       </form>`;
   }
+  function vistasHTML(id){
+    const vs = Object.entries((C.vis || {})[id] || {}).filter(([, x]) => x && x.n).sort((a, b) => (b[1].v || 0) - (a[1].v || 0));
+    if(!vs.length) return `<section class="mu-vistas"><h3 class="mu-thread-t">Visto por</h3><p class="mu-thread-v">Ninguém abriu este tópico ainda.</p></section>`;
+    return `<section class="mu-vistas"><h3 class="mu-thread-t">Visto por ${vs.length === 1 ? '1 pessoa' : vs.length + ' pessoas'}</h3><ul class="mu-vistas-l">${vs.map(([uid, x]) => `<li>${avatar(uid, x.n, 'mu-av-pp')}<b>${esc(nomeDe(uid, x.n))}</b><span>${x.v ? quando(x.v) : ''}</span></li>`).join('')}</ul></section>`;
+  }
   function topicoHTML(id, eu){
     const p = C.posts[id]; if(!p) return '';
     const r = respostas(id), rs = reacoes(id), eu_r = rs.some(x => x.uid === eu.uid);
@@ -27709,6 +27730,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
             <div class="mu-r-acoes"><span>${quando(c.em)}${c.editado ? ' · editado' : ''}</span>${botaoReagir(alvo, eu, 'mu-r-btn', false)}${C.bloq[eu.uid] ? '' : `<button data-mu-citar="${esc(apelido(c.uid))}">Responder</button>`}${souAutor && c.uid !== eu.uid ? `<button class="mu-r-marcar${ehMelhor ? ' on' : ''}" data-mu-melhor="${alvo}">${ehMelhor ? 'Desmarcar' : 'Marcar melhor'}</button>` : ''}${maisBtn(alvo, c.uid, eu, false)}</div>
           </div></div>`; }).join('')}
       </section>
+      ${eu.admin ? vistasHTML(id) : ''}
       ${C.bloq[eu.uid] ? '' : `<form class="mu-barra-resp" data-mu-comentar="${id}">${avatar(eu.uid, eu.nome, 'mu-av-p')}<textarea name="t" rows="1" maxlength="${LIM_COM}" placeholder="Escreva uma resposta… use @ para marcar" aria-label="Resposta" required>${esc(resposta)}</textarea><button type="submit" aria-label="Enviar resposta">${ic('enviar')}</button></form>`}`;
   }
   function membrosHTML(eu){
@@ -27760,7 +27782,8 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   window.avMuralDenuncias = () => Object.keys(C.den || {}).length;
   window.avMuralAtualizar = () => carregar();
   const cresce = t => { t.style.height = 'auto'; const h = t.scrollHeight + 2; t.style.height = Math.min(h, 160) + 'px'; t.style.overflowY = h > 160 ? 'auto' : 'hidden'; };
-  function abrir(v){ vista = v; menuAberto = null; reacAberto = null; try{ history.replaceState(history.state, '', v !== 'lista' && v !== 'novo' ? '#mural-' + v : '#mural'); }catch(_){} render(); const el = document.getElementById('viewMural'); if(el) window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70)}); }
+  function abrir(v){ vista = v; menuAberto = null; reacAberto = null;
+    if(v !== 'lista' && v !== 'novo' && C.posts && C.posts[v]){ const eu = EU(); if(eu && !eu.admin && B()){ try{ B().gravar(`mural/vistas/${v}/${eu.uid}`, {n: eu.nome, v: Date.now()}).catch(() => {}); }catch(_){} } } try{ history.replaceState(history.state, '', v !== 'lista' && v !== 'novo' ? '#mural-' + v : '#mural'); }catch(_){} render(); const el = document.getElementById('viewMural'); if(el) window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70)}); }
   function perfilAbrir(uid){
     const p = C.perfis[uid] || {}, f = document.getElementById('muPerfilFundo'), c = document.getElementById('muPerfilCorpo'); if(!f) return;
     const tops = Object.entries(C.posts).filter(([, x]) => x.uid === uid).sort((a, b) => b[1].em - a[1].em), a = atividade()[uid] || {t:0, r:0};
@@ -27925,12 +27948,12 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   // ---------- vitrine do corredor na página inicial ----------
   function vitrineHTML(){
     const eu = EU(); if(!eu || !eu.liberado) return '';
-    if(estado !== 'pronto'){ if(estado === 'nada') carregar(); return `<section class="hj-card vit"><div class="vit-cab"><span class="drive-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><span class="vit-eb">Corredor da turma</span><h2>No corredor agora</h2></div></div><div class="mu-esqueleto"><i></i><i></i><i></i></div></section>`; }
+    if(estado !== 'pronto'){ if(estado === 'nada') carregar(); return `<section class="hj-card vit"><div class="vit-cab"><span class="drive-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><div class="vit-linha"><span class="vit-eb">Corredor da turma</span></div><h2>No corredor agora</h2></div></div><div class="mu-esqueleto"><i></i><i></i><i></i></div></section>`; }
     const bloqueado = !!C.bloq[eu.uid];
     const todos = Object.entries(C.posts).filter(([, p]) => p && p.texto).sort((a, b) => ultimaEm(b[0], b[1]) - ultimaEm(a[0], a[1]));
     let visto = 0; try{ visto = +(localStorage.getItem(VISTO) || 0); }catch(_){}
     const novos = todos.filter(([id, p]) => ultimaEm(id, p) > visto).length;
-    const cab = `<div class="vit-cab"><span class="drive-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><span class="vit-eb">Corredor da turma</span><h2>No corredor agora</h2></div>${novos ? `<span class="vit-novo">${novos} ${novos === 1 ? 'novo' : 'novos'}</span>` : ''}<button class="vit-todos" data-vit-lista>Ver todos <span aria-hidden="true">→</span></button></div>`;
+    const cab = `<div class="vit-cab"><span class="drive-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><div class="vit-linha"><span class="vit-eb">Corredor da turma</span>${novos ? `<span class="vit-novo">${novos} ${novos === 1 ? 'novo' : 'novos'}</span>` : ''}<button class="vit-todos" data-vit-lista>Ver todos <span aria-hidden="true">→</span></button></div><h2>No corredor agora</h2></div></div>`;
     const novoBtn = bloqueado ? '' : '<button class="card-drive" data-vit-novo>Abrir um tópico</button>';
     if(!todos.length) return `<section class="hj-card vit">${cab}<p class="vit-vazio">O corredor está esperando o primeiro tópico. Uma dúvida da prova, um material que ajudou ou um aviso.</p>${novoBtn}</section>`;
     return `<section class="hj-card vit">${cab}<div class="vit-lista">${todos.slice(0, 3).map(([id, p]) => { const r = respostas(id).length, c = catDe(p.cat); return `<button class="vit-item" data-vit-ver="${id}"><span class="vit-dot" style="--c:${c[2]}"></span><span class="vit-tx"><b>${esc(titulo(p))}</b><small>${esc(nomeDe(p.uid, p.nome))} · ${quando(ultimaEm(id, p))} · ${r ? r + (r === 1 ? ' resposta' : ' respostas') : 'sem resposta ainda'}</small></span><span class="vit-go" aria-hidden="true">›</span></button>`; }).join('')}</div>${novoBtn}</section>`;

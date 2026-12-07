@@ -55,6 +55,15 @@
       "$pid": {
         ".write": "auth != null && auth.token.email === 'thiagodentalbeauty@gmail.com'"
       }
+    },
+    "vistas": {
+      ".read": "auth != null && auth.token.email === 'thiagodentalbeauty@gmail.com'",
+      "$pid": {
+        "$uid": {
+          ".write": "auth != null && $uid === auth.uid && (root.child('acesso/' + auth.uid).val() === true || auth.token.email === 'thiagodentalbeauty@gmail.com')",
+          ".validate": "newData.hasChildren(['n', 'v']) && newData.child('n').isString() && newData.child('n').val().length <= 60 && newData.child('v').isNumber() && newData.child('v').val() <= now + 60000"
+        }
+      }
     }
   }
 }
