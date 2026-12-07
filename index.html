@@ -23103,11 +23103,20 @@ function pdfBaixar(bytes, titulo){
     return;
   }
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
+    // no iPhone o download por clique não funciona: abre o PDF numa aba, de onde dá para salvar ou compartilhar
+    const win = window.open(url, '_blank');
+    if(!win){ const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); }
+  } else {
+    const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  }
   setTimeout(()=> URL.revokeObjectURL(url), 30000);
 }
 
 const appInstalado = ()=> window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+// navegador dentro de outro app no iPhone/iPad (WhatsApp, Instagram, Chrome, etc.): window.print() não faz nada.
+// o Safari de verdade traz "Version/.. Safari/"; os baseados em WebView (Chrome/Firefox iOS e apps) não trazem "Version/"
+const iosWebview = ()=> /iPhone|iPad|iPod/.test(navigator.userAgent) && !/Version\/[\d.]+.*Safari\//.test(navigator.userAgent);
 // No app instalado do iPhone a impressão não funciona: o resumão abre como página no Safari, onde dá para salvar em PDF.
 (function(){
   const qs = new URLSearchParams(location.search);
@@ -23125,10 +23134,13 @@ const appInstalado = ()=> window.navigator.standalone === true || (window.matchM
   window.scrollTo(0, 0);
 })();
 function gerarResumao(d, o){
-  if(appInstalado()){ pdfEntregar(d, o); return; }
+  if(appInstalado() || iosWebview()){
+    try{ pdfEntregar(d, o); }catch(e){ alert('Não deu para gerar o PDF. Tente de novo.'); }
+    return;
+  }
   let area = document.getElementById('printArea');
   if(!area){ area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
-  area.innerHTML = resumaoHTML(d, o);
+  try{ area.innerHTML = resumaoHTML(d, o); }catch(e){ alert('Não deu para gerar o resumão. Tente de novo.'); return; }
   const tituloAntes = document.title;
   document.title = `Resumão · ${d.name} · Arquivo Vivo`;
   document.body.classList.add('imprimindo');
