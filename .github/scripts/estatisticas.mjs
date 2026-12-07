@@ -8,6 +8,11 @@ if(!SA){ console.log('Segredo FIREBASE_SERVICE_ACCOUNT não configurado.'); proc
 admin.initializeApp({ credential: admin.credential.cert(JSON.parse(SA)), databaseURL: 'https://arquivo-vivo-psi-default-rtdb.firebaseio.com' });
 const db = admin.database();
 const MIN = 3;
+// O administrador testa o site (erra de propósito) e não é "a turma": os números
+// dele não entram em nenhuma contagem abaixo.
+let adminUid = null;
+try{ adminUid = (await admin.auth().getUserByEmail('thiagodentalbeauty@gmail.com')).uid; }
+catch(_){ console.log('::warning::Não consegui identificar a conta do administrador; os números dele continuam nas estatísticas.'); }
 const isoBR = ms => new Date(ms - 3 * 3600e3).toISOString().slice(0, 10);
 const hoje = isoBR(Date.now());
 const diasAtras = n => isoBR(Date.now() - n * 864e5);
@@ -26,6 +31,7 @@ let comProgresso = 0;
 const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 
 for(const [uid, u] of Object.entries(us)){
+  if(uid === adminUid) continue; // administrador fora das análises da turma
   const pr = (u && u.progresso) || {}; const L = {};
   for(const [k, v] of Object.entries(pr)) L[decodeURIComponent(k)] = v;
   if(Object.keys(L).length) comProgresso++;
@@ -53,7 +59,7 @@ const dias = []; for(let i = 13; i >= 0; i--){ const d = diasAtras(i); dias.push
 const contaDias = n => { const s = new Set(); for(let i = 0; i < n; i++){ const d = diasAtras(i); if(porDia[d]) porDia[d].forEach(x => s.add(x)); } return s.size; };
 const saida = {
   em: Date.now(),
-  contas: { liberadas: Object.values(ac).filter(sim).length, apoiadores: Object.values(ap).filter(v => (sim(v) ? new Date('2026-12-20T23:59:59-03:00').getTime() : (v && typeof v === 'object' && +v.ate) || 0) > Date.now()).length, comProgresso },
+  contas: { liberadas: Object.values(ac).filter(sim).length - (adminUid && sim(ac[adminUid]) ? 1 : 0), apoiadores: Object.values(ap).filter(v => (sim(v) ? new Date('2026-12-20T23:59:59-03:00').getTime() : (v && typeof v === 'object' && +v.ate) || 0) > Date.now()).length, comProgresso },
   ativos: { d1: contaDias(2), d7: contaDias(7) },
   dias,
   simulados: Object.entries(simAgg).filter(([, a]) => a.pessoas.size >= MIN).map(([id, a]) => ({id, pessoas: a.pessoas.size, media: Math.round(a.soma / a.pessoas.size)})).sort((x, y) => x.media - y.media),
