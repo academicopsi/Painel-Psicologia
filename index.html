@@ -306,7 +306,6 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   #hojePage .pg-tarefas{background:transparent;}
   #hojePage .pg-ic{width:34px; height:34px; border-radius:10px;}
   #hojePage .pg-head h2{font-size:21px;}
-  .hj-inicio{display:none !important;}
   .adm-banco h3{margin:0 0 6px; font-family:var(--serif); font-size:19px;}
   .adm-banco-nota{margin:0 0 14px; color:var(--ink-soft); font-size:14px; line-height:1.55;}
   .adm-banco-lista{display:flex; flex-direction:column; gap:8px;}
@@ -3502,6 +3501,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   @keyframes muBrilho{to{background-position:-200% 0;}}
   /* tópico aberto */
   .mu-post-x{font-size:16px; line-height:1.65; overflow-wrap:anywhere;}
+  .mu-post-x a, .mu-r-x a, .mu-card-x a, .mu-melhor-x a, .mu-den-txt a{color:var(--petrol-dark); text-decoration:underline; overflow-wrap:anywhere;}
   .mu-curt-l{display:flex; align-items:center; gap:6px; margin:14px 0 0; font-size:13px; color:var(--ink-soft);}
   .mu-curt-l svg{width:15px; height:15px; color:#C0395A;}
   .mu-post-pe{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:12px -10px 0; padding-top:6px; border-top:1px solid var(--rule);}
@@ -27392,7 +27392,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     const iguais = Object.keys(C.perfis).filter(u => u !== uid && semAcento(((C.perfis[u] || {}).nome || '').split(/\s+/)[0]) === semAcento(pr));
     return iguais.length && n.length > 1 ? pr + n[n.length - 1].replace(/[^A-Za-zÀ-ÿ]/g, '') : pr; };
   const marcados = (t, autor) => Object.keys(C.perfis).filter(u => u !== autor && new RegExp('@' + apelido(u) + '(?![A-Za-zÀ-ÿ])').test(t || ''));
-  const texto = (t, men) => esc(t).replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>').replace(/(^|[\s(>])@([A-Za-zÀ-ÿ]{2,})/g, (m, a, n) => { const u = (men || []).find(x => apelido(x) === n); return a + (u ? `<button class="mu-mencao" data-mu-perfil="${esc(u)}">@${n}</button>` : `<span class="mu-mencao">@${n}</span>`); });
+  const texto = (t, men) => esc(t).replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>').replace(/(^|[\s(>])@([A-Za-zÀ-ÿ]{2,})/g, (m, a, n) => { const u = (men || []).find(x => apelido(x) === n); return a + (u ? `<button class="mu-mencao" data-mu-perfil="${esc(u)}">@${n}</button>` : `<span class="mu-mencao">@${n}</span>`); }).replace(/https?:\/\/[^\s<]+/g, u => { const m = u.match(/^(.*?)([.,;:!?)\]}]+)$/); const href = m ? m[1] : u, fim = m ? m[2] : ''; return `<a href="${href}" target="_blank" rel="noopener">${href}</a>${fim}`; });
   const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const quando = ts => { const d = (Date.now() - ts) / 1000; if(d < 60) return 'agora'; if(d < 3600) return Math.floor(d / 60) + ' min'; if(d < 86400) return Math.floor(d / 3600) + ' h'; if(d < 172800) return 'ontem'; if(d < 604800) return Math.floor(d / 86400) + ' dias'; return new Date(ts).toLocaleDateString('pt-BR', {day:'2-digit', month:'short'}).replace('.', ''); };
   const perfil = (uid, fb) => C.perfis[uid] || {nome: fb || 'Colega'};
@@ -27857,7 +27857,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   let tentativas = 0; const espera = setInterval(async () => { if(++tentativas > 40 || await checarNovidade()) clearInterval(espera); }, 1500);
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') checarNovidade(); });
   const _sp = window.switchPage;
-  if(typeof _sp === 'function'){ window.switchPage = switchPage = function(id, o){ const r = _sp.apply(this, arguments); document.getElementById('muralBtn')?.classList.toggle('on', id === 'viewMural'); if(id === 'viewMural'){ marcarVisto(); if(estado === 'pronto') carregar(); else { estado = 'nada'; render(); } } return r; }; }
+  if(typeof _sp === 'function'){ window.switchPage = switchPage = function(id, o){ const r = _sp.apply(this, arguments); document.getElementById('muralBtn')?.classList.toggle('on', id === 'viewMural'); if(id === 'viewMural'){ if(!window.avMuralDestino && vista !== 'lista'){ vista = 'lista'; aba = 'topicos'; } marcarVisto(); if(estado === 'pronto') carregar(); else { estado = 'nada'; render(); } } return r; }; }
   setTimeout(() => { const v = document.getElementById('viewMural'); if(v && v.style.display !== 'none') render(); }, 1500);
 })();
 </script>
