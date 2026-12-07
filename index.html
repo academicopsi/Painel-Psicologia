@@ -28124,10 +28124,10 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
       </div>
       <p class="pc-guia" hidden></p>
     </div>
-    <div class="cv-rodape">
-      <button class="cv-sim" type="button" data-pc-ativar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Ativar notificações</button>
-      <button class="cv-sim" type="button" data-pc-instalar hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Como instalar</button>
-      <button class="cv-sim" type="button" data-pc-entendi hidden>Entendi</button>
+    <div class="cv-rodape pc-rodape">
+      <button class="pc-sim" type="button" data-pc-ativar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Ativar notificações</button>
+      <button class="pc-sim" type="button" data-pc-instalar hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Como instalar</button>
+      <button class="pc-sim" type="button" data-pc-entendi hidden>Entendi</button>
       <button class="cv-nao" type="button" data-pc-agora-nao>Agora não</button>
       <p class="cv-pe">Você pode mudar isso quando quiser em Minha área → Conta → Notificações.</p>
       <p class="pc-erro" hidden></p>
@@ -28139,6 +28139,12 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   .pc-sino svg{width:30px; height:30px;}
   .pc-guia{font-size:14.5px; line-height:1.55; color:var(--ink-soft); text-align:center; margin:2px 0 4px;}
   .pc-erro{font-size:13px; color:#A32D2D; text-align:center; margin:8px 0 0;}
+  .pc-sim{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font:inherit; font-size:15px; font-weight:600; color:#fff; background:var(--petrol); border:0; border-radius:12px; padding:12px; cursor:pointer; box-shadow:0 2px 8px rgba(31,92,86,.18); transition:transform .15s ease, filter .15s ease;}
+  .pc-sim:hover{filter:brightness(1.07);} .pc-sim:active{transform:scale(.98);}
+  .pc-sim svg{width:18px; height:18px;}
+  .pc-sim[hidden]{display:none;}
+  .pc-sim:disabled{opacity:.6; cursor:default;}
+  .pc-rodape{padding:10px 22px 12px; box-shadow:0 -1px 0 var(--rule);}
 </style>
 <style>
   .cv-fundo{align-items:safe center; padding:16px; background:rgba(14,28,26,.55); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);}
