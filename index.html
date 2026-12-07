@@ -3502,6 +3502,24 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   /* tópico aberto */
   .mu-post-x{font-size:16px; line-height:1.65; overflow-wrap:anywhere;}
   .mu-post-x a, .mu-r-x a, .mu-card-x a, .mu-melhor-x a, .mu-den-txt a{color:var(--petrol-dark); text-decoration:underline; overflow-wrap:anywhere;}
+  .vit{margin-bottom:18px;}
+  .vit-cab{display:flex; align-items:flex-start; gap:10px; margin-bottom:8px;}
+  .vit-cab > div{flex:1; min-width:0;}
+  .vit-eb{display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}
+  .vit-cab h2{font-family:var(--serif); font-size:21px; line-height:1.2; margin:2px 0 0;}
+  .vit-novo{flex:none; font-size:12px; font-weight:700; color:#fff; background:#C2410C; border-radius:999px; padding:3px 9px; margin-top:4px;}
+  .vit-todos{flex:none; font:inherit; font-size:13px; font-weight:600; color:var(--petrol-dark); background:none; border:0; padding:6px 0; cursor:pointer;}
+  .vit-todos:hover{text-decoration:underline;}
+  .vit-lista{display:flex; flex-direction:column;}
+  .vit-item{display:flex; align-items:flex-start; gap:10px; width:100%; font:inherit; text-align:left; background:none; border:0; border-top:1px solid var(--rule); padding:11px 2px; cursor:pointer;}
+  .vit-item:first-child{border-top:0; padding-top:2px;}
+  .vit-dot{flex:none; width:9px; height:9px; margin-top:6px; border-radius:50%; background:var(--c, var(--petrol));}
+  .vit-tx{flex:1; min-width:0;}
+  .vit-tx b{display:block; font-size:15px; line-height:1.4; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
+  .vit-tx small{display:block; margin-top:2px; font-size:12.5px; color:var(--ink-soft);}
+  .vit-go{flex:none; font-size:18px; color:var(--ink-faint); line-height:1.2;}
+  .vit-vazio{margin:2px 0 12px; font-size:14px; line-height:1.55; color:var(--ink-soft);}
+  .vit .btn{margin-top:10px;}
   .mu-curt-l{display:flex; align-items:center; gap:6px; margin:14px 0 0; font-size:13px; color:var(--ink-soft);}
   .mu-curt-l svg{width:15px; height:15px; color:#C0395A;}
   .mu-post-pe{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:12px -10px 0; padding-top:6px; border-top:1px solid var(--rule);}
@@ -4415,6 +4433,7 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   </section>
 
   <section class="modo-prova" id="modoProva" hidden aria-label="Rumo à prova"></section>
+  <div id="vitrineCorredor"></div>
 
   
 
@@ -17667,7 +17686,8 @@ const PUBLIC_URL = 'https://academicopsi.github.io/Painel-Psicologia/';
 document.getElementById('shareBtn').addEventListener('click', ()=>{
   const url = PUBLIC_URL + (location.hash || '');
   const pg = document.getElementById(currentPage);
-  const nome = currentPage === 'top' ? '' : (document.querySelector('#discPage h1, #resumoPage h1') && (currentPage === 'viewDisc' || currentPage === 'viewResumo') ? document.querySelector(currentPage === 'viewDisc' ? '#discPage h1' : '#resumoPage h1').textContent : (pg && pg.querySelector('h1') ? pg.querySelector('h1').textContent : ''));
+  // a Minha área tem a saudação como título ("Boa noite, Thiago"): não é conteúdo para compartilhar
+  const nome = (currentPage === 'top' || currentPage === 'viewHoje') ? '' : (document.querySelector('#discPage h1, #resumoPage h1') && (currentPage === 'viewDisc' || currentPage === 'viewResumo') ? document.querySelector(currentPage === 'viewDisc' ? '#discPage h1' : '#resumoPage h1').textContent : (pg && pg.querySelector('h1') ? pg.querySelector('h1').textContent : ''));
   const aberto = currentPage === 'viewFerramentas' && /^#exercicio-/.test(location.hash) ? document.querySelector('#viewFerramentas details[open] > summary') : null;
   const titulo = aberto ? [...aberto.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim() : nome;
   const msg = titulo ? `${titulo} · Arquivo Vivo: ${url}` : `Confira o Arquivo Vivo, painel do Drive de Psicologia: ${url}`;
@@ -25075,6 +25095,24 @@ function mesclarChave(kk, local, remoto){
 // chaves que estavam sincronizadas no último envio: servem para perceber o que foi apagado em outro aparelho
 function chavesSync(){ try{ return JSON.parse(localStorage.getItem('av-sync-keys')) || []; }catch(e){ return []; } }
 function salvarChavesSync(){ try{ _set.call(localStorage, 'av-sync-keys', JSON.stringify(Object.keys(localStorage).filter(ehDado))); }catch(e){} }
+// ---------- resetar as estatísticas ----------
+// Apaga todo o progresso de estudos (resumos, erros, simulados, discursiva,
+// tempo, conquistas, notas, perguntas ao Psiu) neste aparelho e na nuvem.
+// Não toca em: apoiador, semestre, tema, foto, personalização do Psiu,
+// corredor, nem nos marcadores de conteúdo/migração.
+const RESET_MANTER = new Set(['av-apoiador-cache', 'av-apoio', 'av-apoio-adiado', 'av-apoio-avisado', 'av-semestre', 'av-theme', 'av-rumo-oculto', 'av-convite-2026-2b', 'av-mural-visto', 'av-mural-notif', 'av-mural-ok', 'av-psiu-acessorio', 'av-psiu-estilo', 'av-psiu-pos', 'av-foto', 'av-p1', 'av-temas-mig', 'av-temas-mig2', 'av-embrio-split', 'av-views', 'av-pdf-opts', 'av-destino', 'av-sessao', 'av-sync-keys']);
+window.avResetarEstatisticas = async () => {
+  if(!usuario) return false;
+  const apagar = [];
+  for(let i = localStorage.length - 1; i >= 0; i--){ const k = localStorage.key(i); if(ehDado(k) && !RESET_MANTER.has(k)) apagar.push(k); }
+  apagar.forEach(k => { try{ _rem.call(localStorage, k); }catch(e){} });
+  const ts = Date.now();
+  try{ _set.call(localStorage, 'av-sync-ts', String(ts)); }catch(e){}
+  salvarChavesSync();
+  try{ await window.avBanco.apagar('usuarios/' + usuario.uid + '/progresso'); }catch(e){}
+  try{ await window.avBanco.gravar('usuarios/' + usuario.uid + '/atualizadoEm', ts); }catch(e){}
+  return true;
+};
 let timer = null;
 async function enviar(){
   if(!usuario || !liberado || carregando) return;
@@ -25176,6 +25214,7 @@ function fecharSite(){ H.classList.add('portao'); }
 (function(){ const a = document.getElementById('portaoVoltar'); if(a){ const p = location.pathname, v3 = /\/v3\/(index\.html)?$/.test(p); a.href = p.replace(/(v3\/)?(index\.html)?$/, '') + 'divulgacao/' + (v3 ? '?de=v3' : ''); } })();
 function abrirSite(){
   H.classList.remove('portao');
+  if(window.avRenderVitrine) window.avRenderVitrine();
   if(/^#(entrar|criar)$/.test(location.hash)){ let d = ''; try{ d = sessionStorage.getItem('av-destino') || ''; sessionStorage.removeItem('av-destino'); }catch(_){}
     history.replaceState(null, '', location.pathname + location.search + d); if(d && typeof routeFromHash === 'function') routeFromHash(); }
 }
@@ -26785,6 +26824,9 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         <div class="ma-grupo-t">Sessão</div><section class="hj-card ma-lista ma-sync">
           <div class="ma-row ma-row-info"><span class="ma-ic ma-ic-verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/><path d="m9 14.5 2 2 4-4"/></svg></span><span class="ma-row-tx"><b>Progresso salvo na conta</b><small>Simulados, erros, resumos e exercícios · ${window.avSyncTexto ? window.avSyncTexto() : ''}</small></span></div>
           <button class="ma-row ma-sair" data-ma-sair><span class="ma-ic ma-ic-sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="ma-row-tx"><b>Sair da conta</b><small>Seu progresso continua salvo para a próxima vez</small></span></button>
+        </section>
+        <div class="ma-grupo-t">Dados</div><section class="hj-card ma-lista">
+          <button class="ma-row ma-sair" data-reset-estatisticas><span class="ma-ic ma-ic-sair">${maIc('erros')}</span><span class="ma-row-tx"><b>Resetar minhas estatísticas</b><small>Apaga todo o seu progresso de estudos. Não dá para desfazer.</small></span></button>
         </section>`;
     el.innerHTML = `
       <header class="hj-head"><div class="hj-topo"><div class="eyebrow">Minha área</div><button class="hj-inicio" data-page="top">Ir para o início →</button></div>
@@ -26795,6 +26837,27 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   }
   window.avRenderHoje = renderHoje;
   document.addEventListener('click', e => { if(!e.target.closest('[data-rumo-mostrar]')) return; if(window.avRumoMostrar) window.avRumoMostrar(); renderHoje(); });
+  // resetar estatísticas (Minha área > Conta): modal de confirmação + zerar + recarregar
+  document.addEventListener('click', e => {
+    const f = document.getElementById('resetFundo');
+    if(e.target.closest('[data-reset-estatisticas]')){ if(f) f.hidden = false; return; }
+    if(!f || f.hidden) return;
+    if(e.target.closest('[data-rs-fechar]') || e.target.closest('[data-rs-cancelar]') || e.target === f){ f.hidden = true; return; }
+    if(e.target.closest('[data-rs-entendi]')){ location.reload(); return; }
+    const c = e.target.closest('[data-rs-confirmar]'); if(!c) return;
+    (async () => {
+      c.disabled = true; c.textContent = 'Apagando…';
+      let ok = false; try{ ok = typeof window.avResetarEstatisticas === 'function' ? await window.avResetarEstatisticas() : false; }catch(_){ ok = false; }
+      if(!ok){ const er = f.querySelector('[data-rs-erro]'); if(er){ er.textContent = 'Não deu para zerar agora. Tente de novo.'; er.hidden = false; } c.disabled = false; c.textContent = 'Sim, zerar tudo'; return; }
+      const t = f.querySelector('#rsTitulo'); if(t) t.textContent = 'Pronto. Tudo zerado.';
+      f.querySelectorAll('.cv-lead:not([data-rs-ok])').forEach(p => p.hidden = true);
+      const okMsg = f.querySelector('[data-rs-ok]'); if(okMsg) okMsg.hidden = false;
+      const canc = f.querySelector('[data-rs-cancelar]'); if(canc) canc.hidden = true;
+      c.hidden = true;
+      const ent = f.querySelector('[data-rs-entendi]'); if(ent) ent.hidden = false;
+    })();
+  });
+  document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; const f = document.getElementById('resetFundo'); if(f && !f.hidden) f.hidden = true; });
   document.addEventListener('click', e => { const sb = e.target.closest('[data-ma-sem]'); if(!sb) return; window.avSetSemestre(sb.dataset.maSem); renderHoje(); });
   document.addEventListener('av-p1', () => { const v = document.getElementById('viewHoje'); if(v && v.style.display !== 'none' && avSemestre() === '1') renderHoje(); });
   // ===== Funcionar sem internet: registra o service worker e avisa quando está offline =====
@@ -27485,6 +27548,7 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     if(window.avMuralDestino){ if(C.posts[window.avMuralDestino]){ vista = window.avMuralDestino; aba = 'topicos'; } window.avMuralDestino = null; }
     if(vista !== 'lista' && vista !== 'novo' && !C.posts[vista]) vista = 'lista';
     render();
+    if(window.avRenderVitrine) window.avRenderVitrine();
   }
   // estatísticas da comunidade
   function atividade(){
@@ -27857,7 +27921,33 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   let tentativas = 0; const espera = setInterval(async () => { if(++tentativas > 40 || await checarNovidade()) clearInterval(espera); }, 1500);
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') checarNovidade(); });
   const _sp = window.switchPage;
-  if(typeof _sp === 'function'){ window.switchPage = switchPage = function(id, o){ const r = _sp.apply(this, arguments); document.getElementById('muralBtn')?.classList.toggle('on', id === 'viewMural'); if(id === 'viewMural'){ if(!window.avMuralDestino && vista !== 'lista'){ vista = 'lista'; aba = 'topicos'; } marcarVisto(); if(estado === 'pronto') carregar(); else { estado = 'nada'; render(); } } return r; }; }
+  if(typeof _sp === 'function'){ window.switchPage = switchPage = function(id, o){ const r = _sp.apply(this, arguments); document.getElementById('muralBtn')?.classList.toggle('on', id === 'viewMural'); if(id === 'viewMural'){ if(!window.avMuralDestino && vista !== 'lista'){ vista = 'lista'; aba = 'topicos'; } marcarVisto(); if(estado === 'pronto') carregar(); else { estado = 'nada'; render(); } } if(id === 'top' && window.avRenderVitrine) window.avRenderVitrine(); return r; }; }
+  // ---------- vitrine do corredor na página inicial ----------
+  function vitrineHTML(){
+    const eu = EU(); if(!eu || !eu.liberado) return '';
+    if(estado !== 'pronto'){ if(estado === 'nada') carregar(); return `<section class="hj-card vit"><div class="vit-cab"><div><span class="vit-eb">Corredor da turma</span><h2>No corredor agora</h2></div></div><div class="mu-esqueleto"><i></i><i></i><i></i></div></section>`; }
+    const bloqueado = !!C.bloq[eu.uid];
+    const todos = Object.entries(C.posts).filter(([, p]) => p && p.texto).sort((a, b) => ultimaEm(b[0], b[1]) - ultimaEm(a[0], a[1]));
+    let visto = 0; try{ visto = +(localStorage.getItem(VISTO) || 0); }catch(_){}
+    const novos = todos.filter(([id, p]) => ultimaEm(id, p) > visto).length;
+    const cab = `<div class="vit-cab"><div><span class="vit-eb">Corredor da turma</span><h2>No corredor agora</h2></div>${novos ? `<span class="vit-novo">${novos} ${novos === 1 ? 'novo' : 'novos'}</span>` : ''}<button class="vit-todos" data-vit-lista>Ver todos <span aria-hidden="true">→</span></button></div>`;
+    const novoBtn = bloqueado ? '' : '<button class="btn btn-primary" data-vit-novo>Abrir um tópico</button>';
+    if(!todos.length) return `<section class="hj-card vit">${cab}<p class="vit-vazio">O corredor está esperando o primeiro tópico. Uma dúvida da prova, um material que ajudou ou um aviso.</p>${novoBtn}</section>`;
+    return `<section class="hj-card vit">${cab}<div class="vit-lista">${todos.slice(0, 3).map(([id, p]) => { const r = respostas(id).length, c = catDe(p.cat); return `<button class="vit-item" data-vit-ver="${id}"><span class="vit-dot" style="--c:${c[2]}"></span><span class="vit-tx"><b>${esc(titulo(p))}</b><small>${esc(nomeDe(p.uid, p.nome))} · ${quando(ultimaEm(id, p))} · ${r ? r + (r === 1 ? ' resposta' : ' respostas') : 'sem resposta ainda'}</small></span><span class="vit-go" aria-hidden="true">›</span></button>`; }).join('')}</div>${novoBtn}</section>`;
+  }
+  window.avRenderVitrine = () => { const el = document.getElementById('vitrineCorredor'); if(el) el.innerHTML = vitrineHTML(); };
+  window.avMuralIr = v => {
+    if(v !== 'lista' && v !== 'novo') window.avMuralDestino = v;
+    switchPage('viewMural');
+    if(v === 'novo') abrir('novo');
+    else if(C.posts && C.posts[v]) abrir(v);
+  };
+  document.addEventListener('click', e => {
+    const v = e.target.closest('[data-vit-ver]'); if(v){ window.avMuralIr(v.dataset.vitVer); return; }
+    if(e.target.closest('[data-vit-lista]')){ window.avMuralIr('lista'); return; }
+    if(e.target.closest('[data-vit-novo]')){ window.avMuralIr('novo'); return; }
+  });
+  window.avRenderVitrine();
   setTimeout(() => { const v = document.getElementById('viewMural'); if(v && v.style.display !== 'none') render(); }, 1500);
 })();
 </script>
@@ -28146,6 +28236,27 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     </div>
   </div>
 </div>
+<div class="conta-fundo cv-fundo" id="resetFundo" hidden>
+  <div class="conta-caixa cv-caixa" role="dialog" aria-modal="true" aria-labelledby="rsTitulo">
+    <button class="cv-x" data-rs-fechar aria-label="Fechar">×</button>
+    <div class="cv-corpo">
+      <div class="cv-hero">
+        <div class="pc-sino pc-perigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="cv-eb">Minha conta</div>
+        <h2 id="rsTitulo">Resetar suas estatísticas?</h2>
+        <p class="cv-lead">Isso apaga <b>todo o seu progresso de estudos</b>: resumos lidos, questões erradas guardadas, resultados dos simulados, treino de discursiva, tempo de estudo, conquistas e notas.</p>
+        <p class="cv-lead"><b>Isso é irreversível.</b> Depois de zerado, não dá para recuperar.</p>
+        <p class="cv-lead" data-rs-ok hidden>Seu progresso de estudos foi apagado. Você começa do zero agora.</p>
+      </div>
+      <p class="pc-erro" data-rs-erro hidden></p>
+    </div>
+    <div class="cv-rodape pc-rodape">
+      <button class="pc-sim pc-perigo" type="button" data-rs-confirmar>Sim, zerar tudo</button>
+      <button class="pc-sim" type="button" data-rs-entendi hidden>Entendi</button>
+      <button class="cv-nao" type="button" data-rs-cancelar>Cancelar</button>
+    </div>
+  </div>
+</div>
 <style>
   .pc-sino{width:64px; height:64px; margin:2px auto 14px; border-radius:50%; display:grid; place-items:center; background:var(--petrol); color:#fff; box-shadow:0 10px 22px rgba(31,92,86,.30);}
   .pc-sino svg{width:30px; height:30px;}
@@ -28156,6 +28267,8 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   .pc-sim svg{width:18px; height:18px;}
   .pc-sim[hidden]{display:none;}
   .pc-sim:disabled{opacity:.6; cursor:default;}
+  .pc-sim.pc-perigo{background:#B5462F; box-shadow:0 2px 8px rgba(181,70,47,.25);}
+  .pc-sino.pc-perigo{background:#B5462F; box-shadow:0 10px 22px rgba(181,70,47,.30);}
   .pc-rodape{padding:10px 22px 12px; box-shadow:0 -1px 0 var(--rule);}
 </style>
 <style>
