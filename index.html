@@ -3507,19 +3507,20 @@ try{ if(!localStorage.getItem('av-acesso-ok')){ document.documentElement.classLi
   .vit-cab > div{flex:1; min-width:0;}
   .vit-eb{display:block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}
   .vit-cab h2{font-family:var(--serif); font-size:21px; line-height:1.2; margin:2px 0 0;}
-  .vit-novo{flex:none; font-size:12px; font-weight:700; color:#fff; background:#C2410C; border-radius:999px; padding:3px 9px; margin-top:4px;}
+  .vit-novo{flex:none; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fff; background:linear-gradient(160deg, #C98F45, #A8702F); border-radius:999px; padding:2px 8px; margin-top:4px;}
   .vit-todos{flex:none; font:inherit; font-size:13px; font-weight:600; color:var(--petrol-dark); background:none; border:0; padding:6px 0; cursor:pointer;}
   .vit-todos:hover{text-decoration:underline;}
   .vit-lista{display:flex; flex-direction:column;}
-  .vit-item{display:flex; align-items:flex-start; gap:10px; width:100%; font:inherit; text-align:left; background:none; border:0; border-top:1px solid var(--rule); padding:11px 2px; cursor:pointer;}
+  .vit-item{display:flex; align-items:flex-start; gap:10px; width:100%; font:inherit; text-align:left; color:var(--ink); -webkit-appearance:none; appearance:none; background:none; border:0; border-top:1px solid var(--rule); padding:11px 2px; cursor:pointer;}
   .vit-item:first-child{border-top:0; padding-top:2px;}
   .vit-dot{flex:none; width:9px; height:9px; margin-top:6px; border-radius:50%; background:var(--c, var(--petrol));}
   .vit-tx{flex:1; min-width:0;}
-  .vit-tx b{display:block; font-size:15px; line-height:1.4; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
+  .vit-tx b{display:block; font-family:var(--serif, Georgia, serif); font-size:16px; font-weight:600; line-height:1.35; color:var(--ink); overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
+  .vit-tx a{color:var(--ink); text-decoration:none;}
   .vit-tx small{display:block; margin-top:2px; font-size:12.5px; color:var(--ink-soft);}
   .vit-go{flex:none; font-size:18px; color:var(--ink-faint); line-height:1.2;}
   .vit-vazio{margin:2px 0 12px; font-size:14px; line-height:1.55; color:var(--ink-soft);}
-  .vit .btn{margin-top:10px;}
+  .vit .card-drive{width:100%; margin-top:10px;}
   .mu-curt-l{display:flex; align-items:center; gap:6px; margin:14px 0 0; font-size:13px; color:var(--ink-soft);}
   .mu-curt-l svg{width:15px; height:15px; color:#C0395A;}
   .mu-post-pe{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:12px -10px 0; padding-top:6px; border-top:1px solid var(--rule);}
@@ -26823,10 +26824,8 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
         </section>
         <div class="ma-grupo-t">Sessão</div><section class="hj-card ma-lista ma-sync">
           <div class="ma-row ma-row-info"><span class="ma-ic ma-ic-verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/><path d="m9 14.5 2 2 4-4"/></svg></span><span class="ma-row-tx"><b>Progresso salvo na conta</b><small>Simulados, erros, resumos e exercícios · ${window.avSyncTexto ? window.avSyncTexto() : ''}</small></span></div>
-          <button class="ma-row ma-sair" data-ma-sair><span class="ma-ic ma-ic-sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="ma-row-tx"><b>Sair da conta</b><small>Seu progresso continua salvo para a próxima vez</small></span></button>
-        </section>
-        <div class="ma-grupo-t">Dados</div><section class="hj-card ma-lista">
           <button class="ma-row ma-sair" data-reset-estatisticas><span class="ma-ic ma-ic-sair">${maIc('erros')}</span><span class="ma-row-tx"><b>Resetar minhas estatísticas</b><small>Apaga todo o seu progresso de estudos. Não dá para desfazer.</small></span></button>
+<button class="ma-row ma-sair" data-ma-sair><span class="ma-ic ma-ic-sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="ma-row-tx"><b>Sair da conta</b><small>Seu progresso continua salvo para a próxima vez</small></span></button>
         </section>`;
     el.innerHTML = `
       <header class="hj-head"><div class="hj-topo"><div class="eyebrow">Minha área</div><button class="hj-inicio" data-page="top">Ir para o início →</button></div>
@@ -26840,9 +26839,10 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   // resetar estatísticas (Minha área > Conta): modal de confirmação + zerar + recarregar
   document.addEventListener('click', e => {
     const f = document.getElementById('resetFundo');
-    if(e.target.closest('[data-reset-estatisticas]')){ if(f) f.hidden = false; return; }
+    const fecharRs = () => { if(!f || f.hidden) return; f.classList.remove('in'); setTimeout(() => { f.hidden = true; }, 220); };
+    if(e.target.closest('[data-reset-estatisticas]')){ if(f){ f.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('in'))); } return; }
     if(!f || f.hidden) return;
-    if(e.target.closest('[data-rs-fechar]') || e.target.closest('[data-rs-cancelar]') || e.target === f){ f.hidden = true; return; }
+    if(e.target.closest('[data-rs-fechar]') || e.target.closest('[data-rs-cancelar]')){ fecharRs(); return; }
     if(e.target.closest('[data-rs-entendi]')){ location.reload(); return; }
     const c = e.target.closest('[data-rs-confirmar]'); if(!c) return;
     (async () => {
@@ -26850,14 +26850,14 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
       let ok = false; try{ ok = typeof window.avResetarEstatisticas === 'function' ? await window.avResetarEstatisticas() : false; }catch(_){ ok = false; }
       if(!ok){ const er = f.querySelector('[data-rs-erro]'); if(er){ er.textContent = 'Não deu para zerar agora. Tente de novo.'; er.hidden = false; } c.disabled = false; c.textContent = 'Sim, zerar tudo'; return; }
       const t = f.querySelector('#rsTitulo'); if(t) t.textContent = 'Pronto. Tudo zerado.';
-      f.querySelectorAll('.cv-lead:not([data-rs-ok])').forEach(p => p.hidden = true);
+      f.querySelectorAll('.rs-txt:not([data-rs-ok])').forEach(p => p.hidden = true);
       const okMsg = f.querySelector('[data-rs-ok]'); if(okMsg) okMsg.hidden = false;
       const canc = f.querySelector('[data-rs-cancelar]'); if(canc) canc.hidden = true;
       c.hidden = true;
       const ent = f.querySelector('[data-rs-entendi]'); if(ent) ent.hidden = false;
     })();
   });
-  document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; const f = document.getElementById('resetFundo'); if(f && !f.hidden) f.hidden = true; });
+  document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; const f = document.getElementById('resetFundo'); if(f && !f.hidden){ f.classList.remove('in'); setTimeout(() => { f.hidden = true; }, 220); } });
   document.addEventListener('click', e => { const sb = e.target.closest('[data-ma-sem]'); if(!sb) return; window.avSetSemestre(sb.dataset.maSem); renderHoje(); });
   document.addEventListener('av-p1', () => { const v = document.getElementById('viewHoje'); if(v && v.style.display !== 'none' && avSemestre() === '1') renderHoje(); });
   // ===== Funcionar sem internet: registra o service worker e avisa quando está offline =====
@@ -27925,13 +27925,13 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
   // ---------- vitrine do corredor na página inicial ----------
   function vitrineHTML(){
     const eu = EU(); if(!eu || !eu.liberado) return '';
-    if(estado !== 'pronto'){ if(estado === 'nada') carregar(); return `<section class="hj-card vit"><div class="vit-cab"><div><span class="vit-eb">Corredor da turma</span><h2>No corredor agora</h2></div></div><div class="mu-esqueleto"><i></i><i></i><i></i></div></section>`; }
+    if(estado !== 'pronto'){ if(estado === 'nada') carregar(); return `<section class="hj-card vit"><div class="vit-cab"><span class="drive-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><span class="vit-eb">Corredor da turma</span><h2>No corredor agora</h2></div></div><div class="mu-esqueleto"><i></i><i></i><i></i></div></section>`; }
     const bloqueado = !!C.bloq[eu.uid];
     const todos = Object.entries(C.posts).filter(([, p]) => p && p.texto).sort((a, b) => ultimaEm(b[0], b[1]) - ultimaEm(a[0], a[1]));
     let visto = 0; try{ visto = +(localStorage.getItem(VISTO) || 0); }catch(_){}
     const novos = todos.filter(([id, p]) => ultimaEm(id, p) > visto).length;
-    const cab = `<div class="vit-cab"><div><span class="vit-eb">Corredor da turma</span><h2>No corredor agora</h2></div>${novos ? `<span class="vit-novo">${novos} ${novos === 1 ? 'novo' : 'novos'}</span>` : ''}<button class="vit-todos" data-vit-lista>Ver todos <span aria-hidden="true">→</span></button></div>`;
-    const novoBtn = bloqueado ? '' : '<button class="btn btn-primary" data-vit-novo>Abrir um tópico</button>';
+    const cab = `<div class="vit-cab"><span class="drive-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><span class="vit-eb">Corredor da turma</span><h2>No corredor agora</h2></div>${novos ? `<span class="vit-novo">${novos} ${novos === 1 ? 'novo' : 'novos'}</span>` : ''}<button class="vit-todos" data-vit-lista>Ver todos <span aria-hidden="true">→</span></button></div>`;
+    const novoBtn = bloqueado ? '' : '<button class="card-drive" data-vit-novo>Abrir um tópico</button>';
     if(!todos.length) return `<section class="hj-card vit">${cab}<p class="vit-vazio">O corredor está esperando o primeiro tópico. Uma dúvida da prova, um material que ajudou ou um aviso.</p>${novoBtn}</section>`;
     return `<section class="hj-card vit">${cab}<div class="vit-lista">${todos.slice(0, 3).map(([id, p]) => { const r = respostas(id).length, c = catDe(p.cat); return `<button class="vit-item" data-vit-ver="${id}"><span class="vit-dot" style="--c:${c[2]}"></span><span class="vit-tx"><b>${esc(titulo(p))}</b><small>${esc(nomeDe(p.uid, p.nome))} · ${quando(ultimaEm(id, p))} · ${r ? r + (r === 1 ? ' resposta' : ' respostas') : 'sem resposta ainda'}</small></span><span class="vit-go" aria-hidden="true">›</span></button>`; }).join('')}</div>${novoBtn}</section>`;
   }
@@ -28236,40 +28236,55 @@ window.avEu = () => usuario ? {uid: usuario.uid, nome: (usuario.displayName || '
     </div>
   </div>
 </div>
-<div class="conta-fundo cv-fundo" id="resetFundo" hidden>
-  <div class="conta-caixa cv-caixa" role="dialog" aria-modal="true" aria-labelledby="rsTitulo">
-    <button class="cv-x" data-rs-fechar aria-label="Fechar">×</button>
-    <div class="cv-corpo">
-      <div class="cv-hero">
-        <div class="pc-sino pc-perigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
-        <div class="cv-eb">Minha conta</div>
-        <h2 id="rsTitulo">Resetar suas estatísticas?</h2>
-        <p class="cv-lead">Isso apaga <b>todo o seu progresso de estudos</b>: resumos lidos, questões erradas guardadas, resultados dos simulados, treino de discursiva, tempo de estudo, conquistas e notas.</p>
-        <p class="cv-lead"><b>Isso é irreversível.</b> Depois de zerado, não dá para recuperar.</p>
-        <p class="cv-lead" data-rs-ok hidden>Seu progresso de estudos foi apagado. Você começa do zero agora.</p>
-      </div>
-      <p class="pc-erro" data-rs-erro hidden></p>
-    </div>
-    <div class="cv-rodape pc-rodape">
-      <button class="pc-sim pc-perigo" type="button" data-rs-confirmar>Sim, zerar tudo</button>
-      <button class="pc-sim" type="button" data-rs-entendi hidden>Entendi</button>
-      <button class="cv-nao" type="button" data-rs-cancelar>Cancelar</button>
-    </div>
+<div class="rs-folha" id="resetFundo" hidden>
+  <div class="rs-fundo" data-rs-fechar></div>
+  <div class="rs-caixa" role="dialog" aria-modal="true" aria-labelledby="rsTitulo">
+    <div class="rs-alca"></div>
+    <div class="rs-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
+    <h3 id="rsTitulo">Resetar suas estatísticas?</h3>
+    <p class="rs-txt">Isso apaga <b>todo o seu progresso de estudos</b>: resumos lidos, questões erradas guardadas, resultados dos simulados, treino de discursiva, tempo de estudo, conquistas e notas.</p>
+    <p class="rs-txt"><b>Isso é irreversível.</b> Depois de zerado, não dá para recuperar.</p>
+    <p class="rs-txt" data-rs-ok hidden>Seu progresso de estudos foi apagado. Você começa do zero agora.</p>
+    <p class="rs-erro" data-rs-erro hidden></p>
+    <button class="rs-perigo" type="button" data-rs-confirmar>Sim, zerar tudo</button>
+    <button class="rs-sim" type="button" data-rs-entendi hidden>Entendi</button>
+    <button class="rs-nao" type="button" data-rs-cancelar>Cancelar</button>
   </div>
 </div>
 <style>
-  .pc-sino{width:64px; height:64px; margin:2px auto 14px; border-radius:50%; display:grid; place-items:center; background:var(--petrol); color:#fff; box-shadow:0 10px 22px rgba(31,92,86,.30);}
-  .pc-sino svg{width:30px; height:30px;}
+  .pc-sino{width:44px; height:44px; margin:2px auto 14px; border-radius:12px; display:grid; place-items:center; background:var(--petrol-soft); color:var(--petrol);}
+  .pc-sino svg{width:22px; height:22px;}
   .pc-guia{font-size:14.5px; line-height:1.55; color:var(--ink-soft); text-align:center; margin:2px 0 4px;}
   .pc-erro{font-size:13px; color:#A32D2D; text-align:center; margin:8px 0 0;}
-  .pc-sim{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; font:inherit; font-size:15px; font-weight:600; color:#fff; background:var(--petrol); border:0; border-radius:12px; padding:12px; cursor:pointer; box-shadow:0 2px 8px rgba(31,92,86,.18); transition:transform .15s ease, filter .15s ease;}
-  .pc-sim:hover{filter:brightness(1.07);} .pc-sim:active{transform:scale(.98);}
-  .pc-sim svg{width:18px; height:18px;}
+  .pc-sim{display:flex; align-items:center; justify-content:center; gap:9px; width:100%; font:inherit; font-size:16px; font-weight:700; color:#fff; background:var(--petrol); border:0; border-radius:14px; padding:15px; cursor:pointer; box-shadow:0 8px 18px rgba(31,92,86,.28), inset 0 1px 0 rgba(255,255,255,.2); transition:transform .15s ease, filter .15s ease;}
+  body.dark .pc-sim{color:#0F1615;}
+  .pc-sim:hover{transform:translateY(-1px);} .pc-sim:active{transform:scale(.98);}
+  .pc-sim svg{width:20px; height:20px;}
   .pc-sim[hidden]{display:none;}
   .pc-sim:disabled{opacity:.6; cursor:default;}
-  .pc-sim.pc-perigo{background:#B5462F; box-shadow:0 2px 8px rgba(181,70,47,.25);}
-  .pc-sino.pc-perigo{background:#B5462F; box-shadow:0 10px 22px rgba(181,70,47,.30);}
   .pc-rodape{padding:10px 22px 12px; box-shadow:0 -1px 0 var(--rule);}
+  .rs-folha{position:fixed; inset:0; z-index:1000;}
+  .rs-folha[hidden]{display:none;}
+  .rs-fundo{position:absolute; inset:0; background:rgba(10,20,18,.45); opacity:0; transition:opacity .2s ease;}
+  .rs-folha.in .rs-fundo{opacity:1;}
+  .rs-caixa{position:absolute; left:0; right:0; bottom:0; max-height:82dvh; overflow-y:auto; background:var(--paper); border-radius:18px 18px 0 0; padding:8px 20px calc(20px + env(safe-area-inset-bottom)); transform:translateY(100%); transition:transform .25s ease-out; box-shadow:0 -12px 32px rgba(0,0,0,.22);}
+  .rs-folha.in .rs-caixa{transform:none;}
+  @media (min-width:881px){ .rs-caixa{left:50%; right:auto; bottom:24px; width:min(440px, calc(100vw - 32px)); border-radius:18px; transform:translate(-50%,102%);} .rs-folha.in .rs-caixa{transform:translate(-50%,0);} }
+  .rs-alca{width:40px; height:4px; border-radius:2px; background:var(--rule); margin:4px auto 14px;}
+  .rs-ico{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:rgba(181,70,47,.12); color:#B5462F; margin:2px 0 12px;}
+  .rs-ico svg{width:22px; height:22px;}
+  body.dark .rs-ico{color:#E58A72;}
+  .rs-caixa h3{font-family:var(--serif, Georgia, serif); font-size:22px; font-weight:600; line-height:1.25; color:var(--ink); margin:0 0 8px;}
+  .rs-txt{font-size:14.5px; line-height:1.6; color:var(--ink-soft); margin:0 0 10px;}
+  .rs-txt b{color:var(--ink); font-weight:600;}
+  .rs-erro{font-size:13px; color:#A32D2D; margin:8px 0 0;}
+  .rs-perigo{display:flex; align-items:center; justify-content:center; width:100%; font:inherit; font-size:15px; font-weight:700; color:#B5462F; background:transparent; border:1.5px solid #B5462F; border-radius:12px; padding:13px; cursor:pointer; margin-top:6px;}
+  .rs-perigo:hover{background:rgba(181,70,47,.06);}
+  .rs-perigo:disabled{opacity:.6; cursor:default;}
+  .rs-sim{display:flex; align-items:center; justify-content:center; width:100%; font:inherit; font-size:15px; font-weight:700; color:#fff; background:var(--petrol); border:1px solid var(--petrol); border-radius:12px; padding:13px; cursor:pointer; margin-top:6px;}
+  body.dark .rs-sim{color:#0F1615;}
+  .rs-nao{display:block; width:100%; font:inherit; font-size:14.5px; font-weight:600; color:var(--ink-soft); background:transparent; border:0; padding:11px; margin-top:4px; cursor:pointer; border-radius:10px;}
+  .rs-nao:hover{background:rgba(0,0,0,.04);} body.dark .rs-nao:hover{background:rgba(255,255,255,.06);}
 </style>
 <style>
   .cv-fundo{align-items:safe center; padding:16px; background:rgba(14,28,26,.55); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);}
